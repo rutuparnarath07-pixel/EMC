@@ -96,7 +96,7 @@ function escapeHTML(str) {
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
-const PIN_ICON = '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:middle; margin-right:4px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>';
+const PIN_ICON = '<svg class="job-pin" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>';
 
 document.addEventListener('DOMContentLoaded', () => {
   const container = document.getElementById('jobsListContainer');
@@ -110,14 +110,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!card) return;
     const job = JOBS_DATA.find(j => j.id === parseInt(card.dataset.id, 10));
     if (!job) return;
-
     openJobModal(job);
   });
 });
 
 function renderJobsList(data, container) {
   if (data.length === 0) {
-    container.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:40px 0;">No open positions matching your filter.</p>';
+    container.innerHTML = '<p class="jobs-empty-msg">No open positions matching your filter.</p>';
     return;
   }
 
@@ -248,7 +247,7 @@ function openJobModal(job) {
             <textarea name="cover_letter" rows="4" placeholder="Tell us briefly about your experience and why you'd like to join Ecometrix."></textarea>
           </label>
 
-          <div id="jobFormMsg" class="apply-msg" role="alert" style="display:none;"></div>
+          <div id="jobFormMsg" class="apply-msg" role="alert"></div>
 
           <div class="apply-actions">
             <button type="submit" class="apply-submit" id="jobSubmitBtn">Submit Application →</button>
@@ -262,16 +261,18 @@ function openJobModal(job) {
   window.emcModal.open(modalHtml);
 
   const applyForm = document.getElementById('jobApplyForm');
-  if (applyForm) applyForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    submitApplication(applyForm, job);
-  });
+  if (applyForm) {
+    applyForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      submitApplication(applyForm, job);
+    });
+  }
 }
 
 function showFormMsg(el, text, ok) {
   el.textContent = text;
-  el.style.display = 'block';
   el.className = 'apply-msg ' + (ok ? 'ok' : 'err');
+  el.style.display = 'block';
 }
 
 function submitApplication(form, job) {
@@ -313,9 +314,9 @@ function submitApplication(form, job) {
         '\nEmail: ' + payload.email + '\nPhone: ' + payload.phone +
         '\nExperience: ' + payload.experience + '\n\n' + (payload.cover_letter || '')
       );
-      msg.style.display = 'block';
       msg.className = 'apply-msg err';
-      msg.innerHTML = 'Application online submit nahi ho paayi. Please try again, ya ' +
-        '<a href="mailto:' + HR_EMAIL + '?subject=' + subject + '&body=' + body + '" style="color:inherit; text-decoration:underline;">email se bhej do</a> (CV attach karke).';
+      msg.style.display = 'block';
+      msg.innerHTML = 'We couldn\'t submit your application online. Please try again, or ' +
+        '<a href="mailto:' + HR_EMAIL + '?subject=' + subject + '&body=' + body + '">email us</a> (with your CV attached).';
     });
 }
