@@ -31,7 +31,8 @@
   width: 100%;
   max-width: 980px;
   max-height: 90vh;
-  overflow-y: auto;
+  overflow-x: hidden;
+  overflow-y: auto;            /* Y-axis scroll available (sirf zaroorat padne par dikhega) */
   transform: translateY(24px) scale(0.96);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
@@ -167,14 +168,22 @@
 
 /* =========================================================
    SERVICE POPUP (Delivery Experience cards)
-   Left: full image + title/description | Right: work & impact
-   Compact size, no background colour behind image
+   Left: image (sab ki same size) + title/description
+   Right: work & impact
+   Popup wide + tall: scroll normally nahi aata,
+   lekin Y-axis scroll available rehta hai zaroorat par.
    ========================================================= */
 
-/* popup thoda chhota (sirf service popup ke liye) */
+/* ===== POPUP SIZE YAHAN BADLO ===== */
 .modal-card:has(.svc-modal) {
-  max-width: 900px;
-  max-height: 86vh;
+  --svc-popup-width: 900px;      /* chaudai (width) - pehle jitni */
+  --svc-popup-height: 86vh;      /* unchai (y-axis) - pehle jitni */
+  --svc-img-ratio: 16 / 10;      /* sab images ka same shape */
+
+  max-width: min(var(--svc-popup-width), 96vw);
+  max-height: var(--svc-popup-height);
+  overflow-y: auto;              /* y-axis scroll rakha hai */
+  overflow-x: hidden;
 }
 
 .svc-modal {
@@ -191,18 +200,22 @@
   border-right: 1px solid #EEF0F2;
 }
 
+/* Sab services ki image ek hi size mein */
 .svc-modal-img {
   display: block;
   width: 100%;
-  height: auto;                /* poori image, koi crop nahi, koi bg nahi */
+  height: auto;
+  aspect-ratio: var(--svc-img-ratio, 16 / 10);
+  object-fit: cover;
+  object-position: center;
 }
 
 .svc-left-text {
-  padding: 18px 22px 22px;
+  padding: 18px 24px 22px;
 }
 
 .svc-modal-title {
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   font-weight: 800;
   line-height: 1.25;
   color: var(--navy-text);
@@ -210,7 +223,7 @@
 }
 
 .svc-modal-subtitle {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--primary-green);
   margin-bottom: 10px;
@@ -250,7 +263,7 @@
 /* ---------- right ---------- */
 .svc-right {
   min-width: 0;
-  padding: 22px 24px 24px;
+  padding: 22px 28px 24px;
 }
 
 .svc-section-label {
@@ -268,13 +281,13 @@
 }
 
 .svc-item {
-  padding: 12px 0 12px 14px;
+  padding: 10px 0 10px 14px;
   border-left: 3px solid var(--primary-green);
   border-bottom: 1px solid #F1F3F5;
 }
 
 .svc-item + .svc-item {
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 .svc-item:last-child {
@@ -282,7 +295,7 @@
 }
 
 .svc-item-title {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 800;
   line-height: 1.3;
   color: var(--navy-text);
@@ -290,7 +303,7 @@
 }
 
 .svc-item-text {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   line-height: 1.5;
   color: var(--text-body);
   margin: 0;
@@ -304,7 +317,7 @@
 }
 
 .svc-tag {
-  font-size: 0.66rem;
+  font-size: 0.68rem;
   font-weight: 600;
   color: var(--primary-green);
   border: 1px solid var(--primary-green);
@@ -552,6 +565,9 @@
     position: static;
     border-right: 0;
     border-bottom: 1px solid #EEF0F2;
+  }
+  .svc-modal-img {
+    aspect-ratio: 16 / 9;
   }
   .svc-left-text {
     padding: 16px 18px 18px;
