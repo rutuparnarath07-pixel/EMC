@@ -255,14 +255,6 @@ img {
   display: block;
 }
 
-button,
-input,
-select,
-textarea {
-  font-family: inherit;
-  font-size: inherit;
-}
-
 .container {
   width: 100%;
   max-width: 1280px;
