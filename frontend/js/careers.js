@@ -88,7 +88,7 @@ const JOBS_DATA = [
   }
 ];
 
-const HR_EMAIL = 'info@ecometrix.co.in';
+const HR_EMAIL = 'hr@ecometrix.co.in';
 
 // Endpoint that receives the "Share Your CV" form (multipart/form-data)
 const CV_ENDPOINT = '/api/careers/share-cv';
@@ -238,7 +238,7 @@ function cvField(label, name, placeholder, opts) {
   opts = opts || {};
   return '' +
     '<label class="apply-field" data-field="' + name + '">' +
-      '<span>' + label + ' <b>*</b></span>' +
+      '<span>' + label + (opts.optional ? '' : ' <b>*</b>') + '</span>' +
       '<input type="' + (opts.type || 'text') + '" name="' + name + '" placeholder="' + placeholder + '"' +
         (opts.inputmode ? ' inputmode="' + opts.inputmode + '"' : '') +
         (opts.maxlength ? ' maxlength="' + opts.maxlength + '"' : '') +
@@ -252,7 +252,7 @@ function buildCvForm() {
     '<div class="cv-dialog" role="dialog" aria-modal="true" aria-labelledby="cvTitle">' +
       '<div class="cv-head">' +
         '<div class="cv-head-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg></div>' +
-        '<div class="cv-head-text"><h3 id="cvTitle">Share Your CV</h3><p>Fill in your details and upload your resume &middot; takes about 2 minutes</p></div>' +
+        '<div class="cv-head-text"><h3 id="cvTitle">Share Your CV</h3><p>Fill in your details and upload your resume &middot</p></div>' +
         '<button type="button" class="cv-close" id="cvClose" aria-label="Close">&times;</button>' +
       '</div>' +
 
@@ -267,10 +267,10 @@ function buildCvForm() {
         '</div>' +
         '<div class="cv-row">' +
           cvField('Years of Experience', 'experience', 'e.g. 3 or 3.5', { inputmode: 'decimal', maxlength: 4 }) +
-          cvField('Current CTC <small class="field-sub">(per annum)</small>', 'current_ctc', 'e.g. 6.5', { inputmode: 'decimal', maxlength: 6 }) +
+          cvField('Current CTC <small class="field-sub">(per annum)</small>', 'current_ctc', 'e.g. 6.5', { inputmode: 'decimal', maxlength: 6, optional: true }) +
         '</div>' +
         '<div class="cv-row cv-row-full">' +
-          cvField('Position Preferred', 'position', 'e.g. GIS Expert, Hydraulic Engineer') +
+          cvField('Position Preferred', 'position', 'e.g. GIS Expert, Hydraulic Engineer', { optional: true }) +
         '</div>' +
 
         '<label class="apply-field" data-field="cover_letter">' +
@@ -348,10 +348,7 @@ function validateCvForm(form) {
   if (!v.experience) errors.experience = 'Please enter your years of experience.';
   else if (!/^\d{1,2}(\.\d)?$/.test(v.experience) || parseFloat(v.experience) > 50) errors.experience = 'Enter a number, e.g. 3 or 3.5';
 
-  if (!v.current_ctc) errors.current_ctc = 'Please enter your current CTC.';
-  else if (!/^\d{1,3}(\.\d{1,2})?$/.test(v.current_ctc)) errors.current_ctc = 'Enter your CTC per annum, e.g. 6.5';
-
-  if (!v.position) errors.position = 'Please enter your preferred position.';
+  if (v.current_ctc && !/^\d{1,3}(\.\d{1,2})?$/.test(v.current_ctc)) errors.current_ctc = 'Enter your CTC per annum, e.g. 6.5';
 
   const fileErr = validateCvFile(form.elements.cv.files[0]);
   if (fileErr) errors.cv = fileErr;
@@ -408,10 +405,13 @@ function bindCvInputRules(form) {
 }
 
 function bindCvBullets(form) {
-  const ta = form.elements.cover_letter;
+  bindBullets(form.elements.cover_letter, document.getElementById('cvBulletBtn'));
+}
 
+// Bullet support for any textarea (used by Share CV cover letter and Apply message)
+function bindBullets(ta, btn) {
   // Bullet button: insert a bullet at the cursor (on a new line if needed)
-  document.getElementById('cvBulletBtn').addEventListener('click', () => {
+  btn.addEventListener('click', () => {
     const pos = ta.selectionStart;
     const before = ta.value.slice(0, pos);
     const after = ta.value.slice(pos);
@@ -536,7 +536,7 @@ function submitCv(form) {
       btn.disabled = false;
       btn.textContent = 'Send CV →';
       const g = n => form.elements[n].value.trim();
-      const subject = encodeURIComponent('CV Submission: ' + g('position'));
+      const subject = encodeURIComponent('CV Submission' + (g('position') ? ': ' + g('position') : ''));
       const body = encodeURIComponent(
         'Name: ' + g('first_name') + '\nEmail: ' + g('email') + '\nMobile: ' + g('mobile') +
         '\nLocation: ' + g('location') + '\nExperience: ' + g('experience') + ' yrs' +
@@ -615,7 +615,7 @@ function buildApplyForm(job) {
     '<div class="cv-dialog" role="dialog" aria-modal="true" aria-labelledby="cvTitle">' +
       '<div class="cv-head">' +
         '<div class="cv-head-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>' +
-        '<div class="cv-head-text"><h3 id="cvTitle">Apply for this Position</h3><p>' + escapeHTML(job.title) + '</p></div>' +
+        '<div class="cv-head-text"><h3 id="cvTitle">Apply For This Position</h3><p>' + escapeHTML(job.title) + '</p></div>' +
         '<button type="button" class="cv-close" id="cvClose" aria-label="Close">&times;</button>' +
       '</div>' +
 
@@ -645,8 +645,12 @@ function buildApplyForm(job) {
           '</div>' +
         '</div>' +
 
+        '<div class="mail-bullet-bar">' +
+          '<button type="button" class="cv-bullet-btn" id="mailBulletBtn">• Add bullet</button>' +
+        '</div>' +
+
         '<div class="mail-body-wrap">' +
-          '<textarea class="mail-body" name="message" rows="8" maxlength="1500" aria-label="Message" placeholder="• Your key skills (e.g. ArcGIS, EPANET, AutoCAD)&#10;• Major projects you have worked on&#10;• Why you want to join Ecometrix"></textarea>' +
+          '<textarea class="mail-body" name="message" rows="8" maxlength="1500" aria-label="Message" placeholder="Cover Letter"></textarea>' +
           '<span class="mail-grip" id="mailGrip" title="Drag to resize" aria-hidden="true"></span>' +
         '</div>' +
 
@@ -768,6 +772,7 @@ function openApplyPopup(job) {
   });
 
   bindMailResize(form.elements.message, document.getElementById('mailGrip'));
+  bindBullets(form.elements.message, document.getElementById('mailBulletBtn'));
   bindCvFile(form);
   form.addEventListener('submit', (e) => {
     e.preventDefault();
