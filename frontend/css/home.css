@@ -1513,3 +1513,7 @@
 
 /* Puducherry: same green + border as other states */
 .im-state[data-state="Puducherry"] { stroke-width: 0.14px; } /* shape is scaled x6, so this renders the same border as other states */
+/* Odisha highlighted in orange + Bhubaneswar head office marker */
+.im-pt.im-pt-hq { fill: #f97316; stroke: #ffffff; stroke-width: 2; }
+.im-label.im-label-hq { fill: #fdfdfd; font-weight: 800; }
+.lg-hq { display: inline-block; flex: none; vertical-align: middle; width: 10px; height: 10px; border-radius: 50%; background: #f97316; border: 2px solid #ffffff; }
