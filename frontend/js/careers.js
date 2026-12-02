@@ -93,6 +93,9 @@ const HR_EMAIL = 'hr@ecometrix.co.in';
 // Endpoint that receives the "Share Your CV" form (multipart/form-data)
 const CV_ENDPOINT = '/api/careers/share-cv';
 
+// Endpoint that receives the "Apply Now" form (multipart/form-data, includes job_id + job_title)
+const APPLY_ENDPOINT = '/api/jobs/apply';
+
 function escapeHTML(str) {
   return String(str == null ? '' : str)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -102,9 +105,9 @@ function escapeHTML(str) {
 const PIN_ICON = '<svg class="job-pin" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>';
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Hero "Share Your CV" button opens the CV popup
+  // Hero "Share Your CV" button opens the CV popup (general, no job selected)
   const shareCvBtn = document.getElementById('shareCvBtn');
-  if (shareCvBtn) shareCvBtn.addEventListener('click', openCvModal);
+  if (shareCvBtn) shareCvBtn.addEventListener('click', () => openCvModal());
 
   const container = document.getElementById('jobsListContainer');
   if (!container) return;
@@ -223,7 +226,9 @@ function openJobModal(job) {
 }
 
 /* ==========================================================
-   SHARE YOUR CV POPUP (opened from the hero button)
+   SHARE YOUR CV  +  APPLY NOW  (ONE COMMON FORM)
+   - Share Your CV  -> openCvModal()          (position is typed by user, optional)
+   - Apply Now      -> openApplyPopup(job)    (same form, position auto-filled + locked)
    ========================================================== */
 
 const CV_MAX_SIZE = 10 * 1024 * 1024; // 10 MB
@@ -232,14 +237,14 @@ const CV_EMAIL_RE = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)*\.[A-Z
 const CV_MOBILE_RE = /^[6-9]\d{9}$/; // 10-digit Indian mobile number
 const CV_TEXT_FIELDS = ['first_name', 'email', 'mobile', 'location', 'experience', 'current_ctc', 'position'];
 
-const UPLOAD_ICON = '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M16 8l-4-4-4 4M12 4v12"/></svg>';
-
 function cvField(label, name, placeholder, opts) {
   opts = opts || {};
   return '' +
     '<label class="apply-field" data-field="' + name + '">' +
       '<span>' + label + (opts.optional ? '' : ' <b>*</b>') + '</span>' +
       '<input type="' + (opts.type || 'text') + '" name="' + name + '" placeholder="' + placeholder + '"' +
+        (opts.value ? ' value="' + escapeHTML(opts.value) + '"' : '') +
+        (opts.readonly ? ' readonly tabindex="-1"' : '') +
         (opts.inputmode ? ' inputmode="' + opts.inputmode + '"' : '') +
         (opts.maxlength ? ' maxlength="' + opts.maxlength + '"' : '') +
         (opts.autocomplete ? ' autocomplete="' + opts.autocomplete + '"' : '') + '>' +
@@ -247,16 +252,36 @@ function cvField(label, name, placeholder, opts) {
     '</label>';
 }
 
-function buildCvForm() {
+// job = undefined  -> "Share Your CV" form
+// job = {...}      -> "Apply Now" form for that position (same fields, position locked)
+function buildCvForm(job) {
+  const isApply = !!job;
+
+  const iconSvg = isApply
+    ? '<svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>'
+    : '<svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>';
+
+  const title = isApply ? 'Apply For This Position' : 'Share Your CV';
+  const subTitle = isApply ? escapeHTML(job.title) : 'Fill in your details and upload your resume';
+  const submitLabel = isApply ? 'Apply Now →' : 'Send CV →';
+
+  const positionField = isApply
+    ? cvField('Position Applying For', 'position', '', { value: job.title, readonly: true, optional: true })
+    : cvField('Position Preferred', 'position', 'e.g. GIS Expert, Hydraulic Engineer', { optional: true });
+
   return '' +
     '<div class="cv-dialog" role="dialog" aria-modal="true" aria-labelledby="cvTitle">' +
       '<div class="cv-head">' +
-        '<div class="cv-head-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg></div>' +
-        '<div class="cv-head-text"><h3 id="cvTitle">Share Your CV</h3><p>Fill in your details and upload your resume &middot</p></div>' +
+        '<div class="cv-head-icon">' + iconSvg + '</div>' +
+        '<div class="cv-head-text"><h3 id="cvTitle">' + title + '</h3><p>' + subTitle + '</p></div>' +
         '<button type="button" class="cv-close" id="cvClose" aria-label="Close">&times;</button>' +
       '</div>' +
 
       '<form id="cvShareForm" class="cv-form" novalidate>' +
+        (isApply
+          ? '<input type="hidden" name="job_id" value="' + escapeHTML(job.id) + '">' +
+            '<input type="hidden" name="job_title" value="' + escapeHTML(job.title) + '">'
+          : '') +
         '<div class="cv-row">' +
           cvField('First Name', 'first_name', 'e.g. Priya', { autocomplete: 'given-name' }) +
           cvField('Email ID', 'email', 'you@example.com', { type: 'email', autocomplete: 'email' }) +
@@ -270,7 +295,7 @@ function buildCvForm() {
           cvField('Current CTC <small class="field-sub">(per annum)</small>', 'current_ctc', 'e.g. 6.5', { inputmode: 'decimal', maxlength: 6, optional: true }) +
         '</div>' +
         '<div class="cv-row cv-row-full">' +
-          cvField('Position Preferred', 'position', 'e.g. GIS Expert, Hydraulic Engineer', { optional: true }) +
+          positionField +
         '</div>' +
 
         '<label class="apply-field" data-field="cover_letter">' +
@@ -295,7 +320,7 @@ function buildCvForm() {
 
         '<div class="cv-actions">' +
           '<span class="apply-note">Your details are only used for hiring at Ecometrix.</span>' +
-          '<button type="submit" class="apply-submit" id="cvSubmitBtn">Send CV →</button>' +
+          '<button type="submit" class="apply-submit" id="cvSubmitBtn" data-label="' + submitLabel + '">' + submitLabel + '</button>' +
         '</div>' +
       '</form>' +
     '</div>';
@@ -408,7 +433,7 @@ function bindCvBullets(form) {
   bindBullets(form.elements.cover_letter, document.getElementById('cvBulletBtn'));
 }
 
-// Bullet support for any textarea (used by Share CV cover letter and Apply message)
+// Bullet support for any textarea
 function bindBullets(ta, btn) {
   // Bullet button: insert a bullet at the cursor (on a new line if needed)
   btn.addEventListener('click', () => {
@@ -501,7 +526,9 @@ function bindCvFile(form) {
   });
 }
 
-function submitCv(form) {
+// job = undefined -> Share CV submit, job = {...} -> Apply submit
+function submitCv(form, job) {
+  const isApply = !!job;
   const errors = validateCvForm(form);
   CV_TEXT_FIELDS.concat('cv').forEach(n => setCvError(form, n, errors[n] || ''));
 
@@ -513,6 +540,7 @@ function submitCv(form) {
   }
 
   const btn = document.getElementById('cvSubmitBtn');
+  const btnLabel = btn.dataset.label || btn.textContent;
   btn.disabled = true;
   btn.textContent = 'Sending...';
   document.getElementById('cvFormMsg').style.display = 'none';
@@ -521,7 +549,7 @@ function submitCv(form) {
   fd.set('mobile', '+91' + form.elements.mobile.value.trim());
 
   // multipart upload: the browser sets the Content-Type header itself
-  fetch(CV_ENDPOINT, { method: 'POST', body: fd })
+  fetch(isApply ? APPLY_ENDPOINT : CV_ENDPOINT, { method: 'POST', body: fd })
     .then(res => {
       if (!res.ok) throw new Error('Server error ' + res.status);
       return res.json().catch(() => ({}));
@@ -529,24 +557,33 @@ function submitCv(form) {
     .then(() => {
       form.reset();
       btn.textContent = 'Sent ✓';
-      showCvMsg('Thank you! Your CV has been received. Our HR team will contact you soon.', true);
+      showCvMsg(
+        isApply
+          ? 'Application sent successfully! Our HR team will get in touch soon.'
+          : 'Thank you! Your CV has been received. Our HR team will contact you soon.',
+        true
+      );
       setTimeout(closeCvModal, 2800);
     })
     .catch(() => {
       btn.disabled = false;
-      btn.textContent = 'Send CV →';
+      btn.textContent = btnLabel;
       const g = n => form.elements[n].value.trim();
-      const subject = encodeURIComponent('CV Submission' + (g('position') ? ': ' + g('position') : ''));
+      const subject = encodeURIComponent(
+        isApply
+          ? 'Application for ' + job.title
+          : 'CV Submission' + (g('position') ? ': ' + g('position') : '')
+      );
       const body = encodeURIComponent(
         'Name: ' + g('first_name') + '\nEmail: ' + g('email') + '\nMobile: ' + g('mobile') +
         '\nLocation: ' + g('location') + '\nExperience: ' + g('experience') + ' yrs' +
-        '\nCurrent CTC (per annum): ' + g('current_ctc') + '\nPreferred Position: ' + g('position') +
+        '\nCurrent CTC (per annum): ' + g('current_ctc') + '\nPosition: ' + g('position') +
         '\n\n' + g('cover_letter')
       );
       const el = document.getElementById('cvFormMsg');
       el.className = 'apply-msg err';
       el.style.display = 'block';
-      el.innerHTML = 'We couldn\'t send your CV online. Please try again, or ' +
+      el.innerHTML = 'We couldn\'t send your ' + (isApply ? 'application' : 'CV') + ' online. Please try again, or ' +
         '<a href="mailto:' + HR_EMAIL + '?subject=' + subject + '&body=' + body + '">email us</a> (attach your CV).';
     });
 }
@@ -585,8 +622,9 @@ function openPopup(html) {
   return overlay;
 }
 
-function openCvModal() {
-  if (!openPopup(buildCvForm())) return;
+// Common opener for both popups
+function openCvForm(job) {
+  if (!openPopup(buildCvForm(job))) return;
 
   const form = document.getElementById('cvShareForm');
   bindCvInputRules(form);
@@ -594,189 +632,17 @@ function openCvModal() {
   bindCvFile(form);
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    submitCv(form);
+    submitCv(form, job);
   });
   form.elements.first_name.focus();
 }
 
-/* ==========================================================
-   APPLY NOW POPUP (mail-style: From / To / Subject / Message / Attachment)
-   ========================================================== */
-
-// Endpoint that receives the application (multipart/form-data with the CV file)
-const APPLY_ENDPOINT = '/api/jobs/apply';
-
-function buildApplyForm(job) {
-  const subject = 'Application for ' + job.title;
-  const clip = '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>';
-  const plane = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
-
-  return '' +
-    '<div class="cv-dialog" role="dialog" aria-modal="true" aria-labelledby="cvTitle">' +
-      '<div class="cv-head">' +
-        '<div class="cv-head-icon"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>' +
-        '<div class="cv-head-text"><h3 id="cvTitle">Apply For This Position</h3><p>' + escapeHTML(job.title) + '</p></div>' +
-        '<button type="button" class="cv-close" id="cvClose" aria-label="Close">&times;</button>' +
-      '</div>' +
-
-      '<form id="jobApplyForm" class="cv-form mail-form" novalidate>' +
-        '<input type="hidden" name="job_id" value="' + job.id + '">' +
-        '<input type="hidden" name="job_title" value="' + escapeHTML(job.title) + '">' +
-
-        '<div class="mail-field" data-field="email">' +
-          '<div class="mail-row">' +
-            '<span class="mail-label">From</span>' +
-            '<input type="email" name="email" placeholder="Your email ID (e.g. you@example.com)" autocomplete="email">' +
-          '</div>' +
-          '<small class="field-err"></small>' +
-        '</div>' +
-
-        '<div class="mail-field">' +
-          '<div class="mail-row">' +
-            '<span class="mail-label">To</span>' +
-            '<span class="mail-chip"><span class="mail-avatar">E</span>Ecometrix HR &lt;' + escapeHTML(HR_EMAIL) + '&gt;</span>' +
-          '</div>' +
-        '</div>' +
-
-        '<div class="mail-field">' +
-          '<div class="mail-row">' +
-            '<span class="mail-label">Subject</span>' +
-            '<input type="text" name="subject" value="' + escapeHTML(subject) + '" readonly>' +
-          '</div>' +
-        '</div>' +
-
-        '<div class="mail-bullet-bar">' +
-          '<button type="button" class="cv-bullet-btn" id="mailBulletBtn">• Add bullet</button>' +
-        '</div>' +
-
-        '<div class="mail-body-wrap">' +
-          '<textarea class="mail-body" name="message" rows="8" maxlength="1500" aria-label="Message" placeholder="Cover Letter"></textarea>' +
-          '<span class="mail-grip" id="mailGrip" title="Drag to resize" aria-hidden="true"></span>' +
-        '</div>' +
-
-        '<div class="mail-field" data-field="cv">' +
-          '<label class="mail-attach" id="cvDrop">' +
-            '<input type="file" name="cv" id="cvFile" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">' +
-            '<span class="mail-attach-ico">' + clip + '</span>' +
-            '<span class="mail-attach-text">' +
-              '<span class="mail-attach-name" id="cvFileName">Attach your CV / Resume <b>*</b></span>' +
-              '<span class="mail-attach-sub" id="cvFileSub">PDF, DOC or DOCX &middot; max 10 MB</span>' +
-            '</span>' +
-            '<button type="button" class="mail-attach-remove" id="cvRemove" aria-label="Remove file">&times;</button>' +
-          '</label>' +
-          '<small class="field-err"></small>' +
-        '</div>' +
-
-        '<div id="cvFormMsg" class="apply-msg" role="alert"></div>' +
-      '</form>' +
-
-      '<div class="mail-toolbar">' +
-        '<button type="submit" form="jobApplyForm" class="mail-send" id="cvSubmitBtn">Send ' + plane + '</button>' +
-        '<span class="mail-tip">Your details are only used for hiring at Ecometrix.</span>' +
-      '</div>' +
-    '</div>';
+// "Share Your CV" (hero button)
+function openCvModal() {
+  openCvForm();
 }
 
-function validateApplyForm(form) {
-  const errors = {};
-  const email = form.elements.email.value.trim();
-
-  if (!email) errors.email = 'Please enter your email ID.';
-  else if (!CV_EMAIL_RE.test(email)) errors.email = 'Enter a valid email, e.g. name@example.com';
-
-  const fileErr = validateCvFile(form.elements.cv.files[0]);
-  if (fileErr) errors.cv = fileErr;
-
-  return errors;
-}
-
-function submitApply(form, job) {
-  const errors = validateApplyForm(form);
-  ['email', 'cv'].forEach(n => setCvError(form, n, errors[n] || ''));
-
-  if (Object.keys(errors).length) {
-    showCvMsg('Please correct the highlighted fields.', false);
-    const first = form.querySelector('.has-error input');
-    if (first) first.focus();
-    return;
-  }
-
-  const btn = document.getElementById('cvSubmitBtn');
-  btn.disabled = true;
-  btn.dataset.label = btn.innerHTML;
-  btn.textContent = 'Sending...';
-  document.getElementById('cvFormMsg').style.display = 'none';
-
-  // multipart upload: the browser sets the Content-Type header itself
-  fetch(APPLY_ENDPOINT, { method: 'POST', body: new FormData(form) })
-    .then(res => {
-      if (!res.ok) throw new Error('Server error ' + res.status);
-      return res.json().catch(() => ({}));
-    })
-    .then(() => {
-      form.reset();
-      btn.textContent = 'Sent ✓';
-      showCvMsg('Application sent successfully! EMC HR team will get in touch soon.', true);
-      setTimeout(closeCvModal, 2800);
-    })
-    .catch(() => {
-      btn.disabled = false;
-      btn.innerHTML = btn.dataset.label;
-      const subject = encodeURIComponent('Application for ' + job.title);
-      const body = encodeURIComponent(
-        'Position: ' + job.title + '\nEmail: ' + form.elements.email.value.trim() +
-        '\n\n' + form.elements.message.value
-      );
-      const el = document.getElementById('cvFormMsg');
-      el.className = 'apply-msg err';
-      el.style.display = 'block';
-      el.innerHTML = 'We couldn\'t send your application online. Please try again, or ' +
-        '<a href="mailto:' + HR_EMAIL + '?subject=' + subject + '&body=' + body + '">email us</a> (attach your CV).';
-    });
-}
-
-// Drag handle to resize the message box (works with mouse and touch)
-function bindMailResize(textarea, grip) {
-  const MIN_H = 120;
-  const MAX_H = 600;
-  let startY = 0;
-  let startH = 0;
-
-  grip.addEventListener('pointerdown', (e) => {
-    e.preventDefault();
-    startY = e.clientY;
-    startH = textarea.offsetHeight;
-    grip.setPointerCapture(e.pointerId);
-  });
-
-  grip.addEventListener('pointermove', (e) => {
-    if (!grip.hasPointerCapture(e.pointerId)) return;
-    const h = Math.min(MAX_H, Math.max(MIN_H, startH + (e.clientY - startY)));
-    textarea.style.height = h + 'px';
-  });
-}
-
+// "Apply Now" (job card) -> same form, position auto-filled from the job
 function openApplyPopup(job) {
-  if (!openPopup(buildApplyForm(job))) return;
-
-  const form = document.getElementById('jobApplyForm');
-
-  // Email: no spaces allowed; clear error while typing
-  form.elements.email.addEventListener('input', function () {
-    this.value = this.value.replace(/\s/g, '');
-    setCvError(form, 'email', '');
-  });
-  form.elements.email.addEventListener('blur', function () {
-    if (!this.value.trim()) return;
-    setCvError(form, 'email', validateApplyForm(form).email || '');
-  });
-
-  bindMailResize(form.elements.message, document.getElementById('mailGrip'));
-  bindBullets(form.elements.message, document.getElementById('mailBulletBtn'));
-  bindCvFile(form);
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    submitApply(form, job);
-  });
-  form.elements.email.focus();
+  openCvForm(job);
 }
