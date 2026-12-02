@@ -1,6 +1,4 @@
-/* =========================================================
-   CONTACT PAGE  (prefix: ct-)
-   ========================================================= */
+
 
 /* ---------- Container ---------- */
 .ct-container {
@@ -413,7 +411,7 @@ textarea.ct-input {
   align-self: flex-start;
 }
 
-/* Map  (address bar on top in a single line, map below).
+/* Map  (address bar on top, map below).
    flex: 1  ->  the map takes ALL the height left in the column,
    so it ends exactly at the bottom of the form panel. */
 .ct-map {
@@ -431,9 +429,7 @@ textarea.ct-input {
   margin-bottom: 0;
 }
 
-/* Map viewport: the iframe is pushed up inside it, so Google's own
-   address card (top of the embedded map) is cropped out.
-   Change --ct-map-crop to show more / less of the top part. */
+/* Map viewport */
 .ct-map-view {
   --ct-map-crop: 0px;   /* 0 = map shown fully (no crop) */
   position: relative;
@@ -452,7 +448,40 @@ textarea.ct-input {
   border: 0;
 }
 
-/* address bar above the map: single line */
+/* Blank panel: jis office ka map nahi milta (e.g. Patna) */
+.ct-map-empty {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  background: var(--bg-light, #F3F4F6);
+  color: var(--text-muted);
+}
+
+.ct-map-empty svg {
+  color: var(--primary-green);
+  opacity: 0.55;
+}
+
+.ct-map-empty-text {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.ct-map-view.is-empty .ct-map-empty {
+  display: flex;
+}
+
+.ct-map-view.is-empty .ct-map-frame {
+  display: none;
+}
+
+/* address bar above the map */
 .ct-map-address {
   display: flex;
   align-items: flex-start;   /* long address wraps to 2-3 lines, pin stays at the top */
