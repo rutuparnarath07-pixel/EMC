@@ -417,24 +417,31 @@
             </div>
           </div>
 
-          <!-- MAP: address bar on top (one line), map below -->
+          <!-- MAP: address bar on top, map below. Patna = blank panel (map not available) -->
           <div class="ct-map">
             <div class="ct-map-address" id="ctMapAddressRow">
               <svg width="14" height="14" fill="none" stroke="currentColor"
                 stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path
                   d="M12 2a8 8 0 00-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 00-8-8z" /><circle
                   cx="12" cy="10" r="3" /></svg>
-              <span id="ctMapAddress" title="DCB 119, 1st Floor, DLF Cybercity, Patia, Bhubaneswar, Odisha – 751024">DCB 119, 1st Floor, DLF Cybercity, Patia, Bhubaneswar, Odisha – 751024</span>
+              <span id="ctMapAddress">DCB 119, 1st Floor, DLF Cybercity, Patia, Bhubaneswar, Odisha – 751024</span>
             </div>
 
-            <!-- Google's address card inside the map is as tall as the search text (q=...).
-                 Short query text in the JS below = short card. -->
-            <div class="ct-map-view">
+            <div class="ct-map-view" id="ctMapView">
               <iframe class="ct-map-frame" id="ctMapFrame"
                 title="Office location map"
                 src="https://maps.google.com/maps?q=DLF+Cybercity,+Patia,+Bhubaneswar&t=h&z=17&ie=UTF8&output=embed"
                 width="100%" height="350" allowfullscreen
                 loading="lazy"></iframe>
+
+              <!-- Blank panel: only shown when an office has no map (Patna) -->
+              <div class="ct-map-empty" id="ctMapEmpty" aria-live="polite">
+                <svg width="34" height="34" fill="none" stroke="currentColor"
+                  stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path
+                    d="M12 2a8 8 0 00-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 00-8-8z" /><circle
+                    cx="12" cy="10" r="3" /></svg>
+                <span class="ct-map-empty-text">Map not available for this location</span>
+              </div>
             </div>
           </div>
 
@@ -640,7 +647,7 @@
             </div>
           </div>
           <!-- [HIDDEN] Subscribe to Insights (newsletter) block - remove this comment wrapper to restore
-<div class="footer-slogan">
+         <div class="footer-slogan">
              <div class="handwritten-quote-light">People Places Progress
                 Together</div> 
             <div class="footer-newsletter-box">
@@ -774,84 +781,96 @@
     <script src="js/cookie-consent.js"></script>
     <script src="js/chatbot.js"></script>
     <script>
-      /* =====================================================
-         OFFICE LOCATOR  (corporate + regional offices -> map)
-         `address` = map ke upar dikhne wala poora address
-         `query`   = Google Map par locate hone wala search text
-         ===================================================== */
       (function () {
+        /* HAR OFFICE KE FIELDS:
+           address : map ke upar bar mein poora address
+           query   : exact address / building (pin ke liye)
+           area    : area / mohalle ka naam (Google isse area ki dotted BOUNDARY dikhata hai)
+           use     : 'exact' -> pin wala map  |  'area' -> area ki boundary wala map  |  'none' -> blank
+           zoom    : exact ke liye 17, area ke liye 15-16
+           coords  : (optional) "lat,lng" - exact pin ke liye
+           Kisi bhi office ko area map chahiye to bas use: 'area' kar do. */
         var OFFICES = {
           corporate: {
-            name: 'Ecometrix Consultants Pvt. Ltd.',
             address: 'DCB 119, 1st Floor, DLF Cybercity, Patia, Bhubaneswar, Odisha – 751024',
             query: 'DLF Cybercity, Patia, Bhubaneswar',
-            zoom: 17
+            area:  'Patia, Bhubaneswar, Odisha',
+            use: 'exact', zoom: 17, coords: ''
           },
           bhopal: {
-            name: 'Bhopal Regional Office',
             address: 'C/o Alka Saxena, J-103 Bharati Niketan (Near Ram Mandir), Kailash Nagar, Huzur, Bhopal – 462023, Madhya Pradesh',
             query: 'J-103 Bharati Niketan, Kailash Nagar, Huzur, Bhopal 462023',
-            zoom: 17
+            area:  'Kailash Nagar, Bairagarh, Bhopal, Madhya Pradesh 462030',
+            use: 'area', zoom: 16, coords: ''
           },
           chennai: {
-            name: 'Chennai Regional Office',
             address: 'No. 7, Indira Nagar 5th Cross Street, First Avenue, Indira Nagar, Virugambakkam, Chennai – 600020, Tamil Nadu',
             query: 'Ecometrix Consultants Pvt Ltd, 7, Indira Nagar 5th Cross St, First Avenue, Indira Nagar, Virugambakkam, Chennai, Tamil Nadu 600020',
-            zoom: 17
+            area:  'Indira Nagar, Virugambakkam, Chennai, Tamil Nadu 600092',
+            use: 'exact', zoom: 17, coords: ''
           },
           guwahati: {
-            name: 'Guwahati Regional Office',
             address: 'C/o Deepa Barua, House No. 87, Rukmini Gaon (Near Bahani Path), Guwahati – 781022, Assam',
             query: 'House No 87, Rukmini Gaon, Near Bahani Path, Guwahati 781022',
-            zoom: 17
+            area:  'Rukmini Gaon, Guwahati, Assam 781022',
+            use: 'area', zoom: 14, coords: ''
           },
           hyderabad: {
-            name: 'Hyderabad Regional Office',
             address: 'C/o MSK Consultants & Engineers Pvt. Ltd., 6-3-841/A/2, Suite G-2, Ground Floor, Arun Adity Residency, Ameerpet, Hyderabad – 500038, Telangana',
             query: 'Arun Adity Residency, 6-3-841/A/2, Ameerpet, Hyderabad 500038',
-            zoom: 17
+            area:  'Ameerpet, Hyderabad, Telangana 500038',
+            use: 'area', zoom: 14, coords: ''
           },
           noida: {
-            name: 'Noida Regional Office',
             address: 'C/o alt.f Coworking 142, Ground Floor, Plot No. 21 & 21A, Sector 142, Noida Expressway, Noida – 201305, Uttar Pradesh',
             query: 'alt.f Coworking, Plot 21, Sector 142, Noida Expressway, Noida 201305',
-            zoom: 17
+            area:  'Sector 142, Noida, Uttar Pradesh 201305',
+            use: 'area', zoom: 13, coords: ''
           },
           patna: {
-            name: 'Patna Regional Office',
             address: 'C/o Ayaz Ahmad, Ward-6, Chanderdai, Araira, Patna – 854312, Bihar',
             query: 'Chanderdai, Araira, Patna 854312',
-            zoom: 15
+            area:  'Chanderdai, Araira, Bihar 854312',
+            use: 'area', zoom: 15, coords: ''
           },
           puducherry: {
-            name: 'Puducherry Regional Office',
             address: 'Flat No. 301, 33 Sri Saai Surguru Residency, Thiyagaraja Street, Raja Nagar, Pudupalaiyam, Puducherry – 605005',
             query: '33 Sri Saai Surguru Residency, Thiyagaraja Street, Raja Nagar, Pudupalaiyam, Puducherry 605005',
-            zoom: 17
+            area:  'Raja Nagar, Pudupalaiyam, Puducherry 605005',
+            use: 'exact', zoom: 17, coords: ''
           },
           vadodara: {
-            name: 'Vadodara Regional Office',
             address: 'Unit No. 1101-1105, A Block, 11th Floor, Neptune Trion, Sarabhai IT Campus (Opp. Courtyard Marriott, Genda Circle), Vadodara – 390023, Gujarat',
             query: 'Neptune Trion, Sarabhai IT Campus, Genda Circle, Vadodara 390023',
-            zoom: 17
+            area:  'Genda Circle, Vadodara, Gujarat 390023',
+            use: 'exact', zoom: 17, coords: ''
           }
         };
 
         var frame   = document.getElementById('ctMapFrame');
+        var view    = document.getElementById('ctMapView');
         var addrEl  = document.getElementById('ctMapAddress');
         var buttons = document.querySelectorAll('[data-office]');
-        var mapType = 'h';   // h = satellite (labels ke saath), m = normal map
-        if (!frame || !addrEl || !buttons.length) return;
+        var mapType = 'h';   /* h = satellite + labels, k = pure satellite, m = normal map */
+        if (!frame || !addrEl || !view || !buttons.length) return;
 
         function showOffice(key) {
           var o = OFFICES[key];
           if (!o) return;
 
-          frame.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(o.query) +
-                      '&t=' + mapType + '&z=' + o.zoom + '&ie=UTF8&output=embed';
-
+          /* address bar: hamesha poora address */
           addrEl.textContent = o.address;
-          addrEl.title = o.address;   // lamba address hover par poora dikhega
+          addrEl.title = o.address;
+
+          if (o.use === 'none') {
+            view.classList.add('is-empty');
+            frame.src = 'about:blank';
+          } else {
+            view.classList.remove('is-empty');
+            var q = (o.use === 'area') ? o.area : (o.coords || o.query);
+            frame.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(q) +
+                        '&t=' + mapType + '&z=' + o.zoom + '&ie=UTF8&output=embed';
+          }
 
           var box = document.getElementById('ctRegionBox');
           if (box) box.classList.toggle('is-active', key !== 'corporate');
