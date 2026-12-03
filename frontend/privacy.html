@@ -13,118 +13,7 @@
     <link rel="stylesheet" href="css/modal.css">
     <link rel="stylesheet" href="css/about.css">
     <script src="js/i18n.js"></script>
-    <style>
-    .legal-container {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 48px;
-      margin: 48px 0 80px;
-    }
-    .legal-toc {
-      position: sticky;
-      top: 100px;
-      background: #FFFFFF;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-      height: fit-content;
-    }
-    .legal-toc-title {
-      font-size: 0.875rem;
-      font-weight: 800;
-      color: var(--navy-text);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 16px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid var(--primary-green);
-    }
-    .legal-toc-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .legal-toc-link {
-      font-size: 0.84375rem;
-      color: var(--text-muted);
-      font-weight: 500;
-      transition: var(--transition-fast);
-      text-decoration: none;
-      display: block;
-      line-height: 1.4;
-    }
-    .legal-toc-link:hover {
-      color: var(--primary-green);
-      transform: translateX(4px);
-    }
-    .legal-body {
-      background: #FFFFFF;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 48px;
-      box-shadow: var(--shadow-sm);
-    }
-    .legal-section {
-      margin-bottom: 40px;
-      scroll-margin-top: 100px;
-    }
-    .legal-section:last-child {
-      margin-bottom: 0;
-    }
-    .legal-h2 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--navy-text);
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .legal-h2::before {
-      content: '';
-      width: 4px;
-      height: 24px;
-      background: var(--primary-green);
-      border-radius: 2px;
-      display: inline-block;
-    }
-    .legal-p {
-      font-size: 0.9375rem;
-      color: var(--text-body);
-      line-height: 1.75;
-      margin-bottom: 16px;
-    }
-    .legal-list {
-      margin-left: 20px;
-      margin-bottom: 20px;
-      color: var(--text-body);
-      font-size: 0.9375rem;
-      line-height: 1.7;
-    }
-    .legal-list li {
-      margin-bottom: 8px;
-    }
-    .legal-notice-box {
-      background: var(--light-green-bg);
-      border-left: 4px solid var(--primary-green);
-      padding: 20px 24px;
-      border-radius: 0 var(--radius-md) var(--radius-md) 0;
-      margin: 24px 0;
-    }
-    @media (max-width: 992px) {
-      .legal-container {
-        grid-template-columns: 1fr;
-      }
-      .legal-toc {
-        display: none;
-      }
-      .legal-body {
-        padding: 24px;
-      }
-    }
-  </style>
+    <link rel="stylesheet" href="css/privacy.css">
     <link rel="stylesheet" href="css/responsive.css">
   </head>
   <body>
@@ -286,69 +175,65 @@
     </div>
 
     <!-- PAGE HERO -->
-    <section id="main-content" tabindex="-1" class="page-hero">
-      <div class="container">
-        <div class="breadcrumbs">
+    <section id="main-content" tabindex="-1" class="privacy-hero">
+      <div class="privacy-wrapper">
+        <div class="privacy-breadcrumbs">
           <a href="index.html">Home</a>
           <span>›</span>
           <span>Privacy Policy</span>
         </div>
-        <div class="page-hero-grid">
+        <div class="privacy-hero-grid">
           <div>
-            <h1 class="page-hero-title">Privacy <span>Policy</span></h1>
-            <div class="page-hero-sub"
-              style="font-size:1.125rem; font-weight:700; color:var(--navy-text);">Data
+            <h1 class="privacy-hero-title">Privacy <span>Policy</span></h1>
+            <div class="privacy-hero-sub">Data
               Governance, Security Controls & DPDP Act Compliance</div>
-            <p
-              style="color:var(--text-body); max-width:540px; line-height:1.65;">
+            <p class="privacy-hero-text">
               Ecometrix Consultants Pvt. Ltd. (EMC) is committed to safeguarding
               personal, technical, and institutional data with the highest
               corporate data protection standards.
             </p>
           </div>
-          <div style="text-align:right;">
-            <div class="handwritten-quote" style="font-size:2.2rem;">Integrity
-              Privacy Trust</div>
+          <div class="privacy-hero-side">
           </div>
         </div>
       </div>
     </section>
 
-    <!-- LEGAL CONTENT CONTAINER -->
-    <section class="container legal-container">
+    <!-- PRIVACY CONTENT CONTAINER -->
+    <section class="privacy-wrapper privacy-container">
       <!-- STICKY TABLE OF CONTENTS -->
-      <aside class="legal-toc">
-        <div class="legal-toc-title">Table of Contents</div>
-        <ul class="legal-toc-list">
-          <li><a href="#section-1" class="legal-toc-link">1. Executive Summary &
+      <aside class="privacy-toc">
+        <div class="privacy-toc-title">Table of Contents</div>
+        <ul class="privacy-toc-list">
+          <li><a href="#section-1" class="privacy-toc-link">1. Executive Summary &
               Scope</a></li>
-          <li><a href="#section-2" class="legal-toc-link">2. Statutory Framework
+          <li><a href="#section-2" class="privacy-toc-link">2. Statutory Framework
               Compliance</a></li>
-          <li><a href="#section-3" class="legal-toc-link">3. Categories of Data
+          <li><a href="#section-3" class="privacy-toc-link">3. Categories of Data
               Collected</a></li>
-          <li><a href="#section-4" class="legal-toc-link">4. Purpose of Data
+          <li><a href="#section-4" class="privacy-toc-link">4. Purpose of Data
               Processing</a></li>
-          <li><a href="#section-5" class="legal-toc-link">5. Data Security &
+          <li><a href="#section-5" class="privacy-toc-link">5. Data Security &
               Encryption</a></li>
-          <li><a href="#section-6" class="legal-toc-link">6. Retention &
+          <li><a href="#section-6" class="privacy-toc-link">6. Retention &
               Disposal Policy</a></li>
-          <li><a href="#section-7" class="legal-toc-link">7. Disclosure to Third
+          <li><a href="#section-7" class="privacy-toc-link">7. Disclosure to Third
               Parties</a></li>
-          <li><a href="#section-8" class="legal-toc-link">8. Cookies & Tracking
+          <li><a href="#section-8" class="privacy-toc-link">8. Cookies & Tracking
               Technologies</a></li>
-          <li><a href="#section-9" class="legal-toc-link">9. Data Principal
+          <li><a href="#section-9" class="privacy-toc-link">9. Data Principal
               Rights</a></li>
-          <li><a href="#section-10" class="legal-toc-link">10. Grievance Officer
+          <li><a href="#section-10" class="privacy-toc-link">10. Grievance Officer
               Contact</a></li>
         </ul>
       </aside>
 
-      <!-- LEGAL TEXT BODY -->
-      <main class="legal-body">
+      <!-- PRIVACY TEXT BODY -->
+      <main class="privacy-body">
 
-        <div id="section-1" class="legal-section">
-          <h2 class="legal-h2">1. Executive Summary & Scope</h2>
-          <p class="legal-p">
+        <div id="section-1" class="privacy-section">
+          <h2 class="privacy-heading">1. Executive Summary & Scope</h2>
+          <p class="privacy-text">
             This Privacy Policy ("Policy") governs the collection, storage,
             processing, transfer, and protection of personal data and digital
             technical assets by <strong>Ecometrix Consultants Pvt. Ltd.
@@ -356,14 +241,14 @@
             multidisciplinary engineering and technical consultancy registered
             under the Companies Act, India, with headquarters in Odisha.
           </p>
-          <p class="legal-p">
+          <p class="privacy-text">
             This Policy applies to all individuals, corporate entities,
             municipal authorities, project partners, job applicants, and
             visitors accessing our website (<code>www.ecometrix.co.in</code>),
             digital portals, GIS dashboards, and related consultancy platforms
             ("Services").
           </p>
-          <div class="legal-notice-box">
+          <div class="privacy-notice">
             <strong>Key Commitment:</strong> EMC strictly enforces zero-sale
             policies on personal data. All data collected is solely processed
             for legitimate corporate consultancy purposes, institutional project
@@ -371,13 +256,13 @@
           </div>
         </div>
 
-        <div id="section-2" class="legal-section">
-          <h2 class="legal-h2">2. Statutory Framework Compliance</h2>
-          <p class="legal-p">
+        <div id="section-2" class="privacy-section">
+          <h2 class="privacy-heading">2. Statutory Framework Compliance</h2>
+          <p class="privacy-text">
             EMC complies with all applicable national and international data
             privacy laws and standards, including but not limited to:
           </p>
-          <ul class="legal-list">
+          <ul class="privacy-list">
             <li><strong>Digital Personal Data Protection Act (DPDP Act),
                 2023</strong> (India).</li>
             <li><strong>Information Technology Act, 2000</strong> and IT
@@ -391,13 +276,13 @@
           </ul>
         </div>
 
-        <div id="section-3" class="legal-section">
-          <h2 class="legal-h2">3. Categories of Data Collected</h2>
-          <p class="legal-p">
+        <div id="section-3" class="privacy-section">
+          <h2 class="privacy-heading">3. Categories of Data Collected</h2>
+          <p class="privacy-text">
             In the course of providing consultancy services and operating our
             website, EMC collects the following categories of information:
           </p>
-          <ul class="legal-list">
+          <ul class="privacy-list">
             <li><strong>Personal Identification Data:</strong> Full name,
               professional designation, organizational affiliation, official
               email address, telephone numbers submitted via contact or proposal
@@ -416,14 +301,14 @@
           </ul>
         </div>
 
-        <div id="section-4" class="legal-section">
-          <h2 class="legal-h2">4. Purpose of Data Processing</h2>
-          <p class="legal-p">
+        <div id="section-4" class="privacy-section">
+          <h2 class="privacy-heading">4. Purpose of Data Processing</h2>
+          <p class="privacy-text">
             EMC processes collected data strictly under lawful bases, including
             contract execution, legal obligations, and legitimate corporate
             interests:
           </p>
-          <ul class="legal-list">
+          <ul class="privacy-list">
             <li>Executing technical consultancy contracts, DPR preparation, and
               PMC project supervision.</li>
             <li>Processing job applications and conducting background
@@ -437,14 +322,14 @@
           </ul>
         </div>
 
-        <div id="section-5" class="legal-section">
-          <h2 class="legal-h2">5. Data Security & Encryption Controls</h2>
-          <p class="legal-p">
+        <div id="section-5" class="privacy-section">
+          <h2 class="privacy-heading">5. Data Security & Encryption Controls</h2>
+          <p class="privacy-text">
             EMC deploys enterprise-grade administrative, physical, and technical
             security safeguards to prevent data loss, unauthorized access,
             disclosure, or alteration:
           </p>
-          <ul class="legal-list">
+          <ul class="privacy-list">
             <li><strong>Encryption Standards:</strong> Data in transit is
               encrypted using HTTPS / TLS 1.3 encryption; server repositories
               enforce AES-256 bit encryption at rest.</li>
@@ -457,9 +342,9 @@
           </ul>
         </div>
 
-        <div id="section-6" class="legal-section">
-          <h2 class="legal-h2">6. Retention & Disposal Policy</h2>
-          <p class="legal-p">
+        <div id="section-6" class="privacy-section">
+          <h2 class="privacy-heading">6. Retention & Disposal Policy</h2>
+          <p class="privacy-text">
             Personal and project data is retained only for as long as necessary
             to fulfill the purposes for which it was collected or to satisfy
             statutory requirement limits (e.g., 8 years under Indian Corporate
@@ -469,13 +354,13 @@
           </p>
         </div>
 
-        <div id="section-7" class="legal-section">
-          <h2 class="legal-h2">7. Disclosure to Third Parties</h2>
-          <p class="legal-p">
+        <div id="section-7" class="privacy-section">
+          <h2 class="privacy-heading">7. Disclosure to Third Parties</h2>
+          <p class="privacy-text">
             EMC does not sell, trade, or rent personal data. We disclose
             information only to:
           </p>
-          <ul class="legal-list">
+          <ul class="privacy-list">
             <li>Government bodies, state water boards, and municipal
               corporations when required by law or contract.</li>
             <li>Multilateral funding agencies (JICA, World Bank, ADB) as
@@ -486,9 +371,9 @@
           </ul>
         </div>
 
-        <div id="section-8" class="legal-section">
-          <h2 class="legal-h2">8. Cookies & Tracking Technologies</h2>
-          <p class="legal-p">
+        <div id="section-8" class="privacy-section">
+          <h2 class="privacy-heading">8. Cookies & Tracking Technologies</h2>
+          <p class="privacy-text">
             Our website uses essential technical cookies and anonymous
             analytical cookies to optimize performance, remember session
             parameters, and capture aggregated visitor statistics (such as the
@@ -497,13 +382,13 @@
           </p>
         </div>
 
-        <div id="section-9" class="legal-section">
-          <h2 class="legal-h2">9. Data Principal Rights</h2>
-          <p class="legal-p">
+        <div id="section-9" class="privacy-section">
+          <h2 class="privacy-heading">9. Data Principal Rights</h2>
+          <p class="privacy-text">
             Under the DPDP Act 2023, Data Principals possess the following
             rights regarding their personal data held by EMC:
           </p>
-          <ul class="legal-list">
+          <ul class="privacy-list">
             <li>Right to access summary of personal data being processed.</li>
             <li>Right to correction, completion, and updating of inaccurate
               data.</li>
@@ -514,13 +399,13 @@
           </ul>
         </div>
 
-        <div id="section-10" class="legal-section">
-          <h2 class="legal-h2">10. Grievance Officer Contact</h2>
-          <p class="legal-p">
+        <div id="section-10" class="privacy-section">
+          <h2 class="privacy-heading">10. Grievance Officer Contact</h2>
+          <p class="privacy-text">
             For inquiries, data access requests, or privacy grievances, please
             contact our Data Governance Officer:
           </p>
-          <div class="legal-notice-box">
+          <div class="privacy-notice">
             <strong>Data Protection Officer</strong><br>
             Ecometrix Consultants Pvt. Ltd.<br>
             DCB 119, 1st Floor, DLF Cybercity, Patia, Bhubaneswar – 751024,
