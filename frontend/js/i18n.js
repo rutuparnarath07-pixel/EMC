@@ -219,9 +219,14 @@ function applyLanguageTranslation(lang) {
   });
 }
 
+/* LANGUAGE (EN/HI/OD) COMMENTED OUT - site hamesha English me rahegi
 document.addEventListener('DOMContentLoaded', () => {
   const savedLang = localStorage.getItem('emc_language') || 'en';
   applyLanguageTranslation(savedLang);
 });
+*/
+/* Purani saved Hindi/Odia setting hata do, taaki koi page us language me atak na jaye */
+try { localStorage.removeItem('emc_language'); } catch (err) {}
+document.documentElement.setAttribute('lang', 'en');
 
 window.applyLanguageTranslation = applyLanguageTranslation;
