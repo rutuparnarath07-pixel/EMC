@@ -1,4 +1,3 @@
-
 document.addEventListener('DOMContentLoaded', () => {
   const header = document.querySelector('.site-header');
   window.addEventListener('scroll', () => {
@@ -14,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initPreferenceModal();
   initThemeSystem();
   initA11ySystem();
-  initLanguageSwitcher();
+  // initLanguageSwitcher(); // LANGUAGE (EN/HI/OD) commented out
   initBackToTopButton();
   initKeyboardShortcuts();
 });
@@ -34,7 +33,7 @@ function getOrCreatePrefOverlay() {
           <button type="button" class="emc-pref-close" id="closePrefBtn" title="Close Panel">&times;</button>
         </div>
 
-        <!-- Language Selector -->
+        <!-- LANGUAGE SELECTOR (English / Hindi / Odia) - COMMENTED OUT
         <div class="emc-pref-section">
           <div class="emc-pref-section-title"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg> Language / भाषा / ଭାଷା</div>
           <div class="emc-pref-grid">
@@ -52,6 +51,8 @@ function getOrCreatePrefOverlay() {
             </button>
           </div>
         </div>
+
+        -->
 
         <!-- Theme Switcher -->
         <div class="emc-pref-section">
@@ -84,7 +85,7 @@ function getOrCreatePrefOverlay() {
     document.body.appendChild(prefOverlay);
     initThemeSystem();
     initA11ySystem();
-    initLanguageSwitcher();
+    // initLanguageSwitcher(); // LANGUAGE (EN/HI/OD) commented out
   }
   return prefOverlay;
 }
@@ -96,9 +97,11 @@ function initPreferenceModal() {
       e.stopPropagation();
       const prefOverlay = getOrCreatePrefOverlay();
       prefOverlay.classList.add('open');
+      updateThemeButtonIcons(document.documentElement.getAttribute('data-theme') || 'light');
+      syncA11yButtons();
     }
 
-    const closeBtn = e.target.closest('#closePrefBtn');
+    const closeBtn = e.target.closest('#closePrefBtn, #emcPrefCloseBtn');
     if (closeBtn) {
       const prefOverlay = document.getElementById('emcPrefOverlay');
       if (prefOverlay) prefOverlay.classList.remove('open');
@@ -110,6 +113,13 @@ function initPreferenceModal() {
     }
   });
 }
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const o = document.getElementById('emcPrefOverlay');
+    if (o) o.classList.remove('open');
+  }
+});
 
 function initMobileNav() {
   const header = document.querySelector('.site-header');
@@ -207,25 +217,92 @@ function initActiveNavLink() {
   }
 }
 
+/* ---------- Theme / Font size / High contrast (work on every page) ---------- */
+var EMC_FONT_STEPS = ['small', 'medium', 'large', 'xlarge'];
+var emcPrefsBound = false;
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  try { localStorage.setItem('emc_theme', theme); } catch (err) {}
+  updateThemeButtonIcons(theme);
+}
+
+function applyFontSize(size) {
+  if (EMC_FONT_STEPS.indexOf(size) === -1) size = 'medium';
+  document.documentElement.setAttribute('data-font-size', size);
+  try { localStorage.setItem('emc_font_size', size); } catch (err) {}
+  syncA11yButtons();
+}
+
+function applyContrast(on) {
+  if (on) {
+    document.documentElement.setAttribute('data-contrast', 'high');
+    try { localStorage.setItem('emc_contrast', 'high'); } catch (err) {}
+  } else {
+    document.documentElement.removeAttribute('data-contrast');
+    try { localStorage.removeItem('emc_contrast'); } catch (err) {}
+  }
+  syncA11yButtons();
+}
+
+function syncA11yButtons() {
+  const size = document.documentElement.getAttribute('data-font-size') || 'medium';
+  const isHigh = document.documentElement.getAttribute('data-contrast') === 'high';
+  document.querySelectorAll('[data-a11y-action]').forEach(btn => {
+    const act = btn.getAttribute('data-a11y-action');
+    if (act === 'contrast') {
+      btn.classList.toggle('active', isHigh);
+      btn.setAttribute('aria-pressed', String(isHigh));
+    } else if (act === 'font-reset') {
+      btn.classList.toggle('active', size === 'medium');
+    } else if (EMC_FONT_STEPS.indexOf(act) !== -1 && btn.classList.contains('font-size-btn')) {
+      btn.classList.toggle('active', act === size);
+    }
+  });
+}
+
+function bindPrefsOnce() {
+  if (emcPrefsBound) return;
+  emcPrefsBound = true;
+  /* One delegated listener => no double-toggle, works for panels created later */
+  document.addEventListener('click', (e) => {
+    const themeBtn = e.target.closest('.theme-toggle-btn, .theme-opt-btn, .theme-option');
+    if (themeBtn) {
+      e.preventDefault();
+      let next = themeBtn.getAttribute('data-theme-val');
+      if (!next) {
+        next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      }
+      applyTheme(next);
+      return;
+    }
+    const a11yBtn = e.target.closest('[data-a11y-action]');
+    if (a11yBtn) {
+      e.preventDefault();
+      const action = a11yBtn.getAttribute('data-a11y-action');
+      const cur = document.documentElement.getAttribute('data-font-size') || 'medium';
+      const i = Math.max(0, EMC_FONT_STEPS.indexOf(cur));
+      if (action === 'contrast') {
+        applyContrast(document.documentElement.getAttribute('data-contrast') !== 'high');
+      } else if (action === 'font-dec') {
+        applyFontSize(EMC_FONT_STEPS[Math.max(0, i - 1)]);
+      } else if (action === 'font-inc') {
+        applyFontSize(EMC_FONT_STEPS[Math.min(EMC_FONT_STEPS.length - 1, i + 1)]);
+      } else if (action === 'font-reset') {
+        applyFontSize('medium');
+      } else if (EMC_FONT_STEPS.indexOf(action) !== -1) {
+        applyFontSize(action);
+      }
+    }
+  });
+}
+
 function initThemeSystem() {
-  const savedTheme = localStorage.getItem('emc_theme') || 'light';
+  let savedTheme = 'light';
+  try { savedTheme = localStorage.getItem('emc_theme') || 'light'; } catch (err) {}
   document.documentElement.setAttribute('data-theme', savedTheme);
   updateThemeButtonIcons(savedTheme);
-
-  document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const targetVal = btn.getAttribute('data-theme-val');
-      let nextTheme = targetVal;
-      if (!nextTheme) {
-        const current = document.documentElement.getAttribute('data-theme');
-        nextTheme = current === 'dark' ? 'light' : 'dark';
-      }
-      document.documentElement.setAttribute('data-theme', nextTheme);
-      localStorage.setItem('emc_theme', nextTheme);
-      updateThemeButtonIcons(nextTheme);
-    });
-  });
+  bindPrefsOnce();
 }
 
 function updateThemeButtonIcons(theme) {
@@ -236,45 +313,26 @@ function updateThemeButtonIcons(theme) {
     btn.setAttribute('title', theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode');
   });
 
-  document.querySelectorAll('.theme-opt-btn').forEach(btn => {
-    if (btn.getAttribute('data-theme-val') === theme) {
-      btn.classList.add('active');
-    } else {
-      btn.classList.remove('active');
-    }
+  document.querySelectorAll('.theme-opt-btn, .theme-option').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-theme-val') === theme);
   });
 }
 
 function initA11ySystem() {
-  const savedFontSize = localStorage.getItem('emc_font_size') || 'medium';
+  let savedFontSize = 'medium', savedContrast = null;
+  try {
+    savedFontSize = localStorage.getItem('emc_font_size') || 'medium';
+    savedContrast = localStorage.getItem('emc_contrast');
+  } catch (err) {}
   document.documentElement.setAttribute('data-font-size', savedFontSize);
-
-  const savedContrast = localStorage.getItem('emc_contrast');
   if (savedContrast === 'high') {
     document.documentElement.setAttribute('data-contrast', 'high');
   }
-
-  document.querySelectorAll('[data-a11y-action]').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const action = btn.getAttribute('data-a11y-action');
-      if (action === 'contrast') {
-        const isHigh = document.documentElement.getAttribute('data-contrast') === 'high';
-        if (isHigh) {
-          document.documentElement.removeAttribute('data-contrast');
-          localStorage.removeItem('emc_contrast');
-        } else {
-          document.documentElement.setAttribute('data-contrast', 'high');
-          localStorage.setItem('emc_contrast', 'high');
-        }
-      } else if (['small', 'medium', 'large', 'xlarge'].includes(action)) {
-        document.documentElement.setAttribute('data-font-size', action);
-        localStorage.setItem('emc_font_size', action);
-      }
-    });
-  });
+  bindPrefsOnce();
+  syncA11yButtons();
 }
 
+/* LANGUAGE SWITCHER (EN/HI/OD) - COMMENTED OUT
 function initLanguageSwitcher() {
   const savedLang = localStorage.getItem('emc_language') || 'en';
   if (window.applyLanguageTranslation) {
@@ -291,6 +349,7 @@ function initLanguageSwitcher() {
     });
   });
 }
+*/
 
 function initBackToTopButton() {
   let btn = document.getElementById('backToTopBtn');
