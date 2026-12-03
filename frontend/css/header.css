@@ -1176,3 +1176,15 @@
     transition: none;
   }
 }
+/* Active state for font-size buttons & high-contrast toggle (accessibility panel) */
+.font-size-btn.active {
+  background: var(--primary-green);
+  color: #FFFFFF;
+  border-color: var(--primary-green);
+}
+
+.high-contrast-toggle-btn.active {
+  border-color: #FFFF00;
+  background: #000000;
+  color: #FFFF00;
+}
