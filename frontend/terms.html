@@ -12,118 +12,7 @@
     <link rel="stylesheet" href="css/footer.css">
     <link rel="stylesheet" href="css/modal.css">
     <link rel="stylesheet" href="css/about.css">
-    <style>
-    .legal-container {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 48px;
-      margin: 48px 0 80px;
-    }
-    .legal-toc {
-      position: sticky;
-      top: 100px;
-      background: #FFFFFF;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-      height: fit-content;
-    }
-    .legal-toc-title {
-      font-size: 0.875rem;
-      font-weight: 800;
-      color: var(--navy-text);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 16px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid var(--primary-green);
-    }
-    .legal-toc-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .legal-toc-link {
-      font-size: 0.84375rem;
-      color: var(--text-muted);
-      font-weight: 500;
-      transition: var(--transition-fast);
-      text-decoration: none;
-      display: block;
-      line-height: 1.4;
-    }
-    .legal-toc-link:hover {
-      color: var(--primary-green);
-      transform: translateX(4px);
-    }
-    .legal-body {
-      background: #FFFFFF;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 48px;
-      box-shadow: var(--shadow-sm);
-    }
-    .legal-section {
-      margin-bottom: 40px;
-      scroll-margin-top: 100px;
-    }
-    .legal-section:last-child {
-      margin-bottom: 0;
-    }
-    .legal-h2 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--navy-text);
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .legal-h2::before {
-      content: '';
-      width: 4px;
-      height: 24px;
-      background: var(--primary-green);
-      border-radius: 2px;
-      display: inline-block;
-    }
-    .legal-p {
-      font-size: 0.9375rem;
-      color: var(--text-body);
-      line-height: 1.75;
-      margin-bottom: 16px;
-    }
-    .legal-list {
-      margin-left: 20px;
-      margin-bottom: 20px;
-      color: var(--text-body);
-      font-size: 0.9375rem;
-      line-height: 1.7;
-    }
-    .legal-list li {
-      margin-bottom: 8px;
-    }
-    .legal-notice-box {
-      background: var(--light-green-bg);
-      border-left: 4px solid var(--primary-green);
-      padding: 20px 24px;
-      border-radius: 0 var(--radius-md) var(--radius-md) 0;
-      margin: 24px 0;
-    }
-    @media (max-width: 992px) {
-      .legal-container {
-        grid-template-columns: 1fr;
-      }
-      .legal-toc {
-        display: none;
-      }
-      .legal-body {
-        padding: 24px;
-      }
-    }
-  </style>
+    <link rel="stylesheet" href="css/terms.css">
     <link rel="stylesheet" href="css/responsive.css">
   </head>
   <body>
@@ -285,69 +174,65 @@
     </div>
 
     <!-- PAGE HERO -->
-    <section id="main-content" tabindex="-1" class="page-hero">
-      <div class="container">
-        <div class="breadcrumbs">
+    <section id="main-content" tabindex="-1" class="terms-hero">
+      <div class="terms-wrapper">
+        <div class="terms-breadcrumbs">
           <a href="index.html">Home</a>
           <span>›</span>
           <span>Terms of Use</span>
         </div>
-        <div class="page-hero-grid">
+        <div class="terms-hero-grid">
           <div>
-            <h1 class="page-hero-title">Terms of <span>Use</span></h1>
-            <div class="page-hero-sub"
-              style="font-size:1.125rem; font-weight:700; color:var(--navy-text);">Corporate
+            <h1 class="terms-hero-title">Terms of <span>Use</span></h1>
+            <div class="terms-hero-sub">Corporate
               Governance & Website Terms of Engagement</div>
-            <p
-              style="color:var(--text-body); max-width:540px; line-height:1.65;">
+            <p class="terms-hero-text">
               These Terms of Use govern access to and usage of the corporate
               digital platforms, project materials, and technical documentation
               of Ecometrix Consultants Pvt. Ltd. (EMC).
             </p>
           </div>
-          <div style="text-align:right;">
-            <div class="handwritten-quote" style="font-size:2.2rem;">Governance
-              Ethics Compliance</div>
+          <div class="terms-hero-side">
           </div>
         </div>
       </div>
     </section>
 
-    <!-- LEGAL CONTENT CONTAINER -->
-    <section class="container legal-container">
+    <!-- TERMS CONTENT CONTAINER -->
+    <section class="terms-wrapper terms-container">
       <!-- STICKY TABLE OF CONTENTS -->
-      <aside class="legal-toc">
-        <div class="legal-toc-title">Table of Contents</div>
-        <ul class="legal-toc-list">
-          <li><a href="#section-1" class="legal-toc-link">1. Binding
+      <aside class="terms-toc">
+        <div class="terms-toc-title">Table of Contents</div>
+        <ul class="terms-toc-list">
+          <li><a href="#section-1" class="terms-toc-link">1. Binding
               Agreement</a></li>
-          <li><a href="#section-2" class="legal-toc-link">2. Intellectual
+          <li><a href="#section-2" class="terms-toc-link">2. Intellectual
               Property Rights</a></li>
-          <li><a href="#section-3" class="legal-toc-link">3. Authorized &
+          <li><a href="#section-3" class="terms-toc-link">3. Authorized &
               Prohibited Use</a></li>
-          <li><a href="#section-4" class="legal-toc-link">4. Consultancy
+          <li><a href="#section-4" class="terms-toc-link">4. Consultancy
               Disclaimers</a></li>
-          <li><a href="#section-5" class="legal-toc-link">5. Spatial & Technical
+          <li><a href="#section-5" class="terms-toc-link">5. Spatial & Technical
               Data</a></li>
-          <li><a href="#section-6" class="legal-toc-link">6. User Submissions &
+          <li><a href="#section-6" class="terms-toc-link">6. User Submissions &
               Proposals</a></li>
-          <li><a href="#section-7" class="legal-toc-link">7. Limitation of
+          <li><a href="#section-7" class="terms-toc-link">7. Limitation of
               Liability</a></li>
-          <li><a href="#section-8" class="legal-toc-link">8.
+          <li><a href="#section-8" class="terms-toc-link">8.
               Indemnification</a></li>
-          <li><a href="#section-9" class="legal-toc-link">9. Governing Law &
+          <li><a href="#section-9" class="terms-toc-link">9. Governing Law &
               Jurisdiction</a></li>
-          <li><a href="#section-10" class="legal-toc-link">10. Legal Notice &
+          <li><a href="#section-10" class="terms-toc-link">10. Legal Notice &
               Inquiries</a></li>
         </ul>
       </aside>
 
-      <!-- LEGAL TEXT BODY -->
-      <main class="legal-body">
+      <!-- TERMS TEXT BODY -->
+      <main class="terms-body">
 
-        <div id="section-1" class="legal-section">
-          <h2 class="legal-h2">1. Binding Agreement</h2>
-          <p class="legal-p">
+        <div id="section-1" class="terms-section">
+          <h2 class="terms-heading">1. Binding Agreement</h2>
+          <p class="terms-text">
             By accessing, browsing, or utilizing the corporate website
             (<code>www.ecometrix.co.in</code>), GIS portals, case study
             publications, or project repositories of <strong>Ecometrix
@@ -355,7 +240,7 @@
             have read, understood, and agreed to be bound by these Terms of Use
             ("Terms").
           </p>
-          <p class="legal-p">
+          <p class="terms-text">
             If you are accessing these platforms on behalf of a government
             authority, municipal corporation, donor agency, or private
             enterprise, you represent and warrant that you possess full legal
@@ -363,9 +248,9 @@
           </p>
         </div>
 
-        <div id="section-2" class="legal-section">
-          <h2 class="legal-h2">2. Intellectual Property Rights</h2>
-          <p class="legal-p">
+        <div id="section-2" class="terms-section">
+          <h2 class="terms-heading">2. Intellectual Property Rights</h2>
+          <p class="terms-text">
             All proprietary materials displayed on or accessible through this
             website — including but not limited to corporate logos, engineering
             diagrams, Detailed Project Reports (DPR excerpts), GIS map layouts,
@@ -375,7 +260,7 @@
             under the Indian Copyright Act, 1957, Trademarks Act, 1999, and
             international IP conventions.
           </p>
-          <div class="legal-notice-box">
+          <div class="terms-notice">
             <strong>Restricted License:</strong> No portion of EMC's technical
             publications, case studies, or architectural blueprints may be
             copied, reproduced, reverse-engineered, or redistributed for
@@ -384,14 +269,14 @@
           </div>
         </div>
 
-        <div id="section-3" class="legal-section">
-          <h2 class="legal-h2">3. Authorized & Prohibited Use</h2>
-          <p class="legal-p">
+        <div id="section-3" class="terms-section">
+          <h2 class="terms-heading">3. Authorized & Prohibited Use</h2>
+          <p class="terms-text">
             Users are granted a limited, revocable, non-exclusive license to
             view website content for informational, evaluation, and
             non-commercial research purposes. You explicitly agree NOT to:
           </p>
-          <ul class="legal-list">
+          <ul class="terms-list">
             <li>Use automated web crawlers, bots, or scraping tools to extract
               proprietary project databases or staff profiles.</li>
             <li>Attempt unauthorized access to server backends, database
@@ -403,15 +288,15 @@
           </ul>
         </div>
 
-        <div id="section-4" class="legal-section">
-          <h2 class="legal-h2">4. Consultancy Disclaimers</h2>
-          <p class="legal-p">
+        <div id="section-4" class="terms-section">
+          <h2 class="terms-heading">4. Consultancy Disclaimers</h2>
+          <p class="terms-text">
             Information published on this website regarding completed
             infrastructure projects, feasibility statistics, lives impacted
             metric aggregations, and technical methodologies is provided for
             general background illustrative purposes.
           </p>
-          <p class="legal-p">
+          <p class="terms-text">
             Nothing contained on this site constitutes a formal binding
             engineering opinion, architectural certification, or contractual
             tender bid. Formal consultancy engagements require execution of a
@@ -420,9 +305,9 @@
           </p>
         </div>
 
-        <div id="section-5" class="legal-section">
-          <h2 class="legal-h2">5. Spatial & Technical Data Accuracy</h2>
-          <p class="legal-p">
+        <div id="section-5" class="terms-section">
+          <h2 class="terms-heading">5. Spatial & Technical Data Accuracy</h2>
+          <p class="terms-text">
             While EMC exercises rigorous quality assurance (QA/QC) in preparing
             technical content, web-based GIS visualizations and project
             statistics are summary representations. EMC makes no explicit
@@ -432,9 +317,9 @@
           </p>
         </div>
 
-        <div id="section-6" class="legal-section">
-          <h2 class="legal-h2">6. User Submissions & Proposals</h2>
-          <p class="legal-p">
+        <div id="section-6" class="terms-section">
+          <h2 class="terms-heading">6. User Submissions & Proposals</h2>
+          <p class="terms-text">
             Any communication, RFP document, or job application resume
             transmitted to EMC via website forms or official email channels is
             treated as non-confidential for operational evaluation purposes,
@@ -443,9 +328,9 @@
           </p>
         </div>
 
-        <div id="section-7" class="legal-section">
-          <h2 class="legal-h2">7. Limitation of Liability</h2>
-          <p class="legal-p">
+        <div id="section-7" class="terms-section">
+          <h2 class="terms-heading">7. Limitation of Liability</h2>
+          <p class="terms-text">
             To the maximum extent permitted by applicable law, EMC, its
             Directors, Officers, Advisors, or Employees shall not be liable for
             any direct, indirect, incidental, consequential, or punitive damages
@@ -454,9 +339,9 @@
           </p>
         </div>
 
-        <div id="section-8" class="legal-section">
-          <h2 class="legal-h2">8. Indemnification</h2>
-          <p class="legal-p">
+        <div id="section-8" class="terms-section">
+          <h2 class="terms-heading">8. Indemnification</h2>
+          <p class="terms-text">
             You agree to defend, indemnify, and hold harmless EMC, its
             subsidiaries, affiliates, directors, and officers from and against
             any claims, liabilities, damages, losses, or expenses (including
@@ -465,9 +350,9 @@
           </p>
         </div>
 
-        <div id="section-9" class="legal-section">
-          <h2 class="legal-h2">9. Governing Law & Jurisdiction</h2>
-          <p class="legal-p">
+        <div id="section-9" class="terms-section">
+          <h2 class="terms-heading">9. Governing Law & Jurisdiction</h2>
+          <p class="terms-text">
             These Terms are governed by and construed in accordance with the
             laws of the Republic of India. Any legal action or proceeding
             arising out of these Terms or use of the site shall be subject to
@@ -476,13 +361,13 @@
           </p>
         </div>
 
-        <div id="section-10" class="legal-section">
-          <h2 class="legal-h2">10. Legal Notice & Inquiries</h2>
-          <p class="legal-p">
+        <div id="section-10" class="terms-section">
+          <h2 class="terms-heading">10. Legal Notice & Inquiries</h2>
+          <p class="terms-text">
             For legal inquiries, copyright permissions, or formal notices,
             please contact:
           </p>
-          <div class="legal-notice-box">
+          <div class="terms-notice">
             <strong>Legal & Compliance Department</strong><br>
             Ecometrix Consultants Pvt. Ltd.<br>
             DCB 119, 1st Floor, DLF Cybercity, Patia, Bhubaneswar – 751024,
