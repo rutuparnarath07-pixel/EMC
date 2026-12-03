@@ -1,4 +1,6 @@
-
+/* =========================================================
+   CONTACT PAGE  (prefix: ct-)
+   ========================================================= */
 
 /* ---------- Container ---------- */
 .ct-container {
@@ -317,7 +319,8 @@ textarea.ct-input {
   color: var(--primary-green);
 }
 
-/* Terms */
+/* ---------- Terms checkbox ----------
+   High specificity + !important so no global checkbox rule can hide it */
 .ct-terms {
   display: flex;
   align-items: center;
@@ -325,15 +328,25 @@ textarea.ct-input {
   margin: 2px 0 14px;
 }
 
-.ct-terms-check {
-  width: 18px;
-  height: 18px;
+.ct-form-panel input.ct-terms-check,
+.ct-form-panel .ct-terms input[type="checkbox"] {
+  -webkit-appearance: checkbox !important;
+  appearance: auto !important;
+  display: inline-block !important;
+  position: static !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  margin: 0 !important;
   flex-shrink: 0;
-  accent-color: var(--primary-green);
   cursor: pointer;
+  accent-color: var(--primary-green);
 }
 
-.ct-terms-label {
+.ct-form-panel .ct-terms-label {
   font-size: 0.875rem;
   color: var(--text-body);
   cursor: pointer;
@@ -344,7 +357,8 @@ textarea.ct-input {
   text-decoration: underline;
 }
 
-/* Captcha */
+/* ---------- Captcha ("I'm not a robot") ----------
+   Custom button, NOT a native checkbox, so global checkbox CSS cannot break it */
 .ct-captcha {
   display: flex;
   align-items: center;
@@ -355,24 +369,92 @@ textarea.ct-input {
   padding: 12px 18px;
   max-width: 300px;
   margin-bottom: 16px;
+  transition: var(--transition);
 }
 
-.ct-captcha-check {
-  display: flex;
+.ct-captcha button.ct-captcha-check {
+  display: flex !important;
   align-items: center;
   gap: 12px;
+  width: auto;
+  padding: 0 !important;
+  margin: 0;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--navy-text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: left;
   cursor: pointer;
   user-select: none;
-  font-size: 0.875rem;
-  color: var(--navy-text);
-  font-weight: 500;
 }
 
-.ct-captcha-check input[type="checkbox"] {
-  width: 22px;
-  height: 22px;
-  accent-color: var(--primary-green);
-  cursor: pointer;
+.ct-captcha-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  background: #FFFFFF;
+  border: 2px solid #9CA3AF;
+  border-radius: 4px;
+  transition: var(--transition);
+}
+
+.ct-captcha-box svg {
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.ct-captcha-check:hover .ct-captcha-box {
+  border-color: var(--primary-green);
+}
+
+.ct-captcha-check:focus-visible {
+  outline: 3px solid var(--green-tint);
+  outline-offset: 4px;
+}
+
+.ct-captcha-spinner {
+  display: none;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border: 3px solid #D1D5DB;
+  border-top-color: var(--primary-green);
+  border-radius: 50%;
+  animation: ctSpin 0.7s linear infinite;
+}
+
+.ct-captcha.is-loading .ct-captcha-box {
+  display: none;
+}
+
+.ct-captcha.is-loading .ct-captcha-spinner {
+  display: inline-block;
+}
+
+.ct-captcha.is-verified {
+  border-color: var(--primary-green);
+  background: var(--light-green-bg);
+}
+
+.ct-captcha.is-verified .ct-captcha-box {
+  background: var(--primary-green);
+  border-color: var(--primary-green);
+}
+
+.ct-captcha.is-verified .ct-captcha-box svg {
+  opacity: 1;
+}
+
+@keyframes ctSpin {
+  to { transform: rotate(360deg); }
 }
 
 .ct-captcha-brand {
@@ -391,6 +473,32 @@ textarea.ct-input {
 
 .ct-captcha-small {
   font-size: 0.55rem;
+}
+
+/* spam trap field: hidden from real users */
+.ct-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* inline error message */
+.ct-form-error {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  color: #B91C1C;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.ct-form-error[hidden] {
+  display: none;
 }
 
 .ct-submit {
@@ -448,7 +556,7 @@ textarea.ct-input {
   border: 0;
 }
 
-/* Blank panel: jis office ka map nahi milta (e.g. Patna) */
+/* Blank panel: shown when an office has no map (e.g. Patna) */
 .ct-map-empty {
   position: absolute;
   inset: 0;
