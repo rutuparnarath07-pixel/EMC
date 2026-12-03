@@ -72,7 +72,7 @@
 .privacy-hero-side {
   position: absolute;
   height: 100%; /* image ki height */
-  bottom: -50px; /* image ko niche: -30px = aur niche */
+  bottom: -20px; /* image ko niche: -30px = aur niche */
   right: 0;
   left: calc(max(0px, (100% - 1250px) / 2) + 620px);
   background: url("../assets/images/Privacy & Terms/Privacy-hero.png") center bottom / 95% 110% no-repeat; /* 95% = chaudai, 110% = image ki height */
