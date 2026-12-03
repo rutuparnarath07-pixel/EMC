@@ -1,0 +1,233 @@
+/* =========================================================
+   TERMS OF USE PAGE
+   File: css/terms.css
+   ========================================================= */
+
+/* ---------- Wrapper ---------- */
+.terms-wrapper {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* ---------- Hero ---------- */
+.terms-hero {
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 28px 0;
+  background: var(--light-green-bg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.terms-breadcrumbs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.terms-breadcrumbs a {
+  text-decoration: none;
+}
+
+.terms-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 560px);
+}
+
+.terms-hero-title {
+  margin-bottom: 12px;
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--navy-text);
+}
+
+.terms-hero-title span {
+  color: var(--primary-green);
+}
+
+.terms-hero-sub {
+  margin-bottom: 12px;
+  font-size: 1.10rem;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--primary-green);
+}
+
+.terms-hero-text {
+  max-width: 540px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-body);
+}
+
+/* Right side transparent image: text khatam hone ke baad se right edge tak */
+.terms-hero-side {
+  position: absolute;
+  height: 100%; /* image ki height */
+  bottom: -20px; /* image ko niche: -30px = aur niche */
+  right: 0;
+  left: calc(max(0px, (100% - 1280px) / 2) + 620px);
+  background: url("../assets/images/Privacy & Terms/Terms-hero.png") center bottom / 95% 110% no-repeat; /* 95% = chaudai, 110% = image ki height */
+  opacity: 0.9; /* transparency: 0.1 halka, 1 poora saaf */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%);
+  mask-image: linear-gradient(to right, transparent, #000 8%);
+  pointer-events: none;
+}
+
+/* ---------- Layout ---------- */
+.terms-container {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 48px;
+  margin-top: 48px;
+  margin-bottom: 80px;
+}
+
+/* ---------- Table of Contents ---------- */
+.terms-toc {
+  position: sticky;
+  top: 100px;
+  height: fit-content;
+  padding: 24px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.terms-toc-title {
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--navy-text);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid var(--primary-green);
+}
+
+.terms-toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+}
+
+.terms-toc-link {
+  display: block;
+  font-size: 0.84375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+.terms-toc-link:hover {
+  color: var(--primary-green);
+  transform: translateX(4px);
+}
+
+/* ---------- Content Body ---------- */
+.terms-body {
+  padding: 48px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.terms-section {
+  margin-bottom: 40px;
+  scroll-margin-top: 100px;
+}
+
+.terms-section:last-child {
+  margin-bottom: 0;
+}
+
+.terms-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--navy-text);
+}
+
+.terms-heading::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 24px;
+  background: var(--primary-green);
+  border-radius: 2px;
+}
+
+.terms-text {
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--text-body);
+}
+
+.terms-list {
+  margin-left: 20px;
+  margin-bottom: 20px;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--text-body);
+}
+
+.terms-list li {
+  margin-bottom: 8px;
+}
+
+.terms-notice {
+  margin: 24px 0;
+  padding: 20px 24px;
+  background: var(--light-green-bg);
+  border-left: 4px solid var(--primary-green);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 992px) {
+  .terms-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .terms-hero {
+    min-height: 0;
+  }
+
+  .terms-hero-side {
+    display: none;
+  }
+
+  .terms-hero-title {
+    font-size: 2rem;
+  }
+
+  .terms-container {
+    grid-template-columns: 1fr;
+  }
+
+  .terms-toc {
+    display: none;
+  }
+
+  .terms-body {
+    padding: 24px;
+  }
+}
