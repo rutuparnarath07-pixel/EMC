@@ -462,7 +462,7 @@ function closeEmconeModal() {
 
 function proceedToEmcone() {
   closeEmconeModal();
-  window.open('https://emcone.ecometrix.co.in', '_blank');
+  window.open('https://emcone.vercel.app/', '_blank');
 }
 
 // Global Exports
