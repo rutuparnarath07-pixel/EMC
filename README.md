@@ -76,3 +76,15 @@ Set `DATABASE_URL` in your `.env` file:
 DATABASE_URL=postgresql://username:password@ep-sample-123456.us-east-2.aws.neon.tech/emcdb?sslmode=require
 ```
 Then run `python backend/init_db.py` to seed NeonDB.
+
+### Career openings and applications
+For local development, set `TALENT_API_BASE_URL` in `.env` to the Talent Acquisition API origin:
+```env
+TALENT_API_BASE_URL=http://localhost:4000
+```
+
+For the Vercel site, set the project's **Root Directory** to `frontend` and add `TALENT_API_BASE_URL` under **Project Settings → Environment Variables**. Use the deployed Talent Acquisition API origin (or its `/api/v1` base), for example:
+```env
+TALENT_API_BASE_URL=https://your-talent-api-host
+```
+The Vercel functions in `frontend/api/` proxy published openings through `/api/jobs` and applications through `/api/jobs/apply`. Locally, the Flask routes in `backend/routes/api.py` provide the same endpoints. Applications are forwarded to the Talent Acquisition API, where the portal stores the submission and sends the applicant confirmation email.
