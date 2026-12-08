@@ -1,99 +1,12 @@
-const JOBS_DATA = [
-  {
-    id: 1,
-    title: "Project Engineer - Water Supply",
-    department: "Engineering",
-    location: "Bhubaneswar, Odisha",
-    type: "Full-time",
-    postedDate: "12 Sep 2026",
-    description: "Support design, hydraulic modeling and project supervision of 24x7 urban water supply projects across Odisha.",
-    responsibilities: [
-      "Prepare detailed project reports (DPRs) and hydraulic network models using EPANET/WaterGEMS.",
-      "Conduct site inspections and supervise contractor execution quality for water treatment plants.",
-      "Coordinate with municipal authorities and client engineering teams."
-    ],
-    requirements: [
-      "B.Tech/M.Tech in Civil / Environmental Engineering.",
-      "3-6 years experience in water supply network engineering.",
-      "Proficiency in EPANET, AutoCAD, and MS Project."
-    ]
-  },
-  {
-    id: 2,
-    title: "GIS Analyst",
-    department: "GIS & IT",
-    location: "Bhubaneswar, Odisha / Remote",
-    type: "Full-time",
-    postedDate: "08 Sep 2026",
-    description: "Work on spatial data analysis, drone mapping integration, and WebGIS utility monitoring platforms.",
-    responsibilities: [
-      "Perform spatial overlays, geodatabase modeling, and drone orthomosaic image processing.",
-      "Develop WebGIS map layers and dashboard widgets."
-    ],
-    requirements: [
-      "Degree in Geoinformatics, Remote Sensing, or GIS.",
-      "2+ years experience with ArcGIS Pro, QGIS, and GeoServer."
-    ]
-  },
-  {
-    id: 3,
-    title: "Environmental Consultant",
-    department: "Environmental",
-    location: "Multiple Locations",
-    type: "Full-time",
-    postedDate: "05 Sep 2026",
-    description: "Conduct environmental impact assessments (EIA), prepare EMPs and support climate adaptation projects.",
-    responsibilities: [
-      "Conduct environmental baseline surveys and public consultation meetings.",
-      "Prepare EIA reports for statutory clearance."
-    ],
-    requirements: [
-      "M.Sc / M.Tech in Environmental Science / Engineering.",
-      "NABET accreditation is preferred."
-    ]
-  },
-  {
-    id: 4,
-    title: "Urban Planner",
-    department: "Urban Planning",
-    location: "Bhubaneswar, Odisha",
-    type: "Full-time",
-    postedDate: "01 Sep 2026",
-    description: "Prepare city development master plans, feasibility studies and urban revitalization strategies.",
-    responsibilities: [
-      "Draft land use zoning maps and municipal utility corridors.",
-      "Synthesize demographic growth projections into infrastructure plans."
-    ],
-    requirements: [
-      "Master of Urban Planning (MUP) / B.Arch.",
-      "3+ years urban planning consultancy experience."
-    ]
-  },
-  {
-    id: 5,
-    title: "Software Developer (Full Stack)",
-    department: "GIS & IT",
-    location: "Bhubaneswar, Odisha / Remote",
-    type: "Full-time",
-    postedDate: "28 Aug 2026",
-    description: "Develop and maintain web-based solutions for infrastructure data portals and smart city dashboards.",
-    responsibilities: [
-      "Build REST APIs with Python/Node.js and modern frontend web components.",
-      "Integrate PostgreSQL/PostGIS spatial databases."
-    ],
-    requirements: [
-      "B.Tech in CS/IT or equivalent experience.",
-      "Strong skills in JavaScript, Python/Flask, and SQL databases."
-    ]
-  }
-];
+let JOBS_DATA = [];
 
 const HR_EMAIL = 'hr@ecometrix.co.in';
 
 // Endpoint that receives the "Share Your CV" form (multipart/form-data)
 const CV_ENDPOINT = '/api/careers/share-cv';
 
-// Endpoint that receives the "Apply Now" form (multipart/form-data, includes job_id + job_title)
+// Website backend proxies these same-origin routes to the Talent Acquisition API.
+const JOBS_ENDPOINT = '/api/jobs?page=1&pageSize=100';
 const APPLY_ENDPOINT = '/api/jobs/apply';
 
 function escapeHTML(str) {
@@ -112,13 +25,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const container = document.getElementById('jobsListContainer');
   if (!container) return;
 
-  renderJobsList(JOBS_DATA, container);
-  setupJobFilters(container);
+  container.innerHTML = '<p class="jobs-empty-msg">Loading current openings...</p>';
+  const filterJobs = setupJobFilters(container);
+  loadCareerJobs()
+    .then(jobs => {
+      JOBS_DATA = jobs;
+      filterJobs();
+    })
+    .catch(error => {
+      console.error('Unable to load career openings:', error);
+      container.innerHTML = '<p class="jobs-empty-msg">Current openings are temporarily unavailable. Please try again later.</p>';
+    });
 
   container.addEventListener('click', (e) => {
     const card = e.target.closest('.job-card');
     if (!card) return;
-    const job = JOBS_DATA.find(j => j.id === parseInt(card.dataset.id, 10));
+    const job = JOBS_DATA.find(j => String(j.id) === card.dataset.id);
     if (!job) return;
     if (e.target.closest('[data-action="apply"]')) {
       openApplyPopup(job);
@@ -128,6 +50,60 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
+function loadCareerJobs() {
+  return fetch(JOBS_ENDPOINT, { headers: { Accept: 'application/json' } })
+    .then(async response => {
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const message = typeof payload.message === 'string'
+          ? payload.message
+          : typeof payload.error === 'string'
+            ? payload.error
+            : payload.error && typeof payload.error.message === 'string'
+              ? payload.error.message
+              : 'Career service returned an error.';
+        throw new Error(message);
+      }
+
+      const jobs = Array.isArray(payload)
+        ? payload
+        : payload.data && Array.isArray(payload.data.items)
+          ? payload.data.items
+          : Array.isArray(payload.items)
+            ? payload.items
+            : null;
+      if (!jobs) throw new Error('Career service returned an unexpected response.');
+
+      return jobs.map(job => {
+        const department = job.department && typeof job.department === 'object'
+          ? job.department.name
+          : job.department;
+        const employmentType = job.employmentType && typeof job.employmentType === 'object'
+          ? job.employmentType.name
+          : job.employmentType;
+        const requirements = [
+          job.requiredQualification,
+          ...(Array.isArray(job.requiredSkills) ? job.requiredSkills : [])
+        ].filter(value => typeof value === 'string' && value.trim());
+        const postedAt = job.publishedAt || job.createdAt || job.postedDate;
+
+        return {
+          id: job.id,
+          title: job.title || '',
+          department: department || '',
+          location: job.location || '',
+          type: employmentType || job.type || '',
+          postedDate: postedAt && !Number.isNaN(new Date(postedAt).getTime())
+            ? new Date(postedAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+            : '',
+          description: job.description || '',
+          responsibilities: Array.isArray(job.responsibilities) ? job.responsibilities : [],
+          requirements
+        };
+      });
+    });
+}
+
 function renderJobsList(data, container) {
   if (data.length === 0) {
     container.innerHTML = '<p class="jobs-empty-msg">No open positions matching your filter.</p>';
@@ -135,7 +111,7 @@ function renderJobsList(data, container) {
   }
 
   container.innerHTML = data.map(job => `
-    <div class="job-card" data-id="${job.id}">
+    <div class="job-card" data-id="${escapeHTML(job.id)}">
       <div class="job-info">
         <div class="job-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></div>
         <div>
@@ -193,6 +169,8 @@ function setupJobFilters(container) {
       filterJobs();
     });
   }
+
+  return filterJobs;
 }
 
 function openJobModal(job) {
@@ -235,7 +213,7 @@ const CV_MAX_SIZE = 10 * 1024 * 1024; // 10 MB
 const CV_ALLOWED_EXT = ['pdf', 'doc', 'docx'];
 const CV_EMAIL_RE = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}$/;
 const CV_MOBILE_RE = /^[6-9]\d{9}$/; // 10-digit Indian mobile number
-const CV_TEXT_FIELDS = ['first_name', 'email', 'mobile', 'location', 'experience', 'current_ctc', 'position'];
+const CV_TEXT_FIELDS = ['full_name', 'email', 'mobile', 'location', 'experience', 'current_ctc', 'position'];
 
 function cvField(label, name, placeholder, opts) {
   opts = opts || {};
@@ -283,7 +261,7 @@ function buildCvForm(job) {
             '<input type="hidden" name="job_title" value="' + escapeHTML(job.title) + '">'
           : '') +
         '<div class="cv-row">' +
-          cvField('First Name', 'first_name', 'e.g. Priya', { autocomplete: 'given-name' }) +
+          cvField('Full Name', 'full_name', 'e.g. Priya Sharma', { autocomplete: 'name' }) +
           cvField('Email ID', 'email', 'you@example.com', { type: 'email', autocomplete: 'email' }) +
         '</div>' +
         '<div class="cv-row">' +
@@ -359,8 +337,8 @@ function validateCvForm(form) {
   CV_TEXT_FIELDS.forEach(n => { v[n] = form.elements[n].value.trim(); });
   const errors = {};
 
-  if (!v.first_name) errors.first_name = 'Please enter your first name.';
-  else if (!/^[A-Za-z][A-Za-z .'\-]{0,49}$/.test(v.first_name)) errors.first_name = 'Name can contain only letters.';
+  if (!v.full_name) errors.full_name = 'Please enter your full name.';
+  else if (!/^[A-Za-z][A-Za-z .'\-]{0,119}$/.test(v.full_name)) errors.full_name = 'Name can contain only letters.';
 
   if (!v.email) errors.email = 'Please enter your email ID.';
   else if (!CV_EMAIL_RE.test(v.email)) errors.email = 'Enter a valid email, e.g. name@example.com';
@@ -410,7 +388,7 @@ function bindCvInputRules(form) {
   });
 
   // First name: letters, space, dot, apostrophe and hyphen only
-  form.elements.first_name.addEventListener('input', function () {
+  form.elements.full_name.addEventListener('input', function () {
     this.value = this.value.replace(/[^A-Za-z .'\-]/g, '');
   });
 
@@ -546,13 +524,26 @@ function submitCv(form, job) {
   document.getElementById('cvFormMsg').style.display = 'none';
 
   const fd = new FormData(form);
-  fd.set('mobile', '+91' + form.elements.mobile.value.trim());
+  if (isApply) {
+    fd.set('phone', form.elements.mobile.value.trim());
+    fd.delete('mobile');
+  }
 
   // multipart upload: the browser sets the Content-Type header itself
   fetch(isApply ? APPLY_ENDPOINT : CV_ENDPOINT, { method: 'POST', body: fd })
-    .then(res => {
-      if (!res.ok) throw new Error('Server error ' + res.status);
-      return res.json().catch(() => ({}));
+    .then(async res => {
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const message = typeof payload.message === 'string'
+          ? payload.message
+          : typeof payload.error === 'string'
+            ? payload.error
+            : payload.error && typeof payload.error.message === 'string'
+              ? payload.error.message
+              : 'Server error ' + res.status;
+        throw new Error(message);
+      }
+      return payload;
     })
     .then(() => {
       form.reset();
@@ -565,7 +556,7 @@ function submitCv(form, job) {
       );
       setTimeout(closeCvModal, 2800);
     })
-    .catch(() => {
+    .catch(error => {
       btn.disabled = false;
       btn.textContent = btnLabel;
       const g = n => form.elements[n].value.trim();
@@ -575,16 +566,17 @@ function submitCv(form, job) {
           : 'CV Submission' + (g('position') ? ': ' + g('position') : '')
       );
       const body = encodeURIComponent(
-        'Name: ' + g('first_name') + '\nEmail: ' + g('email') + '\nMobile: ' + g('mobile') +
+        'Name: ' + g('full_name') + '\nEmail: ' + g('email') + '\nMobile: ' + g('mobile') +
         '\nLocation: ' + g('location') + '\nExperience: ' + g('experience') + ' yrs' +
         '\nCurrent CTC (per annum): ' + g('current_ctc') + '\nPosition: ' + g('position') +
         '\n\n' + g('cover_letter')
       );
       const el = document.getElementById('cvFormMsg');
+      if (!el) return;
       el.className = 'apply-msg err';
       el.style.display = 'block';
-      el.innerHTML = 'We couldn\'t send your ' + (isApply ? 'application' : 'CV') + ' online. Please try again, or ' +
-        '<a href="mailto:' + HR_EMAIL + '?subject=' + subject + '&body=' + body + '">email us</a> (attach your CV).';
+      el.innerHTML = escapeHTML(error.message || 'We could not submit your details.') +
+        ' Please try again, or <a href="' + escapeHTML('mailto:' + HR_EMAIL + '?subject=' + subject + '&body=' + body) + '">email us</a> (attach your CV).';
     });
 }
 
@@ -634,7 +626,7 @@ function openCvForm(job) {
     e.preventDefault();
     submitCv(form, job);
   });
-  form.elements.first_name.focus();
+  form.elements.full_name.focus();
 }
 
 // "Share Your CV" (hero button)
