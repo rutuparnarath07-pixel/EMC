@@ -13,7 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initPreferenceModal();
   initThemeSystem();
   initA11ySystem();
-  // initLanguageSwitcher(); // LANGUAGE (EN/HI/OD) commented out
   initBackToTopButton();
   initKeyboardShortcuts();
 });
@@ -459,7 +458,7 @@ function closeEmconeModal() {
     document.body.style.overflow = '';
   }
 }
-
+           
 function proceedToEmcone() {
   closeEmconeModal();
   window.open('https://emcone.vercel.app/', '_blank');
