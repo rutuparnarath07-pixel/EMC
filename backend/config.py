@@ -6,6 +6,7 @@ load_dotenv()
 class Config:
     SECRET_KEY = os.getenv("SECRET_KEY", "emc_corporate_secret_key_2026")
     DATABASE_URL = os.getenv("DATABASE_URL")
+    TALENT_API_BASE_URL = os.getenv("TALENT_API_BASE_URL", "").rstrip("/")
     
     # Use NeonDB / PostgreSQL if DATABASE_URL is set, otherwise default to local SQLite
     if DATABASE_URL:
