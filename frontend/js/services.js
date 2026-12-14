@@ -650,21 +650,58 @@ function openServiceModal(service) {
   setTimeout(() => animateCounts(document), 350);
 }
 
-/* ---- Delivery Experience dropdown se aaya link (services.html#service-id) -> seedha popup kholo ---- */
-function openServiceFromHash() {
-  const hash = (window.location.hash || '').replace(/^#/, '');
-  if (!hash) return;
-  const key = normKey(decodeURIComponent(hash));
-  const service = SERVICES_DATA.find(s =>
+/* ---- Delivery Experience dropdown (services.html#service-id) -> seedha popup kholo ---- */
+function findServiceByHash(hash) {
+  const key = normKey(decodeURIComponent((hash || '').replace(/^#/, '')));
+  if (!key) return null;
+  return SERVICES_DATA.find(s =>
     normKey(s.id) === key || (s.aliases || []).some(a => normKey(a) === key)
-  );
-  if (!service) return;
-  openServiceModal(service);
-  /* hash hata do taaki same link dobara click karne par popup phir khule */
-  if (window.history && history.replaceState) {
-    history.replaceState(null, '', window.location.pathname + window.location.search);
-  }
+  ) || null;
 }
 
-document.addEventListener('DOMContentLoaded', () => setTimeout(openServiceFromHash, 150));
-window.addEventListener('hashchange', openServiceFromHash);
+function clearServiceHash() {
+  /* hash hatao taaki wahi link dobara click karne par popup phir khule.
+     file:// ya kisi bhi browser restriction par error aaye to ignore karo. */
+  try {
+    if (window.history && history.replaceState) {
+      history.replaceState(null, '', window.location.href.split('#')[0]);
+    }
+  } catch (err) { /* ignore */ }
+}
+
+function openServiceFromHash(tries) {
+  const hash = window.location.hash;
+  if (!hash) return;
+  const service = findServiceByHash(hash);
+  if (!service) return;
+  /* modal engine ready na ho to thoda ruk ke dobara try karo */
+  if (!window.emcModal) {
+    if ((tries || 0) < 20) setTimeout(() => openServiceFromHash((tries || 0) + 1), 100);
+    return;
+  }
+  openServiceModal(service);
+  clearServiceHash();
+}
+
+/* page load par (dusre page se aaye ho) */
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => openServiceFromHash(0));
+} else {
+  openServiceFromHash(0);
+}
+window.addEventListener('load', () => openServiceFromHash(0));
+
+/* services page par hi dropdown click ho to */
+window.addEventListener('hashchange', () => openServiceFromHash(0));
+document.addEventListener('click', (e) => {
+  const link = e.target.closest && e.target.closest('a.mega-menu-item');
+  if (!link) return;
+  const href = link.getAttribute('href') || '';
+  if (!/^services\.html#/.test(href)) return;
+  const onServicesPage = /services\.html$/.test(window.location.pathname) || /\/services\/?$/.test(window.location.pathname);
+  if (!onServicesPage) return;           /* dusre page par ho to normal navigation */
+  const service = findServiceByHash(href.split('#')[1]);
+  if (!service) return;
+  e.preventDefault();
+  openServiceModal(service);
+});
