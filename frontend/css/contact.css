@@ -25,20 +25,18 @@
   text-transform: uppercase;
 }
 
-/* ---------- Hero ---------- */
 .ct-hero {
   position: relative;
   padding: 56px 0 120px;
-  background-color: #FFFFFF;
-  /* white -> light grey -> light green -> green */
-  background-image: linear-gradient(
-    135deg,
-    #FFFFFF 0%,
-    #FFFFFF 10%,
-    #EEF1F0 28%,
-    var(--light-green-bg) 50%,
-    var(--primary-green) 100%
-  );
+  background-image:
+    linear-gradient(122deg,
+      rgba(0, 0, 0, 0.3) 0%,
+      rgba(0, 0, 0, 0.20) 50%,
+      rgba(0, 0, 0, 0.10) 100%),
+    url("../assets/images/contact/contact-banner.jpeg");
+   background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
   border-bottom: 1px solid #9ae786;
   overflow: hidden;
 }
@@ -47,6 +45,7 @@
   outline: none;
 }
 
+/* Breadcrumbs: grey (Home, ›, Contact Us) */
 .ct-breadcrumbs {
   display: flex;
   align-items: center;
@@ -54,11 +53,13 @@
   gap: 8px;
   margin-bottom: 20px;
   font-size: 0.875rem;
-  color: var(--text-muted);
+  color: #9CA3AF;
+  /* grey */
 }
 
 .ct-breadcrumbs a {
-  color: var(--text-muted);
+  color: #9CA3AF;
+  /* grey */
   font-weight: 600;
   text-decoration: none;
   transition: var(--transition);
@@ -73,12 +74,14 @@
   max-width: 640px;
 }
 
+/* "Let's" white, "Connect" stays green via the span rule below */
 .ct-hero-title {
   font-size: 2.3rem;
   font-weight: 800;
   line-height: 1.15;
-  color: var(--navy-text);
   margin-bottom: 16px;
+  color: #FFFFFF;
+  /* white */
 }
 
 .ct-hero-title span {
@@ -93,8 +96,10 @@
   margin: 0 0 12px;
 }
 
+/* Paragraph: white */
 .ct-hero-text {
-  color: var(--text-body);
+  color: #FFFFFF;
+  /* white */
   max-width: 540px;
   font-size: 0.95rem;
   line-height: 1.65;
@@ -113,7 +118,8 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
   margin-bottom: 64px;
-  padding-top: 30px;             /* room for the half-outside icon */
+  padding-top: 30px;
+  /* room for the half-outside icon */
 }
 
 .ct-reach-card {
@@ -122,7 +128,8 @@
   background-color: #FFFFFF;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: 46px 24px 26px;       /* top space for the icon */
+  padding: 46px 24px 26px;
+  /* top space for the icon */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -141,7 +148,8 @@
   position: absolute;
   top: 0;
   left: 50%;
-  transform: translate(-50%, -50%);   /* half outside, half inside */
+  transform: translate(-50%, -50%);
+  /* half outside, half inside */
   width: 60px;
   height: 60px;
   border-radius: 50%;
@@ -169,7 +177,7 @@
   transform: rotate(-12deg) scale(1.1);
 }
 
-.ct-reach-card > div:last-child {
+.ct-reach-card>div:last-child {
   min-width: 0;
   width: 100%;
 }
@@ -193,10 +201,7 @@
   color: var(--text-muted);
 }
 
-/* ---------- Main layout: form | location ----------
-   Right (location) column is a little wider than the form column.
-   Both columns stretch to the same height, so the map automatically
-   fills all the space left below the office list. */
+/* ---------- Main layout: form | location ---------- */
 .ct-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
@@ -357,8 +362,7 @@ textarea.ct-input {
   text-decoration: underline;
 }
 
-/* ---------- Captcha ("I'm not a robot") ----------
-   Custom button, NOT a native checkbox, so global checkbox CSS cannot break it */
+/* ---------- Captcha ("I'm not a robot") ---------- */
 .ct-captcha {
   display: flex;
   align-items: center;
@@ -454,7 +458,9 @@ textarea.ct-input {
 }
 
 @keyframes ctSpin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .ct-captcha-brand {
@@ -512,16 +518,15 @@ textarea.ct-input {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding-top: 21px;   /* = form panel padding (20px) + border (1px), so both headings sit on one line */
+  padding-top: 21px;
+  /* = form panel padding (20px) + border (1px), so both headings sit on one line */
 }
 
 .ct-location-panel .ct-badge {
   align-self: flex-start;
 }
 
-/* Map  (address bar on top, map below).
-   flex: 1  ->  the map takes ALL the height left in the column,
-   so it ends exactly at the bottom of the form panel. */
+/* Map (address bar on top, map below); fills remaining column height */
 .ct-map {
   position: relative;
   display: flex;
@@ -537,12 +542,11 @@ textarea.ct-input {
   margin-bottom: 0;
 }
 
-/* Map viewport */
 .ct-map-view {
-  --ct-map-crop: 0px;   /* 0 = map shown fully (no crop) */
+  --ct-map-crop: 0px;
   position: relative;
   flex: 1 1 auto;
-  min-height: 400px;   /* minimum map height (it grows beyond this to fill the column) */
+  min-height: 400px;
   overflow: hidden;
 }
 
@@ -592,7 +596,7 @@ textarea.ct-input {
 /* address bar above the map */
 .ct-map-address {
   display: flex;
-  align-items: flex-start;   /* long address wraps to 2-3 lines, pin stays at the top */
+  align-items: flex-start;
   gap: 8px;
   width: 100%;
   min-width: 0;
@@ -612,7 +616,6 @@ textarea.ct-input {
   color: var(--primary-green);
 }
 
-/* full address is always visible (wraps to the next line, no "..." cut) */
 .ct-map-address span {
   flex: 1;
   min-width: 0;
@@ -683,7 +686,6 @@ textarea.ct-input {
   margin-bottom: 8px;
 }
 
-/* corporate office: wide selectable card */
 .ct-loc-corp {
   width: 100%;
   display: flex;
@@ -751,7 +753,7 @@ textarea.ct-input {
   color: #FFFFFF;
 }
 
-/* regional offices: box (same look as corporate) with city chips */
+/* regional offices: box with city chips */
 .ct-loc-box {
   padding: 6px 12px 8px;
   background: #FFFFFF;
@@ -1006,36 +1008,105 @@ textarea.ct-input {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
-  .ct-layout { gap: 28px; }
-  .ct-form-panel { padding: 32px; }
-  .ct-location-panel { padding-top: 33px; }
+  .ct-layout {
+    gap: 28px;
+  }
+
+  .ct-form-panel {
+    padding: 32px;
+  }
+
+  .ct-location-panel {
+    padding-top: 33px;
+  }
 }
 
 @media (max-width: 1024px) {
-  .ct-layout { grid-template-columns: 1fr; gap: 48px; align-items: start; }
-  .ct-location-panel { padding-top: 0; }
+  .ct-layout {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .ct-location-panel {
+    padding-top: 0;
+  }
+
   /* single column: map gets a fixed height again */
-  .ct-map { flex: none; }
-  .ct-map-view { flex: none; height: 420px; min-height: 0; }
-  .ct-bottom-grid { grid-template-columns: 1fr; }
+  .ct-map {
+    flex: none;
+  }
+
+  .ct-map-view {
+    flex: none;
+    height: 420px;
+    min-height: 0;
+  }
+
+  .ct-bottom-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 900px) {
-  .ct-reach-grid { grid-template-columns: 1fr; gap: 48px; margin-bottom: 48px; }
+  .ct-reach-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
 }
 
 @media (max-width: 600px) {
-  .ct-container { padding: 0 16px; }
-  .ct-hero { padding: 36px 0 100px; }
-  .ct-reach-section { margin-top: -56px; }
-  .ct-reach-card { padding: 42px 20px 22px; }
-  .ct-panel-title { font-size: 1.625rem; }
-  .ct-field-row { grid-template-columns: 1fr; }
-  .ct-form-panel { padding: 24px 20px; }
-  .ct-captcha { max-width: 100%; }
-  .ct-map-view { height: 320px; }
-  .ct-office-grid { grid-template-columns: 1fr; }
-  .ct-cta-strip { padding: 18px 20px; }
-  .ct-cta-strip .btn { width: 100%; justify-content: center; }
-  .ct-impact-card { padding: 28px; }
+  .ct-container {
+    padding: 0 16px;
+  }
+
+  .ct-hero {
+    padding: 36px 0 100px;
+  }
+
+  .ct-reach-section {
+    margin-top: -56px;
+  }
+
+  .ct-reach-card {
+    padding: 42px 20px 22px;
+  }
+
+  .ct-panel-title {
+    font-size: 1.625rem;
+  }
+
+  .ct-field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .ct-form-panel {
+    padding: 24px 20px;
+  }
+
+  .ct-captcha {
+    max-width: 100%;
+  }
+
+  .ct-map-view {
+    height: 320px;
+  }
+
+  .ct-office-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ct-cta-strip {
+    padding: 18px 20px;
+  }
+
+  .ct-cta-strip .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ct-impact-card {
+    padding: 28px;
+  }
 }
