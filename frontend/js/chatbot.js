@@ -177,7 +177,11 @@
     }
     setTimeout(function () { input.focus(); }, 300);
   }
-  function closeChat() { win.classList.remove('open'); }
+  function closeChat() {
+    win.classList.remove('open');
+    // Chat band hone ke baad mascot ka "Hi! Need help?" bubble wapas dikhao
+    $('emcBubble').style.display = 'flex';
+  }
 
   $('emcMascotBtn').addEventListener('click', function () { win.classList.contains('open') ? closeChat() : openChat(); });
   $('emcBubble').addEventListener('click', openChat);
