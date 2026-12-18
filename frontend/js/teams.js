@@ -72,20 +72,6 @@ const TEAM_MEMBERS_DATA = [
     socials: { linkedin: "#" }
   },
   {
-    id: 6,
-    name: "Mr. Abhay Rath",
-    role: "Associate Vice President, Engineering",
-    department: "Engineering",
-    photo: "assets/images/Team Photos/Abhay-Rath.jpg",
-    bio: "Mr. Abhay Rath is an Electrical Engineer with over 25 years of experience in project management, planning, scheduling, QA/QC, detailed engineering design, and strategic execution.\n\nHe has held senior managerial roles at organizations such as Tokyo Engineering Consultants and Currie & Brown India Ltd., managing projects related to water and wastewater facilities, sewerage infrastructure, and control systems. His professional experience also includes tenures at Reliance Infocom Ltd., Complex (a subsidiary of Alstom, France), and Alstom Projects India Ltd.\n\nHe has spearheaded the design engineering and contract management of three sewage treatment plants (100 MLD), 56 sewerage pumping stations, major stormwater pumping stations, and sluice gates as part of the JICA-assisted OISIP project in Odisha.",
-    focusAreas: [
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`, label: "Contract Management" },
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`, label: "On-time Delivery" }
-    ],
-    quote: "Quality and compliance from concept to commissioning.",
-    socials: { linkedin: "#" }
-  },
-  {
     id: 7,
     name: "Mr. Ajaya Kumar Sahoo",
     role: "Chief General Manager, GIS & IT",
@@ -101,11 +87,11 @@ const TEAM_MEMBERS_DATA = [
   },
   {
     id: 8,
-    name: "Mr. Bhaskar Samanta",
-    role: "Senior General Manager, Engineering",
-    department: "Engineering",
-    photo: "assets/images/Team Photos/Bhaskar-Samanta.jpg",
-    bio: "Mr. Bhaskar Samanta is a Civil Engineer with a BE in Civil Engineering and an M.Tech in Environmental Engineering. He brings over two decades of professional experience across Odisha, Madhya Pradesh, Chhattisgarh, Delhi, Gujarat, and West Bengal.\n\nHe has held key roles in JICA-assisted OISIP projects and has worked with organizations such as IPE Global, Tata Consulting Engineers Ltd., and STUP Consultants Pvt. Ltd. His responsibilities have included construction supervision, design review, drawing coordination, and project cost estimation.\n\nHe is an expert in water supply, sewerage, and drainage projects and is recognized for his ability to manage complex engineering assignments while delivering quality outcomes within defined timelines.",
+    name: "Mr. Mrunmaya Tripathy",
+    role: "Head, Operations & Partnerships",
+    department: "Telecom",
+    photo: "",
+    bio: "",
     focusAreas: [
       { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`, label: "Contract Management" },
       { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`, label: "On-time Delivery" }
@@ -128,12 +114,12 @@ const TEAM_MEMBERS_DATA = [
     socials: { linkedin: "#" }
   },
   {
-    id: 10,
-    name: "Mr. Shaik Jakir Hussain",
-    role: "General Manager, Structural Engineering",
+    id: 8,
+    name: "Mr. Bhaskar Samanta",
+    role: "Senior General Manager, Engineering",
     department: "Engineering",
-    photo: "assets/images/Team Photos/Shaik-Jakir-Hussain.jpg",
-    bio: "Mr. Shaik Jakir Hussain holds an M.Tech in Structural Engineering from JNTU, Hyderabad, and a BE in Civil Engineering from GITAM, with almost three decades of expertise in structural design and construction.\n\nBefore joining EMC, he managed projects at SMEC India Pvt. Ltd., Bangalore; GVPR Engineers Ltd. & MEIL; L&T Ltd.; IVRCL; and Reliance Infocom, Hyderabad, among others. He has successfully handled various projects using STAAD.Pro and RCDC, including residential, industrial, and commercial complexes, metro rail stations (accounting for seismic and wind loads), and water retaining structures.",
+    photo: "assets/images/Team Photos/Bhaskar-Samanta.jpg",
+    bio: "Mr. Bhaskar Samanta is a Civil Engineer with a BE in Civil Engineering and an M.Tech in Environmental Engineering. He brings over two decades of professional experience across Odisha, Madhya Pradesh, Chhattisgarh, Delhi, Gujarat, and West Bengal.\n\nHe has held key roles in JICA-assisted OISIP projects and has worked with organizations such as IPE Global, Tata Consulting Engineers Ltd., and STUP Consultants Pvt. Ltd. His responsibilities have included construction supervision, design review, drawing coordination, and project cost estimation.\n\nHe is an expert in water supply, sewerage, and drainage projects and is recognized for his ability to manage complex engineering assignments while delivering quality outcomes within defined timelines.",
     focusAreas: [
       { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`, label: "Contract Management" },
       { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`, label: "On-time Delivery" }
@@ -141,7 +127,35 @@ const TEAM_MEMBERS_DATA = [
     quote: "Quality and compliance from concept to commissioning.",
     socials: { linkedin: "#" }
   },
-  {
+    {
+    id: 13,
+    name: "Mr. Prasanta Panda",
+    role: "General Manager, Commercials & Business Development",
+    department: "Finance & BD",
+    photo: "assets/images/Team Photos/Prasant-Panda.jpg",
+    bio: "Mr. Prasanta Panda is a finance and accounts professional with an MBA in Finance and a B.Com. (Accounting Hons.). He has more than 15 years of rich experience in financial management, budgeting, revenue projections, and tax management, ensuring compliance with statutory laws and regulations while mitigating financial risks. He has also successfully completed the Advanced GST Certification from ICMAI.\n\nProficient in reviewing and analyzing financial data, he excels in preparing financial reports and interpreting complex financial information for strategic decision-making, along with liaising with clients, funding agencies, and stakeholders. Previously, he worked with EGIS India, Tetra Tech India, and JICA-assisted OISIP, where he orchestrated several project accounts, which armed him with a robust skill set in the finance sector. He has been a key member of EMC since its inception and has played a pivotal role in shaping the company’s financial strategy within the organization.",
+    focusAreas: [
+      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`, label: "Contract Management" },
+      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`, label: "On-time Delivery" }
+    ],
+    quote: "Quality and compliance from concept to commissioning.",
+    socials: { linkedin: "#" }
+  },
+    {
+    id: 14,
+    name: "Mr. Tarun Dubey",
+    role: "General Manager, Design Engineering",
+    department: "Engineering",
+    photo: "assets/images/Team Photos/Tarun-Dubey.jpg",
+    bio: "Mr. Tarun Dubey holds a BE in Civil Engineering and has a distinguished career of more than 13 years in water and wastewater, covering hydraulic design of water distribution networks, sewer network design, design of various components of water supply and sewerage systems, cost estimation, water audit, detailed project report preparation, and project management. He has been working with EMC since 2019.\n\nHe has worked with organizations like Reliance Industries Ltd. and State Governments of Uttar Pradesh, Chhattisgarh, Madhya Pradesh, and Odisha, and has spearheaded projects on water supply schemes, city sewer networks, underground drainage systems, flood water management, and more.\n\nHis software skills, ranging from WaterGEMS, SewerGEMS, MicroStation, InRoads, and ArcGIS to AutoCAD, have made him a seasoned engineering professional, delivering high-quality engineering solutions while effectively managing project timelines and resources. In his nearly four-year tenure at EMC, he has successfully delivered a number of technically complex projects as a technical lead member.",
+    focusAreas: [
+      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`, label: "Contract Management" },
+      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`, label: "On-time Delivery" }
+    ],
+    quote: "Quality and compliance from concept to commissioning.",
+    socials: { linkedin: "#" }
+  },
+    {
     id: 11,
     name: "Mr.K Vigneswar Rao",
     role: "General Manager, Design Engineering",
@@ -169,34 +183,7 @@ const TEAM_MEMBERS_DATA = [
     quote: "Quality and compliance from concept to commissioning.",
     socials: { linkedin: "#" }
   },
-  {
-    id: 13,
-    name: "Mr. Prasanta Panda",
-    role: "General Manager, Commercials & Business Development",
-    department: "Finance & BD",
-    photo: "assets/images/Team Photos/Prasant-Panda.jpg",
-    bio: "Mr. Prasanta Panda is a finance and accounts professional with an MBA in Finance and a B.Com. (Accounting Hons.). He has more than 15 years of rich experience in financial management, budgeting, revenue projections, and tax management, ensuring compliance with statutory laws and regulations while mitigating financial risks. He has also successfully completed the Advanced GST Certification from ICMAI.\n\nProficient in reviewing and analyzing financial data, he excels in preparing financial reports and interpreting complex financial information for strategic decision-making, along with liaising with clients, funding agencies, and stakeholders. Previously, he worked with EGIS India, Tetra Tech India, and JICA-assisted OISIP, where he orchestrated several project accounts, which armed him with a robust skill set in the finance sector. He has been a key member of EMC since its inception and has played a pivotal role in shaping the company’s financial strategy within the organization.",
-    focusAreas: [
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`, label: "Contract Management" },
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`, label: "On-time Delivery" }
-    ],
-    quote: "Quality and compliance from concept to commissioning.",
-    socials: { linkedin: "#" }
-  },
-  {
-    id: 14,
-    name: "Mr. Tarun Dubey",
-    role: "General Manager, Design Engineering",
-    department: "Engineering",
-    photo: "assets/images/Team Photos/Tarun-Dubey.jpg",
-    bio: "Mr. Tarun Dubey holds a BE in Civil Engineering and has a distinguished career of more than 13 years in water and wastewater, covering hydraulic design of water distribution networks, sewer network design, design of various components of water supply and sewerage systems, cost estimation, water audit, detailed project report preparation, and project management. He has been working with EMC since 2019.\n\nHe has worked with organizations like Reliance Industries Ltd. and State Governments of Uttar Pradesh, Chhattisgarh, Madhya Pradesh, and Odisha, and has spearheaded projects on water supply schemes, city sewer networks, underground drainage systems, flood water management, and more.\n\nHis software skills, ranging from WaterGEMS, SewerGEMS, MicroStation, InRoads, and ArcGIS to AutoCAD, have made him a seasoned engineering professional, delivering high-quality engineering solutions while effectively managing project timelines and resources. In his nearly four-year tenure at EMC, he has successfully delivered a number of technically complex projects as a technical lead member.",
-    focusAreas: [
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`, label: "Contract Management" },
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`, label: "On-time Delivery" }
-    ],
-    quote: "Quality and compliance from concept to commissioning.",
-    socials: { linkedin: "#" }
-  },
+
   {
     id: 15,
     name: "Mr. ANVD Manikya Kumar",
@@ -211,21 +198,7 @@ const TEAM_MEMBERS_DATA = [
     quote: "Quality and compliance from concept to commissioning.",
     socials: { linkedin: "#" }
   },
-  {
-    id: 16,
-    name: "Mr. Pradip Kumar Swain",
-    role: "Deputy General Manager, GIS",
-    department: "GIS",
-    photo: "assets/images/Team Photos/Pradip-Kumar-Swain-1.jpg",
-    bio: "Mr. Pradip Kumar Swain is a GIS Specialist with over 17 years of experience, holding a PG Diploma in Applied GIS & Remote Sensing and a PG degree in Geography. He has led several Master Plans, Zonal Plans, and City Development Plans in his career and spearheaded projects with JSAC, ORSAC, TATA, L&T, GMR, and JMC Constructions.\n\nHe is skilled in a spectrum of software including ArcGIS, ERDAS, MapInfo, AutoCAD, Global Mapper, and PCI Geomatica, alongside open-source tools like Quantum GIS, MapWindow, and GeoServer. His expertise extends to utility data conversion, geospatial database design, project sizing of GIS applications integration, GIS data storage, and technical documentation. Since joining EMC in 2019, he has successfully delivered GIS solutions in asset management, asset and consumer mapping, last-mile connectivity studies, and more.",
-    focusAreas: [
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`, label: "Contract Management" },
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`, label: "On-time Delivery" }
-    ],
-    quote: "Quality and compliance from concept to commissioning.",
-    socials: { linkedin: "#" }
-  },
-  {
+    {
     id: 17,
     name: "Mr. Shyamal Kishore Das",
     role: "Deputy General Manager, Communications & Outreach",
@@ -254,48 +227,6 @@ const TEAM_MEMBERS_DATA = [
     socials: { linkedin: "#" }
   },
   {
-    id: 19,
-    name: "Mr. Abhaya Kumar Tripathy",
-    role: "Deputy General Manager",
-    department: "",
-    photo: "assets/images/Team Photos/Abhaya-Tripathy-1-1.jpg",
-    bio: "Mr. Abhaya Kumar Tripathy is a skilled environmental and development professional with over 20 years of experience. Currently serving as Associate General Manager at M/s Ecometrix Consultants Pvt. Ltd., he holds an M.Sc. in Zoology from Berhampur University (2002) and is a life member of the Indian Water Works Association (IWWA).\n\nMr. Tripathy has a strong track record in project management, business development, and stakeholder engagement across diverse environmental sectors. His expertise encompasses environmental education and awareness, waste management, biodiversity conservation, water resources, climate change adaptation, and urban infrastructure (water supply, sewerage, and drainage).\n\nHe has successfully managed projects funded by various national bodies (MoEFCC, DST, Govt. of NCT of Delhi, Govt. of Odisha, OWSSB, WATCO) and international organizations (GIO-USA, U.S. Embassy New Delhi, JFGE, KNCF-Japan, European Union, JICA).",
-    focusAreas: [
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`, label: "Contract Management" },
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`, label: "On-time Delivery" }
-    ],
-    quote: "Quality and compliance from concept to commissioning.",
-    socials: { linkedin: "#" }
-  },
-  {
-    id: 20,
-    name: "Mr. Bijjam Chandrasekhar",
-    role: "Associate General Manager, Engineering",
-    department: "Engineering",
-    photo: "assets/images/Team Photos/Bijjam-Chandrasekhar-1.jpg",
-    bio: "Mr. Bijjam Chandrasekhar is a process engineering and water infrastructure specialist who holds an M.Tech in Environmental Engineering and brings over 17 years of experience in design, tendering, and project execution of water and wastewater treatment plants. He has worked with leading EPC and infrastructure firms like TATA Projects, IVRCL, Ramky, and Re Sustainability Ltd., where he managed the design and coordination for complex STPs, WTPs, and pumping systems.\n\nMr. Chandrasekhar is well-versed in the full project lifecycle—from process layouts and flow diagrams to mechanical data sheets and vendor coordination. His cross-sectoral experience in municipal and industrial water systems makes him an asset for both urban infrastructure and industrial utility planning.",
-    focusAreas: [
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`, label: "Contract Management" },
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`, label: "On-time Delivery" }
-    ],
-    quote: "Quality and compliance from concept to commissioning.",
-    socials: { linkedin: "#" }
-  },
-  {
-    id: 21,
-    name: "Mr. Santosh Nayak",
-    role: "Associate General Manager, GIS",
-    department: "GIS",
-    photo: "assets/images/Team Photos/Santosh-Nayak-1.jpg",
-    bio: "Mr. Santosh Nayak holds a BE in Mechanical Engineering and has more than 13 years of experience in the field of GIS, utility, survey management, client interaction and delivery, and resource management. He has worked with reputed clients like Mavrik (USA), GIZ, Dubai Municipality, WATCO, and others.\n\nHis strong technical background in software like ArcGIS, AutoCAD Map, and QGIS has made him excel in roles ranging from QC Engineer to Project Manager at esteemed organizations such as Tech Mahindra Ltd. Noteworthy projects include GIS-based asset and consumer mapping for WATCO and FTTP planning for BT. His dedication to achieving organizational goals with diligence and loyalty makes him an invaluable asset to EMC.",
-    focusAreas: [
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`, label: "Contract Management" },
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`, label: "On-time Delivery" }
-    ],
-    quote: "Quality and compliance from concept to commissioning.",
-    socials: { linkedin: "#" }
-  },
-  {
     id: 22,
     name: "Ms. Ananyaa Patnaik",
     role: "Chief Manager, Human Resources",
@@ -309,90 +240,7 @@ const TEAM_MEMBERS_DATA = [
     quote: "Quality and compliance from concept to commissioning.",
     socials: { linkedin: "#" }
   },
-  {
-    id: 23,
-    name: "Mr. Bunesh Kumar Majhi",
-    role: "Chief Manager, Engineering",
-    department: "Engineering",
-    photo: "assets/images/Team Photos/Bunesh-Kumar-Majhi.jpg",
-    bio: "Mr. Bunesh Kumar Majhi is a Civil Engineer with a B.Tech in Civil Engineering and a decade of professional experience in surveying, designing, estimation, and highway engineering. He has worked extensively on road, bridge, water supply, and irrigation projects, handling various dimensions of construction management, including execution, supervision, quality control, and project monitoring.\n\nHis expertise includes preparing DPRs, BOQs, financial schedules, road designs, and construction methodology. He is proficient in modern survey techniques and tools such as DGPS, LiDAR, and GIS, along with advanced software like Civil 3D, AutoCAD, MX Road, E-Survey, Pix4D, Agisoft, and Pegasus Manager. He has been involved in projects like NH-215 (now NH-20), various rural water supply schemes, and high-speed rail corridors, contributing to surveying, alignment planning, and topographical studies. Additionally, he excels in contract administration, resource planning, and adhering to IRC, IS, and MORT&H specifications. His project portfolio includes collaborations with government and private entities under NABARD, World Bank, and EPC-funded schemes.",
-    focusAreas: [
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`, label: "Contract Management" },
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`, label: "On-time Delivery" }
-    ],
-    quote: "Quality and compliance from concept to commissioning.",
-    socials: { linkedin: "#" }
-  },
-  {
-    id: 24,
-    name: "Mr. Govinda Panigrahi",
-    role: "Chief Manager, GIS",
-    department: "GIS",
-    photo: "assets/images/Team Photos/Govinda-Panigrahi.jpg",
-    bio: "Mr. Govinda Panigrahi is an accomplished GIS professional with over 16 years of experience. He holds an Advanced Diploma in GIS from the Indian Institute of Surveying & Mapping (IISM) and a Master’s Degree in Geography. Currently serving as a GIS Specialist at Ecometrix Consultants Pvt. Ltd., he has a proven track record of delivering precise spatial solutions for urban infrastructure and water supply systems.\n\nHis expertise includes GIS-based consumer mapping, database creation, and urban sewer and water network layouts. He has played pivotal roles in projects assisted by JICA, WATCO, and Jal Jeevan Mission (Assam & UP), contributing to rural water supply modelling and survey layout preparations. Adept in satellite imagery interpretation, 3D/2D mapping, LiDAR data processing, and land use mapping, he brings leadership and quality management skills to complex geospatial assignments.",
-    focusAreas: [
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`, label: "Contract Management" },
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`, label: "On-time Delivery" }
-    ],
-    quote: "Quality and compliance from concept to commissioning.",
-    socials: { linkedin: "#" }
-  },
-  {
-    id: 25,
-    name: "Mr. Jnananjay Sankhua",
-    role: "Chief Manager, IT",
-    department: "Information Technology",
-    photo: "assets/images/Team Photos/Jnananjay-Sankhua.jpg",
-    bio: "Mr. Jnananjay Sankhua is an Information Technology professional with over 14 years of experience in IT infrastructure management, network administration, cybersecurity, system engineering, and enterprise technology support. He possesses extensive expertise in building and maintaining secure, reliable, and scalable IT environments that support organizational growth and operational excellence.\n\nAs Chief Manager – IT at Ecometrix Consultants Pvt. Ltd., he leads the organization’s IT operations, overseeing network administration, server management, cybersecurity, enterprise systems, and technology infrastructure. His experience includes managing LAN/WAN networks, Active Directory environments, Microsoft Exchange and Office 365 systems, disaster recovery planning, IT security frameworks, and digital infrastructure optimization.\n\nCertified in Microsoft Certified Systems Engineering (MCSE), Hardware & Networking, and PGDCA, Mr. Sankhua plays a pivotal role in ensuring technology resilience, information security, and operational continuity across the organization.",
-    focusAreas: [
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`, label: "Contract Management" },
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`, label: "On-time Delivery" }
-    ],
-    quote: "Quality and compliance from concept to commissioning.",
-    socials: { linkedin: "#" }
-  },
-  {
-    id: 26,
-    name: "Ms. Smruti Rana",
-    role: "Senior Manager, Design Engineering",
-    department: "Engineering",
-    photo: "assets/images/Team Photos/Smruti-Rana-1.jpg",
-    bio: "A BE in Civil Engineering and with a specialization in water infrastructure and project management, she brings extensive expertise in designing water pipeline networks using Water Gems and preparing DPRs for projects.\n\nShe has held key role in EMC during the implementation of JICA assisted OISIP, contributing to the preparation of DPR for sewerage systems, quantity survey, laying of sewer by using Trenchless Technology and hydraulic designs for sewer network, sewage pump Houses and sewerage treatment plants with experience in planning, quantity surveying, and structural engineering along with her expertise in software tools like AutoCAD and Water Gems.",
-    focusAreas: [
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`, label: "Contract Management" },
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`, label: "On-time Delivery" }
-    ],
-    quote: "Quality and compliance from concept to commissioning.",
-    socials: { linkedin: "#" }
-  },
-  {
-    id: 27,
-    name: "Mr. Deepak Bharati",
-    role: "Senior Manager, Engineering",
-    department: "Engineering",
-    photo: "assets/images/Team Photos/Deepak-Bharati-1.jpg",
-    bio: "An accomplished hydraulic design expert with an M.Tech in Environmental Engineering and over 12 years of experience, Deepak Bharati specializes in water supply system design, modelling, and project management. Proficient in WaterGEMS and CPHEEO standards, he has led the design and review of mega rural and urban water supply projects across Odisha, including those costing up to ₹1700 crores.\n\nHe has contributed to key projects in collaboration with RWS&S Odisha, JLL India, E&Y, Mars Planning and Egis India. Deepak excels in preparing DPRs, surge analysis, process designs for WTPs, and feasibility reports. His ability to bridge field conditions with hydraulic precision and regulatory compliance has made him a key figure in Odisha’s infrastructure planning ecosystem.",
-    focusAreas: [
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`, label: "Contract Management" },
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`, label: "On-time Delivery" }
-    ],
-    quote: "Quality and compliance from concept to commissioning.",
-    socials: { linkedin: "#" }
-  },
-  {
-    id: 28,
-    name: "Mr. Krishnaji Gopi",
-    role: "Senior Manager, Engineering",
-    department: "Engineering",
-    photo: "assets/images/Team Photos/Mr.-Krishnaji-Gopi.png",
-    bio: "Mr. Krishnaji Gopi is a highly respected civil engineering professional with over 16 years of experience in designing and managing infrastructure projects in the fields of stormwater drainage, sewerage, water supply and highways. As a Senior Manager at Ecometrix, Mr. Krishnaji leads several mission-critical assignments, including the development of 24×7 water supply systems and comprehensive drainage plans for urban local bodies.\n\nBefore joining Ecometrix, Mr. Krishnaji served for over a decade at Egis India, where he played a pivotal role in the design and construction of integrated sewerage and drainage networks in Odisha. His career began with Nagarjuna Construction Company Ltd., where he worked on large-scale national highway development projects, including flyovers, bridges, and culverts.\n\nMr. Krishnaji holds a Bachelor’s Degree in Civil Engineering from Andhra University and is proficient in advanced engineering tools such as PCSWMM, WaterGEMS, SewerGEMS, StormCAD, and MS Project. He is known for his strong technical insight, methodical planning, and on-ground leadership. With his wealth of experience and unwavering dedication, Mr. Krishnaji Gopi continues to be an invaluable asset to the team at Ecometrix Consultants, driving excellence in every project he undertakes.",
-    focusAreas: [
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`, label: "Contract Management" },
-      { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`, label: "On-time Delivery" }
-    ],
-    quote: "Quality and compliance from concept to commissioning.",
-    socials: { linkedin: "#" }
-  },
+
   {
     id: 29,
     name: "Ms. Rupinder Kaur",
