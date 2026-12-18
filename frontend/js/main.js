@@ -1,11 +1,16 @@
 document.addEventListener('DOMContentLoaded', () => {
-  initScrollProgressBar();
-  initScrollRevealAnimations();
-  initMetricCounters();
-  initVisitorCounter();
-  initHeroSlider();
-  initWorldMap();
-  initScrollDrivenExpertiseMorph();
+  // Har init alag try/catch me: ek fail ho to baaki (khaas kar hero slider) na ruke
+  [
+    initHeroSlider,
+    initScrollProgressBar,
+    initScrollRevealAnimations,
+    initMetricCounters,
+    initVisitorCounter,
+    initWorldMap,
+    initScrollDrivenExpertiseMorph
+  ].forEach((fn) => {
+    try { fn(); } catch (err) { console.error('[EMC] ' + fn.name + ' failed:', err); }
+  });
 });
 
 function initWorldMap() {
@@ -69,42 +74,25 @@ function initHeroSlider() {
   const dots = document.querySelectorAll('.slider-dot');
   const prevBtn = document.querySelector('.hero-slider-prev');
   const nextBtn = document.querySelector('.hero-slider-next');
-  const sliderSection = document.querySelector('.hero-slider-section');
 
   if (slides.length === 0) return;
 
   let currentSlide = 0;
   let slideInterval = null;
-  const slideDuration = 4500; 
+  const slideDuration = 4500;
 
   function goToSlide(index) {
-    slides.forEach((slide, i) => {
-      if (i === index) {
-        slide.classList.add('active');
-      } else {
-        slide.classList.remove('active');
-      }
-    });
-
-    dots.forEach((dot, i) => {
-      if (i === index) {
-        dot.classList.add('active');
-      } else {
-        dot.classList.remove('active');
-      }
-    });
-
+    slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+    dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
     currentSlide = index;
   }
 
   function nextSlide() {
-    let next = (currentSlide + 1) % slides.length;
-    goToSlide(next);
+    goToSlide((currentSlide + 1) % slides.length);
   }
 
   function prevSlide() {
-    let prev = (currentSlide - 1 + slides.length) % slides.length;
-    goToSlide(prev);
+    goToSlide((currentSlide - 1 + slides.length) % slides.length);
   }
 
   function startAutoPlay() {
@@ -120,37 +108,36 @@ function initHeroSlider() {
     }
   }
 
+  // Manual click ke baad timer restart (taaki turant dobara slide na badle)
+  function restartAutoPlay() {
+    stopAutoPlay();
+    startAutoPlay();
+  }
+
   dots.forEach((dot) => {
     dot.addEventListener('click', (e) => {
-      stopAutoPlay();
-      const slideIndex = parseInt(e.currentTarget.getAttribute('data-slide'));
-      goToSlide(slideIndex);
-      startAutoPlay();
+      const slideIndex = parseInt(e.currentTarget.getAttribute('data-slide'), 10);
+      if (!isNaN(slideIndex)) goToSlide(slideIndex);
+      restartAutoPlay();
     });
   });
 
-
   if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
-      stopAutoPlay();
-      prevSlide();
-      startAutoPlay();
-    });
+    prevBtn.addEventListener('click', () => { prevSlide(); restartAutoPlay(); });
   }
 
   if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-      stopAutoPlay();
-      nextSlide();
-      startAutoPlay();
-    });
+    nextBtn.addEventListener('click', () => { nextSlide(); restartAutoPlay(); });
   }
 
-  if (sliderSection) {
-    sliderSection.addEventListener('mouseenter', stopAutoPlay);
-    sliderSection.addEventListener('mouseleave', startAutoPlay);
-  }
+  // NOTE: Pehle mouse hero par aate hi autoplay ruk jata tha (aur touch devices par
+  // wapas start hi nahi hota tha). Ab hover par nahi rukta - hamesha auto scroll chalta hai.
+  // Sirf tab band rahe (background tab) to pause, wapas aane par resume.
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopAutoPlay(); else startAutoPlay();
+  });
 
+  goToSlide(0);
   startAutoPlay();
 }
 
