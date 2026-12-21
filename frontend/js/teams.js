@@ -4,7 +4,7 @@ const TEAM_MEMBERS_DATA = [
     name: "Mr. Chinmay Tripathy",
     role: "Chief Executive Officer",
     department: "Leadership",
-    photo: "assets/images/Team Photos/CT no BG.png",
+    photo: "assets/images/Team Photos/Chinmay Tripathy.png",
     bio: "Mr. Chinmay Tripathy is an Environmental Engineer with over 22 years of experience in the water sector, with significant national and international exposure. He holds a B.Tech in Civil Engineering and an M.Tech in Environmental Engineering.\n\nHe has collaborated extensively with the Government of India, various State Governments, and bilateral agencies on JICA- and ADB-assisted projects. His professional journey includes associations with leading international consulting firms such as Tokyo Engineering Consultants, Tetra Tech, and Egis. Since the inception of WATCO, Government of Odisha, he has been closely associated with the organization and has played a key role in the landmark <strong>24×7 Drink from Tap Mission</strong>.\n\nMr. Tripathy is a member of the International Water Association (IWA) and the Indian Water Works Association (IWWA), and serves as a Governing Board Member of the Odisha Urban Academy as a sectoral expert. He has also participated in several international exposure programs in water and wastewater management across Japan, Israel, Europe, and Singapore.",
     focusAreas: [
       { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>`, label: "Sustainable Infrastructure" },
@@ -20,7 +20,7 @@ const TEAM_MEMBERS_DATA = [
     name: "Mr. Sanjeev Kumar Das",
     role: "Mentor-in-Chief",
     department: "Leadership",
-    photo: "assets/images/Leadership Photos/Sanjeev Das.png",
+    photo: "assets/images/Team Photos/Sanjeev Kumar Das.png",
     bio: "Mr. Sanjeev Kumar Das is a Public Health Engineer with over three decades of experience in drinking water supply, wastewater management, and sanitation sectors. He holds a B.Sc. in Civil Engineering, an M.Sc. in Sanitary Engineering from UNESCO-IHE Delft, the Netherlands, and an M.Tech in Environmental Engineering from VNIT, Nagpur.\n\nHis professional expertise spans design engineering, planning, project management, procurement, contract administration, and institutional development. He served with the Public Health Engineering Organisation (PHEO), Government of Odisha, for more than 20 years before joining IL&FS.\n\nAs Vice President at IL&FS, he played a pivotal role in implementing several large-scale infrastructure projects, including the SCADA-enabled automated 100 MLD water supply system for the IOCL Refinery Project at Paradip (BOOT mode) and the World Bank–assisted 24×7 Water Supply Project in Jharkhand.",
     focusAreas: [
       { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0h2m0 0h2m-4-4h4m-4-4h4m-4-4h4m-8 8H7m0-4h2m-2-4h2"/></svg>`, label: "Project Delivery" },
@@ -34,7 +34,7 @@ const TEAM_MEMBERS_DATA = [
     name: "Mr. Gopesh Shrivastava",
     role: "Director",
     department: "Leadership",
-    photo: "assets/images/Leadership Photos/Gopesh Shrivastava.png",
+    photo: "assets/images/Team Photos/Gopesh Shrivastava.png",
     bio: "Mr. Gopesh Shrivastava is a Civil Engineer with an M.Tech in Construction Management. He brings over 25 years of experience in the government sector with PHED, Government of Madhya Pradesh, followed by more than 15 years of consulting experience.\n\nOver a distinguished career spanning four decades, he has served in key roles with Smart City Thiruvananthapuram Ltd. and on JICA-assisted projects with the Governments of Karnataka and Odisha. He has led diverse urban infrastructure projects funded by ADB, DANIDA, the European Union, and KfW.\n\nHis areas of expertise include urban drinking water supply, sewerage, drainage, solid waste management, watershed management, water body conservation, flood management, and urban infrastructure development.",
     focusAreas: [
       { icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>`, label: "GIS Mapping" },
