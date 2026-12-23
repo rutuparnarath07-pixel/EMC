@@ -28,7 +28,8 @@
       '<a class="emc-quickhelp-item" href="contact.html"><span class="icon">📞</span> Contact Us</a>' +
       '<a class="emc-quickhelp-item" href="about.html"><span class="icon">🏢</span> About EMC</a>' +
     '</div>' +
-    '<div class="emc-mascot-container" id="emcMascot">' +
+    '<div class="emc-mascot-container peek" id="emcMascot">' +
+      '<button class="emc-mascot-hide" id="emcHide" type="button" aria-label="Show assistant">✕</button>' +
       '<div class="emc-mascot-speech-bubble" id="emcBubble"><span class="pulse-dot"></span>' +
         '<span id="emcBubbleText">Hi! Need help?</span><span class="emc-typing-cursor">|</span></div>' +
       '<button class="emc-mascot-btn" id="emcMascotBtn" aria-label="Open chat assistant">' +
@@ -60,8 +61,22 @@
       ? '<div class="emc-msg-avatar"><img src="' + MASCOT + '" alt=""></div>' : '') +
       '<div class="emc-msg-content">' + html + '</div>';
     msgs.appendChild(d);
+    if (who === 'bot' && html.indexOf('emc-typing-cursor') === -1) typeOut(d.querySelector('.emc-msg-content'));
     scrollDown();
     return d;
+  }
+
+  // Bot ke message letter-by-letter type hote hain (bold / line break safe)
+  function typeOut(el) {
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), parts = [], n;
+    while ((n = walker.nextNode())) { parts.push([n, Array.from(n.nodeValue)]); n.nodeValue = ''; }
+    var p = 0, c = 0;
+    var t = setInterval(function () {
+      if (p >= parts.length) return clearInterval(t);
+      parts[p][0].nodeValue += parts[p][1][c++] || '';
+      if (c >= parts[p][1].length) { p++; c = 0; }
+      if (msgs.scrollHeight - msgs.scrollTop - msgs.clientHeight < 80) scrollDown();
+    }, 18);
   }
 
   function addOptions(list) {
@@ -183,8 +198,21 @@
     $('emcBubble').style.display = 'flex';
   }
 
-  $('emcMascotBtn').addEventListener('click', function () { win.classList.contains('open') ? closeChat() : openChat(); });
-  $('emcBubble').addEventListener('click', openChat);
+  var mascot = $('emcMascot');
+  function isPeek() { return mascot.classList.contains('peek'); }
+  $('emcMascotBtn').addEventListener('click', function () {
+    if (isPeek()) return mascot.classList.remove('peek');
+    win.classList.contains('open') ? closeChat() : openChat();
+  });
+  $('emcBubble').addEventListener('click', function () {
+    if (isPeek()) return mascot.classList.remove('peek');
+    openChat();
+  });
+  $('emcHide').addEventListener('click', function () {
+    closeChat();
+    var peek = mascot.classList.toggle('peek');
+    this.setAttribute('aria-label', peek ? 'Show assistant' : 'Hide assistant');
+  });
   $('emcChatClose').addEventListener('click', closeChat);
   $('emcSend').addEventListener('click', function () { var t = input.value; input.value = ''; handle(t); });
   input.addEventListener('keydown', function (e) {
@@ -198,10 +226,17 @@
     if (e.key === 'Escape') { closeChat(); qh.classList.remove('open'); }
   });
 
-  var tips = ['Hi! Need help?', 'Ask about services', 'Apply for a job here'], i = 0;
-  setInterval(function () {
-    if (win.classList.contains('open')) return;
-    i = (i + 1) % tips.length;
-    $('emcBubbleText').textContent = tips[i];
-  }, 5000);
+  // Bubble text: type -> ruko -> mitao -> agla
+  var tips = ['Hi! Need help?', 'Ask about services', 'Apply for a job here'], i = 0, len = 0, erasing = false;
+  function typeTip() {
+    var text = tips[i], wait;
+    len += erasing ? -1 : 1;
+    $('emcBubbleText').textContent = text.slice(0, len);
+    wait = erasing ? 40 : 90;
+    if (!erasing && len === text.length) { erasing = true; wait = 2200; }
+    else if (erasing && len === 0) { erasing = false; i = (i + 1) % tips.length; wait = 400; }
+    setTimeout(typeTip, wait);
+  }
+  $('emcBubbleText').textContent = '';
+  typeTip();
 })();
