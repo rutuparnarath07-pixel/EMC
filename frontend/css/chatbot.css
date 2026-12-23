@@ -735,3 +735,78 @@
   right: 18px;
   bottom: 82px;
 }
+
+/* ---------- MOBILE VIEW ---------- */
+@media (max-width: 600px), (max-height: 500px) and (pointer: coarse) {
+  .emc-kiit-quick-help-tab { padding: 10px 4px; font-size: 0.65rem; }
+
+  /* robot + bubble + cross (desktop jaisa system, chhote size mein) */
+  .emc-mascot-container,
+  .emc-mascot-container.peek {
+    right: 8px;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    align-items: flex-end;
+    gap: 4px;
+  }
+  .emc-mascot-container .emc-mascot-speech-bubble,
+  .emc-mascot-container.peek .emc-mascot-speech-bubble {
+    width: auto;
+    padding: 6px 12px;
+    font-size: 0.72rem;
+    margin: 0;
+  }
+  .emc-mascot-container .emc-mascot-btn { width: 76px; height: 76px; }
+  .emc-mascot-container .emc-mascot-img { width: 76px; height: 76px; margin: 0; }
+  .emc-mascot-container .emc-mascot-hide,
+  .emc-mascot-container:not(.peek) .emc-mascot-hide {
+    width: 30px;
+    height: 30px;
+    right: -2px;
+    bottom: 66px;
+  }
+  /* bubble ko cross se door rakho; khali bubble chhota na dikhe */
+  .emc-mascot-container:not(.peek) .emc-mascot-speech-bubble { margin-right: 32px; }
+  .emc-mascot-container .emc-mascot-speech-bubble { min-width: 132px; box-sizing: border-box; }
+  /* band (peek) state: robot kone se jhaankta hai, cross uske upar */
+  .emc-mascot-container.peek .emc-mascot-btn,
+  .emc-mascot-container.peek .emc-mascot-btn:hover {
+    right: -28px;
+    bottom: calc(-38px + env(safe-area-inset-bottom, 0px));
+    width: 88px;
+    height: 88px;
+  }
+  .emc-mascot-container.peek .emc-mascot-img { width: 88px; height: 88px; }
+  .emc-mascot-container.peek .emc-mascot-speech-bubble {
+    right: 62px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .emc-mascot-container.peek .emc-mascot-hide {
+    right: 10px;
+    bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* cookie banner aur khuli chat ke time robot chhupa rahe */
+  body:has(.emc-cookie-banner) .emc-mascot-container,
+  .emc-chat-window.open ~ .emc-mascot-container,
+  body:has(.emc-chat-window.open) .emc-mascot-container,
+  body:has(.emc-chat-window.open) .emc-kiit-quick-help-tab { display: none; }
+
+  .emc-chat-window {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-width: none;
+    height: calc(100vh - 16px);
+    height: calc(100dvh - 16px);
+    max-height: 640px;
+    border-radius: 18px;
+  }
+  .emc-chat-close-btn { width: 36px; height: 36px; }
+  .emc-chat-send-btn { width: 42px; height: 42px; }
+  /* 16px se iPhone par typing ke time zoom nahi hota */
+  .emc-chat-input,
+  .emc-form-input, .emc-form-select, .emc-form-textarea { font-size: 16px; }
+}
