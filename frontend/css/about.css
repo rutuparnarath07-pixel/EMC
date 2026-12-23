@@ -2,7 +2,6 @@
   position: relative;
   padding: 60px 0 70px;
   width: 100%;
-  /* Dark hero in BOTH light & dark mode so the white title is always readable */
   background-color: #0B1F2E;
   background-image:
     radial-gradient(circle at 85% 20%, rgba(159, 208, 50, 0.22) 0%, rgba(159, 208, 50, 0) 45%),
@@ -17,7 +16,6 @@
 .page-hero .breadcrumbs a:hover {
   color: #9fd032;
 }
-/* inline-styled sub text / paragraphs inside the hero must stay light */
 .page-hero .page-hero-sub,
 .page-hero-grid p {
   color: rgba(255, 255, 255, 0.92) !important;
@@ -1469,7 +1467,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 440px;
+  min-height: 370px;
 }
 
 .about-apart-head {
