@@ -201,6 +201,8 @@
   var mascot = $('emcMascot');
   function isPeek() { return mascot.classList.contains('peek'); }
   $('emcMascotBtn').addEventListener('click', function () {
+    // mobile par ek hi tap mein chat khule
+    if (window.matchMedia('(max-width: 600px)').matches) return openChat();
     if (isPeek()) return mascot.classList.remove('peek');
     win.classList.contains('open') ? closeChat() : openChat();
   });
