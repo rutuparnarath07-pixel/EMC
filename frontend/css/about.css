@@ -1669,3 +1669,113 @@
     transition: none;
   }
 }
+
+/* ---------- Mobile fix: About Us ---------- */
+@media (max-width: 600px) {
+  .about-earth-content { padding-right: 14px; }
+  .about-earth-hero { min-height: 0; padding: 32px 0 40px; }
+  .about-earth-title { font-size: clamp(1.6rem, 8vw, 2.2rem); }
+  .emerging-directions-section .focus-title {
+    font-size: clamp(1.5rem, 7.5vw, 2.2rem);
+    white-space: normal;
+  }
+  .vmf-focus-title { font-size: clamp(1.6rem, 8vw, 2.2rem); }
+}
+
+/* ---------- Mobile: Emerging Directions, laptop-style layout ---------- */
+@media (max-width: 600px) {
+  .emerging-directions-section .em-visual { position: relative; max-width: 420px; margin: 0 auto; }
+  /* the picture is transparent around the circle, so it sits ON TOP of the card
+     and its own round edge makes the curve: no gaps on any screen size */
+  .emerging-directions-section .em-visual-img { width: 60%; margin: 0 0 0 40%; top: 0; z-index: 2; }
+  .emerging-directions-section .em-visual-img-top { display: none; }
+  .emerging-directions-section .em-callout {
+    left: 0;
+    top: 46%;
+    bottom: auto;
+    width: 70%;
+    height: 51%;
+    z-index: 1;
+    padding: 0 22.5% 0 8px;
+    clip-path: none;
+  }
+  .emerging-directions-section .em-callout p { font-size: clamp(10px, 2.8vw, 13px); line-height: 1.2; }
+}
+@media (max-width: 340px) {
+  .emerging-directions-section .em-callout { padding-right: 27%; }
+  .emerging-directions-section .em-callout p { font-size: 9.2px; }
+}
+
+/* ---------- Animated icons: Emerging Directions (all devices) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .em-list .em-item .em-icon { animation: emPulse 2.8s ease-out infinite; }
+  .em-list .em-item:nth-child(1) .em-icon svg { animation: emBounce 2s ease-in-out infinite; }
+  .em-list .em-item:nth-child(2) .em-icon svg { animation: emSpin 5s linear infinite; }
+  .em-list .em-item:nth-child(3) .em-icon svg { animation: emBob 2.2s ease-in-out infinite; }
+  .em-list .em-item:nth-child(4) .em-icon svg { animation: emBeat 1.8s ease-in-out infinite; }
+  .em-list .em-item:nth-child(5) .em-icon svg { animation: emSway 2.6s ease-in-out infinite; }
+
+  /* the icons start one after another */
+  .em-list .em-item:nth-child(2) .em-icon { animation-delay: .35s; }
+  .em-list .em-item:nth-child(3) .em-icon { animation-delay: .7s; }
+  .em-list .em-item:nth-child(4) .em-icon { animation-delay: 1.05s; }
+  .em-list .em-item:nth-child(5) .em-icon { animation-delay: 1.4s; }
+}
+@keyframes emPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(127, 179, 79, 0.55); }
+  60%  { box-shadow: 0 0 0 9px rgba(127, 179, 79, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(127, 179, 79, 0); }
+}
+@keyframes emBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes emSpin { to { transform: rotate(360deg); } }
+@keyframes emBob { 0%, 100% { transform: translateY(-3px) scale(1); } 50% { transform: translateY(3px) scale(0.94); } }
+@keyframes emBeat { 0%, 45%, 100% { transform: scale(1); } 15% { transform: scale(1.16); } 30% { transform: scale(1.04); } }
+@keyframes emSway { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+
+/* ---------- Core Commitments icons: faded orange, deep orange on click (all devices) ---------- */
+.vmf-focus-item { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.vmf-focus-item .vmf-focus-icon,
+[data-theme="dark"] .vmf-focus-item .vmf-focus-icon {
+  background: #FBDDBD;
+  color: #000000;
+}
+.vmf-focus-item:hover .vmf-focus-icon,
+.vmf-focus-item:active .vmf-focus-icon,
+.vmf-focus-item.is-selected .vmf-focus-icon,
+[data-theme="dark"] .vmf-focus-item.is-selected .vmf-focus-icon,
+[data-theme="dark"] .vmf-focus-item:hover .vmf-focus-icon,
+[data-theme="dark"] .vmf-focus-item:active .vmf-focus-icon {
+  background: #E8690B;
+  color: #FFFFFF;
+  transform: scale(1.06);
+}
+
+/* ---------- Animated icons: Vision and Mission (all devices) ---------- */
+.vmf-card .vmf-icon svg { overflow: visible; }
+.vmf-card .vmf-icon::after { display: none; }   /* removes the dotted circle */
+@media (prefers-reduced-motion: no-preference) {
+  /* Vision: the eye blinks */
+  .vmf-vision .vmf-icon svg path,
+  .vmf-vision .vmf-icon svg circle { transform-origin: 32px 32px; animation: vmfBlink 2.6s ease-in-out infinite; }
+
+  /* Mission: the arrow flies in and hits the board, the board shakes on impact */
+  .vmf-mission .vmf-icon svg line,
+  .vmf-mission .vmf-icon svg polygon { animation: vmfArrow 2.4s infinite; }
+  .vmf-mission .vmf-icon svg circle { animation: vmfHit 2.4s infinite; }
+}
+@keyframes vmfBlink {
+  0%, 38%, 50%, 62%, 100% { transform: scaleY(1); }
+  44%, 56% { transform: scaleY(0.08); }   /* eye closes twice */
+}
+@keyframes vmfArrow {
+  0%       { transform: translate(34px, -34px); opacity: 0; }
+  12%      { transform: translate(28px, -28px); opacity: 1; animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
+  40%, 86% { transform: translate(0, 0); opacity: 1; }
+  100%     { transform: translate(0, 0); opacity: 0; }
+}
+@keyframes vmfHit {
+  0%, 40%, 58%, 100% { transform: translate(0, 0); }
+  43% { transform: translate(-3px, 3px); }
+  47% { transform: translate(2px, -2px); }
+  51% { transform: translate(-1px, 1px); }
+}
