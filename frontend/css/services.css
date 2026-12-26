@@ -583,3 +583,12 @@
     transition: none;
   }
 }
+
+/* ---------- Mobile + tablet fix: "What We Do" heading ---------- */
+@media (max-width: 1024px) {
+  .what-we-do-row { flex-direction: column; align-items: flex-start !important; gap: 8px; }
+  .what-we-do-row p { text-align: left !important; margin: 0; }
+}
+@media (max-width: 600px) {
+  .page-hero .container { padding-right: 32px; }
+}
