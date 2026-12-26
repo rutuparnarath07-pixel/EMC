@@ -41,7 +41,7 @@
 }
 
 .brand-logo img {
-  height: 52px;
+  height: 60px;
   width: auto;
   max-width: none;
   flex-shrink: 0;
@@ -51,7 +51,7 @@
 }
 
 .site-header.scrolled .brand-logo img {
-  height: 42px;
+  height: 48px;
 }
 
 .brand-logo:hover {
@@ -577,7 +577,7 @@
 @media (max-width: 640px) {
   .header-container { height: 66px; margin-bottom: 0; gap: 8px; }
   .brand-logo { margin-right: 0; }
-  .brand-logo img, .site-header.scrolled .brand-logo img { height: 40px; }
+  .brand-logo img, .site-header.scrolled .brand-logo img { height: 48px; }
   .header-actions { gap: 8px; }
   .header-pref-toggle { padding: 6px 10px; font-size: 0.75rem; }
   .nav-search-btn { width: 36px; height: 36px; }
@@ -1187,4 +1187,18 @@
   border-color: #FFFF00;
   background: #000000;
   color: #FFFF00;
+}
+/* ---------- Header: rotating gear icon (all devices) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .header-pref-toggle svg {
+    animation: emcGearSpin 4s linear infinite;
+    transform-origin: 50% 50%;
+  }
+}
+@keyframes emcGearSpin { to { transform: rotate(360deg); } }
+
+/* ---------- Desktop: bigger gear icon ---------- */
+@media (min-width: 1101px) {
+  .site-header .header-pref-toggle { min-width: 42px; height: 42px; padding: 0 10px; justify-content: center; }
+  .site-header .header-pref-toggle svg { width: 23px; height: 23px; flex-shrink: 0; }
 }
