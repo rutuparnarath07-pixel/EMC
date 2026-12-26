@@ -1232,3 +1232,67 @@ textarea.ct-input {
     padding: 28px;
   }
 }
+
+/* ---------- Mobile fix: Contact banner ---------- */
+@media (max-width: 600px) {
+  .ct-hero-content { padding-right: 14px; }
+  .ct-hero {
+    padding: 28px 0 88px;
+  }
+  .ct-breadcrumbs { margin-bottom: 14px; }
+  .ct-hero-title { font-size: clamp(1.8rem, 9vw, 2.3rem); margin-bottom: 10px; }
+  .ct-hero-tagline { font-size: 1rem; color: #cdea7a; }
+  .ct-hero-text { font-size: 0.875rem; line-height: 1.6; }
+  .ct-reach-section { margin-top: -40px; }
+}
+
+/* ---------- Mobile + tablet: full banner design (lights, plant, logo) from the same image ---------- */
+@media (max-width: 900px) {
+  section.ct-hero {
+    --h: clamp(200px, 60vw, 400px);   /* height of the picture area */
+    --wall: #6f503a;   /* wall colour as it looks on the desktop banner */
+    padding-top: var(--h);
+    background:
+      linear-gradient(180deg, transparent calc(var(--h) * 0.7), var(--wall) var(--h), #5a3f2d 100%),
+      var(--wall) url("../assets/images/contact/contact-banner.jpeg") right top / auto var(--h) no-repeat;
+    border-bottom: 0;
+  }
+  /* left side of the same picture: curved light and plant */
+  section.ct-hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(var(--h) * 0.68);
+    height: var(--h);
+    background:
+      linear-gradient(180deg, transparent 70%, var(--wall) 100%),
+      url("../assets/images/contact/contact-banner.jpeg") left top / auto var(--h) no-repeat;
+    -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent);
+    mask-image: linear-gradient(90deg, #000 62%, transparent);
+    pointer-events: none;
+  }
+  /* same text colours as desktop */
+  section.ct-hero .ct-breadcrumbs,
+  section.ct-hero .ct-breadcrumbs a,
+  section.ct-hero .ct-breadcrumbs span,
+  section.ct-hero .ct-hero-title,
+  section.ct-hero .ct-hero-text { color: #ffffff; }
+  section.ct-hero .ct-hero-title span { color: #9ed030; }
+  section.ct-hero .ct-hero-tagline { color: #bfe86a; }
+
+  /* Dark theme: same picture, fading into navy behind light text */
+  html[data-theme="dark"] section.ct-hero {
+    --wall: #0f1a30;
+    background:
+      linear-gradient(180deg, transparent calc(var(--h) * 0.84), var(--wall) var(--h)),
+      var(--wall) url("../assets/images/contact/contact-banner.jpeg") right top / auto var(--h) no-repeat !important;
+  }
+  html[data-theme="dark"] section.ct-hero .ct-breadcrumbs,
+  html[data-theme="dark"] section.ct-hero .ct-breadcrumbs a,
+  html[data-theme="dark"] section.ct-hero .ct-breadcrumbs span,
+  html[data-theme="dark"] section.ct-hero .ct-hero-title,
+  html[data-theme="dark"] section.ct-hero .ct-hero-text { color: #f1f5f9; }
+  html[data-theme="dark"] section.ct-hero .ct-hero-title span,
+  html[data-theme="dark"] section.ct-hero .ct-hero-tagline { color: #cdea7a; }
+}
