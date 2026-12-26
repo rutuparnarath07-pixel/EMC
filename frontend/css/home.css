@@ -1517,3 +1517,23 @@
 .im-pt.im-pt-hq { fill: #f97316; stroke: #ffffff; stroke-width: 2; }
 .im-label.im-label-hq { fill: #fdfdfd; font-weight: 800; }
 .lg-hq { display: inline-block; flex: none; vertical-align: middle; width: 10px; height: 10px; border-radius: 50%; background: #f97316; border: 2px solid #ffffff; }
+
+/* ---------- Mobile fix: Home banner ---------- */
+@media (max-width: 768px) {
+  /* gap between "About EMC" button and slider arrows */
+  .hero-slider-section { padding-bottom: 96px; }
+  .hero-slider-controls { bottom: 20px; white-space: nowrap; }
+}
+
+@media (max-width: 600px) {
+  .hero-content { padding-right: 14px; }
+  .hero-slider-section .hero-title {
+    font-size: clamp(1.65rem, 8vw, 2.2rem);
+    overflow-wrap: break-word;
+  }
+  .hero-slider-section .hero-title * { white-space: normal; }
+  .hero-slider-controls { gap: 6px; padding: 6px 10px; }
+  .hero-slider-dots { gap: 6px; }
+  .slider-dot { width: 8px; height: 8px; }
+  .slider-dot.active { width: 20px; }
+}
