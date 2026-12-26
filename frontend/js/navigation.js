@@ -213,6 +213,12 @@ function initActiveNavLink() {
 
   if (peoplePages.includes(currentPath)) {
     document.querySelectorAll('.nav-item-has-dropdown > .nav-link').forEach(l => l.classList.add('active'));
+
+    // Mobile menu: keep "Our People" open on its own pages, also after a refresh
+    document.querySelectorAll('.mobile-nav-group').forEach(group => {
+      group.classList.add('open');
+      group.querySelector('.mobile-nav-group-toggle')?.setAttribute('aria-expanded', 'true');
+    });
   }
 }
 
@@ -468,3 +474,11 @@ function proceedToEmcone() {
 window.openEmconeModal = openEmconeModal;
 window.closeEmconeModal = closeEmconeModal;
 window.proceedToEmcone = proceedToEmcone;
+/* Core Commitments: the clicked / tapped item stays deep orange (touch screens included) */
+document.addEventListener('click', function (e) {
+  var item = e.target.closest('.vmf-focus-item');
+  document.querySelectorAll('.vmf-focus-item.is-selected').forEach(function (el) {
+    if (el !== item) el.classList.remove('is-selected');
+  });
+  if (item) item.classList.add('is-selected');
+});
