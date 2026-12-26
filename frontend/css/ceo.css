@@ -180,6 +180,7 @@
 .impact-section {
 
 .ceo-section { padding: 80px 0 90px; }
+}
 
 @media (max-width: 1100px) {
   .ceo-grid { grid-template-columns: 1fr; }
@@ -188,4 +189,11 @@
   .ceo-section { padding: 48px 0 56px; }
   .ceo-quote-box { padding-left: 24px; }
 }
+
+/* ---------- Mobile fix: CEO photo and name ---------- */
+@media (max-width: 600px) {
+  .ceo-grid { grid-template-columns: minmax(0, 1fr); }
+  .ceo-grid > * { min-width: 0; }
+  .ceo-section img.ceo-bw-img { max-width: 100%; }
+  .ceo-section .ceo-name-title { font-size: 1.2rem; }
 }
