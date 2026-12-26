@@ -3,17 +3,15 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Advisory Board | Our People | Ecometrix Consultants Pvt.
-      Ltd.</title>
+    <title>About Us | Ecometrix Consultants Pvt. Ltd.</title>
     <meta name="description"
-      content="Meet the distinguished Advisory Board of Ecometrix Consultants Pvt. Ltd. (EMC), bringing decades of infrastructure expertise.">
+      content="Crafting a Sustainable Future - the Vision, Mission, Core Values, Focus and Approach of Ecometrix Consultants Pvt. Ltd. (EMC), an ISO 9001:2015 & ISO 27001:2013 certified engineering consulting company.">
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/chatbot.css">
     <link rel="stylesheet" href="css/header.css">
     <link rel="stylesheet" href="css/footer.css">
     <link rel="stylesheet" href="css/modal.css">
-    <link rel="stylesheet" href="css/advisory.css">
-    <link rel="stylesheet" href="css/ceo.css">
+    <link rel="stylesheet" href="css/about.css">
     <script src="js/i18n.js"></script>
     <link rel="stylesheet" href="css/responsive.css">
   <link rel="icon" href="favicon.ico?v=7" sizes="48x48">
@@ -21,14 +19,17 @@
   <link rel="apple-touch-icon" href="assets/images/favicon/apple-touch-icon.png?v=7">
   </head>
   <body>
+
     <a href="#main-content" class="skip-link">Skip to Main Content</a>
+
     <header class="site-header">
       <div class="container header-container">
-        <a href="index.html" class="brand-logo"><img
-            src="assets/images/logo/emc-brand-lockup.png" alt="EMC Logo"></a>
+        <a href="index.html" class="brand-logo">
+          <img src="assets/images/logo/emc-brand-lockup.png" alt="Ecometrix Logo">
+        </a>
         <ul class="nav-menu">
           <li><a href="index.html" class="nav-link">Home</a></li>
-          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="about.html" class="nav-link active">About Us</a></li>
           <li><a href="our-services.html" class="nav-link">Services</a></li>
           <!-- DELIVERY EXPERIENCE MEGA MENU (3 x 3) -->
           <li class="nav-item-has-mega">
@@ -88,11 +89,10 @@
           <!-- <li><a href="projects.html" class="nav-link">Projects</a></li>
         <li><a href="insights.html" class="nav-link">Insights</a></li> -->
           <li class="nav-item-has-dropdown">
-            <a href="advisory-board.html" class="nav-link active">Our People
-              ▾</a>
+            <a href="advisory-board.html" class="nav-link">Our People ▾</a>
             <ul class="nav-dropdown">
               <li><a href="advisory-board.html"
-                  class="nav-dropdown-link active">Advisory Board</a></li>
+                  class="nav-dropdown-link">Advisory Board</a></li>
               <li><a href="team-emc.html" class="nav-dropdown-link">Team
                   EMC</a></li>
             </ul>
@@ -103,18 +103,22 @@
               onclick="openEmconeModal(event)">EMCOne</a></li>
         </ul>
         <div class="header-actions">
-          <button type="button" class="header-pref-toggle" id="emcPrefToggleBtn"
-            title="Site Preferences (Language, Theme, Accessibility)"><svg
-              width="15" height="15" fill="none" stroke="currentColor"
+          <button class="nav-search-btn" title="Global Search (Ctrl + K)"
+            aria-label="Search"
+            onclick="window.openSearchModal && window.openSearchModal()">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path
+                stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          </button>
+          <button type="button" class="header-pref-toggle" id="prefModalBtn"
+            title="Site Preferences & Accessibility Controls (Theme, Language, A11y)">
+            <svg width="15" height="15" fill="none" stroke="currentColor"
               stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round"
                 stroke-linejoin="round"
                 d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path
                 stroke-linecap="round" stroke-linejoin="round"
-                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg> <!-- <span id="currentLangLabel">EN</span> (language label commented out) --></button>
-          <button class="nav-search-btn" title="Search"><svg fill="none"
-              stroke="currentColor" viewBox="0 0 24 24"><path
-                stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg> <!-- <span class="current-lang-code">EN</span> (language label commented out) -->
+          </button>
           <a href="contact.html" class="btn btn-primary">Let's Connect →</a>
           <button type="button" class="mobile-toggle" id="mobileNavToggle"
             aria-label="Open menu" aria-expanded="false"
@@ -131,22 +135,27 @@
         </div>
       </div>
     </header>
-
     <div class="mobile-nav-drawer" id="mobileNavDrawer"
       aria-label="Mobile navigation">
       <a href="index.html" class="mobile-nav-link">Home</a>
       <a href="about.html" class="mobile-nav-link">About Us</a>
       <a href="our-services.html" class="mobile-nav-link">Services</a>
       <a href="services.html" class="mobile-nav-link">Delivery Experience</a>
-      <div class="mobile-nav-group open">
+      <div class="mobile-nav-group">
         <button type="button" class="mobile-nav-group-toggle"
-          aria-expanded="true" aria-controls="mobilePeopleMenu">
+          aria-expanded="false" aria-controls="mobilePeopleMenu">
           <span>Our People</span>
           <svg class="chev" width="18" height="18" fill="none"
             stroke="currentColor" viewBox="0 0 24 24"><path
               stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"
               d="M19 9l-7 7-7-7"></path></svg>
         </button>
+        <div class="mobile-nav-sub" id="mobilePeopleMenu">
+          <a href="advisory-board.html"
+            class="mobile-nav-link mobile-nav-sublink">Advisory Board</a>
+          <a href="team-emc.html"
+            class="mobile-nav-link mobile-nav-sublink">Team EMC</a>
+        </div>
       </div>
       <a href="careers.html" class="mobile-nav-link">Careers</a>
       <a href="contact.html" class="mobile-nav-link">Contact</a>
@@ -169,169 +178,399 @@
         →</a>
     </div>
 
-    <section id="main-content" tabindex="-1" class="adv-hero">
+    <section id="main-content" tabindex="-1" class="about-earth-hero">
+      <div class="about-earth-stars" aria-hidden="true"></div>
+      <video class="about-earth-video" id="aboutEarthVideo" autoplay muted loop
+        playsinline preload="metadata" aria-hidden="true">
+        <source src="assets/videos/earth-in-galaxy.mp4" type="video/mp4">
+        <source
+          src="https://ecometrix.co.in/wp-content/themes/emc_child/videos/Earth%20in%20Galaxy%204k.mp4"
+          type="video/mp4">
+      </video>
+      <div class="about-earth-overlay" aria-hidden="true"></div>
       <div class="container">
         <div class="breadcrumbs">
           <a href="index.html">Home</a>
           <span>›</span>
-          <a href="advisory-board.html">Our People</a>
-          <span>›</span>
-          <span>Advisory Board</span>
+          <span>About Us</span>
         </div>
-        <div class="adv-hero-grid">
-          <div>
-            <!-- <div class="section-badge">OUR ADVISORS</div> -->
-            <h1 class="adv-hero-title">A Legacy of <span>Guidance</span></h1>
-            <p class="adv-hero-text">
-              Our distinguished advisors bring diverse expertise and extensive
-              experience, offering strategic insights and direction to
-              strengthen organizational capabilities, drive sustainable growth
-              and maximize our impact.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="container">
-
-      <div class="adv-grid">
-        <div class="adv-card">
-          <div class="adv-photo-wrap">
-            <img src="assets/images/uniform/advisory/Sanjeev-Das.png" alt="Sanjeev Kumar Das"
-              class="adv-photo">
-          </div>
-          <h3 class="adv-name">Sanjeev Kumar Das</h3>
-          <div class="adv-role">Mentor-in-Chief, Water Supply & Sewerage
-            Management</div>
-          <p class="adv-bio">Public Health Engineering
-            specialist with 35+ years in
-            water supply, wastewater
-            and sanitation. Former
-            CEO, Ecometrix (2021-
-            2024), with expertise in
-            24×7 water supply, SCADAenabled
-            utility
-            modernization, sewerage,
-            utility planning and project
-            management across India.</p>
-        </div>
-
-        <div class="adv-card">
-          <div class="adv-photo-wrap">
-            <img src="assets/images/uniform/advisory/Ryuji-Otagoru.png" alt="Ryuji Otaguro"
-              class="adv-photo">
-          </div>
-          <h3 class="adv-name">Ryuji Otaguro</h3>
-          <div class="adv-role">Advisor, International Infrastructure &
-            Development</div>
-          <p class="adv-bio">International
-            infrastructure specialist with 35+ years of global
-            experience in World Bank, JICA and ADBfunded
-            infrastructure, engineering and procurement
-            programmes. Provides strategic expertise in
-            international project management,
-            institutional development and donor-funded
-            infrastructure.</p>
-        </div>
-
-        <div class="adv-card">
-          <div class="adv-photo-wrap">
-            <img src="assets/images/uniform/advisory/Gopesh-Shrivastava.png"
-              alt="Gopesh Shrivastava" class="adv-photo">
-          </div>
-          <h3 class="adv-name">Gopesh Shrivastava</h3>
-          <div class="adv-role">Advisor, Business Development & Client
-            Relations</div>
-          <p class="adv-bio">Civil Engineer with 35+
-            years of experience,including 20+ years with
-            PHED, Madhya Pradesh,and 15+ years in infrastructure consulting.
-            Expertise in urban water,sewerage, drainage, flood
-            management & solid waste, with leadership in
-            JICA-assisted projects. Director, Ecometrix,
-            guiding project management, business
-            development & client relations.</p>
-        </div>
-
-        <div class="adv-card">
-          <div class="adv-photo-wrap">
-            <img src="assets/images/uniform/advisory/Sachidananda-Satapathy.png"
-              alt="Sachidananda Satapathy" class="adv-photo">
-          </div>
-          <h3 class="adv-name">Sachidananda Satapathy</h3>
-          <div class="adv-role">Advisor, Environment & Climate Change</div>
-          <p class="adv-bio">Environmental Scientist
-            with 40+ years of leadership in environmental
-            management, climate policy and sustainable development. Contributed
-            to India's climate policy, ozone protection and international
-            environmental
-            negotiations, bringing expertise in environmental governance, policy
-            and
-            climate action.</p>
-        </div>
-
-        <div class="adv-card">
-          <div class="adv-photo-wrap">
-            <img src="assets/images/uniform/advisory/Basanta-Kumar-Parida.png"
-              alt="Basanta Kumar Parida" class="adv-photo">
-          </div>
-          <h3 class="adv-name">Basanta Kumar Parida</h3>
-          <div class="adv-role">Advisor, Water, Sanitation & Urban
-            Infrastructure</div>
-          <p class="adv-bio">Distinguished Civil Engineer
-            and former Chief Engineer,Government of Odisha, with
-            decades of leadership in urban infrastructure.
-            Recognized for contributions to water supply, sanitation and
-            drainage, including
-            leadership in the JICAassisted
-            OISIP and the</p>
+        <div class="about-earth-content">
+          <h1 class="about-earth-title">
+            Driving Transformation,
+            <span>Shaping Futures</span>
+          </h1>
+          <p class="about-earth-lead">
+            At Ecometrix, we believe in shaping a sustainable future through
+            innovative engineering, integrated infrastructure solutions and
+            responsible development. Our technical expertise, strategic thinking
+            and people-centric approach define our culture, strengthen our
+            purpose and guide us toward a more connected, climate resilient and
+            sustainable future.
+          </p>
         </div>
       </div>
     </section>
 
-    <section class="ceo-section">
+    <!-- ===================== VISION & MISSION + OUR FOCUS ===================== -->
+    <section class="vmf-section" id="vision-mission">
       <div class="container">
-        <div class="ceo-grid">
-          <div class="ceo-left-col">
-            <div class="ceo-img-wrapper">
-              <img src="assets/images/Leadership Photos/CT no BG.png"
-                alt="Chinmay Tripathy, CEO" class="ceo-bw-img">
+
+        <div class="vmf-layout">
+          <div class="vmf-left">
+
+            <!-- Vision (left) & Mission (right) -->
+            <div class="vmf-cards" data-reveal>
+
+              <article class="vmf-card vmf-vision">
+                <span class="vmf-icon">
+                  <svg width="34" height="34" viewBox="0 0 64 64" fill="none"
+                    stroke="currentColor" stroke-width="4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M5 32c8-12 18-16 27-16s19 4 27 16c-8 12-18 16-27 16S13 44 5 32z" />
+                    <circle cx="32" cy="32" r="9" fill="currentColor" />
+                    <line x1="32" y1="3" x2="32" y2="8" />
+                    <line x1="19" y1="6" x2="21.5" y2="10.5" />
+                    <line x1="45" y1="6" x2="42.5" y2="10.5" />
+                    <line x1="32" y1="61" x2="32" y2="56" />
+                    <line x1="19" y1="58" x2="21.5" y2="53.5" />
+                    <line x1="45" y1="58" x2="42.5" y2="53.5" />
+                  </svg>
+                </span>
+                <h3>Vision</h3>
+                <p>To be a globally trusted partner of choice in providing
+                  integrated &amp; multi-disciplinary engineering consultancy
+                  solutions.</p>
+              </article>
+
+              <article class="vmf-card vmf-mission">
+                <span class="vmf-icon">
+                  <svg width="34" height="34" viewBox="0 0 64 64" fill="none"
+                    stroke="currentColor" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="29" cy="35" r="23" stroke-width="6" />
+                    <circle cx="29" cy="35" r="11" stroke-width="5" />
+                    <circle cx="29" cy="35" r="4.5" fill="currentColor"
+                      stroke="none" />
+                    <line x1="31" y1="33" x2="50" y2="14" stroke-width="4" />
+                    <polygon points="44,20 44,9 49,14 55,8 57,10 51,16 56,21"
+                      fill="currentColor" stroke="none" />
+                  </svg>
+                </span>
+                <h3>Mission</h3>
+                <p>To transform lives, empower communities and create a
+                  climate-smart future through innovative, data driven,
+                  leading-edge engineering and project management services.</p>
+              </article>
+
             </div>
-            <div class="ceo-left-info">
-              <h3 class="ceo-name-title">Chinmay Tripathy, <span
-                  class="ceo-role">CEO</span></h3>
-              <div class="ceo-credentials">
-                <p>Water Sanitation Reformer</p>
-                <p>Infrastructure Strategist</p>
-                <p>People-Centric Changemaker</p>
+
+          </div><!-- /vmf-left -->
+
+          <!-- Our Focus (right side, icon left + text right) -->
+          <div class="vmf-right">
+            <h2 class="vmf-focus-title" data-reveal>Core <span>Commitments</span></h2>
+
+            <div class="vmf-focus-grid">
+
+              <!-- 1. Innovation : bulb + gear -->
+              <div class="vmf-focus-item" data-reveal>
+                <span class="vmf-focus-icon" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor"
+                    stroke-width="3" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <line x1="32" y1="2" x2="32" y2="6" />
+                    <line x1="13" y1="10" x2="16" y2="13" />
+                    <line x1="51" y1="10" x2="48" y2="13" />
+                    <line x1="5" y1="26" x2="9" y2="26" />
+                    <line x1="55" y1="26" x2="59" y2="26" />
+                    <line x1="13" y1="42" x2="16" y2="39" />
+                    <line x1="51" y1="42" x2="48" y2="39" />
+                    <path
+                      d="M24 46c0-6-9-10-9-20a17 17 0 0 1 34 0c0 10-9 14-9 20z" />
+                    <rect x="23" y="46" width="18" height="5" rx="2" />
+                    <rect x="23" y="51" width="18" height="5" rx="2" />
+                    <path d="M28 56v4h8v-4" />
+                    <circle cx="32" cy="26" r="7" />
+                    <circle cx="32" cy="26" r="2.5" />
+                    <path
+                      d="M32 16v3M32 33v3M22 26h3M39 26h3M25 19l2 2M37 31l2 2M39 19l-2 2M25 33l2-2" />
+                  </svg>
+                </span>
+                <h4>Innovation</h4>
+                <p>We turn bold ideas into practical, transformative solutions
+                  that redefine possibilities.</p>
               </div>
+
+              <!-- 2. Collaboration : handshake -->
+              <div class="vmf-focus-item" data-reveal
+                style="--reveal-delay:0.10s">
+                <span class="vmf-focus-icon" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor"
+                    stroke-width="3" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M3 24l10-9 9 10-10 9z" />
+                    <path d="M61 24l-10-9-9 10 10 9z" />
+                    <circle cx="10" cy="24" r="0.8" fill="currentColor" />
+                    <path d="M22 25l7-4h11l2 2" />
+                    <path
+                      d="M42 25l-12 1c-2 0-4 2-4 4s2 3 4 3l9-2 11 11" />
+                    <path d="M12 34l14 14" />
+                    <path d="M19 38l-2 2c-1 1-1 3 0 4s3 1 4 0l2-2" />
+                    <path d="M23 42l-2 2c-1 1-1 3 0 4s3 1 4 0l2-2" />
+                    <path d="M27 46l-2 2c-1 1-1 3 0 4s3 1 4 0l2-2" />
+                    <path d="M31 50l-1 1c-1 1-1 3 0 4s3 1 4 0l16-16" />
+                    <path d="M38 44l4 4M42 40l4 4" />
+                  </svg>
+                </span>
+                <h4>Collaboration</h4>
+                <p>We foster meaningful partnerships with clients, stakeholders
+                  and communities to co-create solutions and amplify impact.</p>
+              </div>
+
+              <!-- 3. Sustainability : hand + leaves -->
+              <div class="vmf-focus-item" data-reveal
+                style="--reveal-delay:0.20s">
+                <span class="vmf-focus-icon" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor"
+                    stroke-width="3" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M32 28c-8 0-12-6-12-13 8 0 12 6 12 13z" />
+                    <path d="M32 28c8 0 12-6 12-13-8 0-12 6-12 13z" />
+                    <path d="M32 28v6" />
+                    <path
+                      d="M4 50l9-9c2-2 5-3 8-3h12c2.2 0 4 1.8 4 4s-1.8 4-4 4H24" />
+                    <path
+                      d="M37 44l12-8c2-1.4 5-1 6.2 1.2 1.2 2 .4 4.4-1.6 5.6L37 54c-2 1-4 1.5-6 1.5H17l-5 5" />
+                  </svg>
+                </span>
+                <h4>Sustainability</h4>
+                <p>Sustainability is at the heart of everything we do, driving
+                  environmental responsibility and progress with a minimal
+                  carbon footprint.</p>
+              </div>
+
             </div>
+          </div><!-- /vmf-right -->
+        </div><!-- /vmf-layout -->
+
+      </div>
+    </section>
+
+    <!-- ===================== CORE VALUES ===================== -->
+    <section class="about-sec about-values-section" id="core-values">
+      <div class="container">
+        <div class="about-sec-head center" data-reveal>
+          <h2 class="about-sec-title">Core Values</h2>
+        </div>
+
+        <ul class="about-values-grid">
+          <li class="about-value-item" data-reveal style="--reveal-delay:0.00s">
+            <span class="about-value-icon"><svg width="26" height="26"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true"><circle cx="12" cy="12" r="10" /><path
+                  d="M8 14s1.5 2 4 2 4-2 4-2" /><line x1="9" y1="9" x2="9.01"
+                  y2="9" /><line x1="15" y1="9" x2="15.01"
+                  y2="9" /></svg></span>
+            <h3>Client Satisfaction</h3>
+            <p>The success of our clients is at the heart of our business
+              excellence. We believe that timeliness in delivery is essential
+              for customer satisfaction.</p>
+          </li>
+          <li class="about-value-item" data-reveal style="--reveal-delay:0.06s">
+            <span class="about-value-icon"><svg width="26" height="26"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true"><rect x="4" y="4" width="16" height="16"
+                  rx="2" /><rect x="9" y="9" width="6" height="6" /><path
+                  d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" /></svg></span>
+            <h3>Technology Adaptation</h3>
+            <p>In an ever-evolving world, we welcome change and adopt
+              cutting-edge technologies to deliver projects with speed and
+              scale.</p>
+          </li>
+          <li class="about-value-item" data-reveal style="--reveal-delay:0.12s">
+            <span class="about-value-icon"><svg width="26" height="26"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true"><path
+                  d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path
+                  d="M9 12l2 2 4-4" /></svg></span>
+            <h3>Integrity &amp; Trust</h3>
+            <p>We are committed to being accountable, transparent and
+              trustworthy, as we hold the highest standards of integrity and
+              ethics in our actions.</p>
+          </li>
+          <li class="about-value-item" data-reveal style="--reveal-delay:0.18s">
+            <span class="about-value-icon"><svg width="26" height="26"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true"><path
+                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg></span>
+            <h3>People First, Business Later</h3>
+            <p>Our people are our greatest assets. We foster a people first
+              approach where everyone is valued, appreciated and encouraged to
+              thrive.</p>
+          </li>
+          <li class="about-value-item" data-reveal style="--reveal-delay:0.24s">
+            <span class="about-value-icon"><svg width="26" height="26"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true"><path
+                  d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9"
+                  cy="7" r="4" /><path
+                  d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg></span>
+            <h3>Teamwork</h3>
+            <p>We promote a supportive and collaborative team culture by
+              nurturing fellowship, mutual respect and collective
+              responsibility.</p>
+          </li>
+          <li class="about-value-item" data-reveal style="--reveal-delay:0.30s">
+            <span class="about-value-icon"><svg width="26" height="26"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true"><circle cx="12" cy="8" r="7" /><polyline
+                  points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" /></svg></span>
+            <h3>Excellence</h3>
+            <p>We pursue excellence persistently, ensuring that our work must
+              reflect our commitment to the highest quality solutions &amp;
+              services.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== WHAT SETS US APART ===================== -->
+    <section class="about-apart-section" id="what-sets-us-apart">
+      <img class="about-apart-bg" src="assets/images/about/what-sets-us-apart.jpg"
+        alt="Industrial water pipeline at dusk with a city skyline in the background"
+        loading="lazy">
+      <div class="about-apart-shade" aria-hidden="true"></div>
+      <div class="container about-apart-inner">
+        <div class="about-apart-head" data-reveal>
+          <h2>What Sets Us Apart</h2>
+          <span class="about-apart-bar" aria-hidden="true"></span>
+        </div>
+        <div class="about-apart-cols">
+          <div class="about-apart-col" data-reveal>
+            <span class="about-apart-label">Our Team</span>
+            <p>Multidisciplinary expertise combining technical depth with local
+              understanding</p>
           </div>
+          <div class="about-apart-col" data-reveal style="--reveal-delay:0.10s">
+            <span class="about-apart-label">Our Approach</span>
+            <p>Integrated thinking connecting global knowledge with local
+              realities</p>
+          </div>
+          <div class="about-apart-col" data-reveal style="--reveal-delay:0.20s">
+            <span class="about-apart-label">Our Ethos</span>
+            <p>Enduring partnerships across sectors, geographies and
+              generations</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="ceo-right-col">
-            <div class="ceo-statements">
-              <p>At EMC, our responsibility extends beyond engineering because
-                infrastructure shapes how people live, work, and grow.</p>
-              <p>That responsibility calls us to strengthen institutions,
-                build local capability, and create the conditions for
-                sustainable progress.</p>
-              <p>As we grow, EMC will continue to be recognised not simply for
-                the services we provide, but for the positive difference our
-                work creates in the lives of people and communities.</p>
+    <!-- ===================== EMERGING DIRECTIONS ===================== -->
+    <section class="emerging-directions-section" id="emergingDirections">
+      <div class="container">
+        <div class="focus-areas-header left-aligned">
+          <h2 class="focus-title">Emerging Directions</h2>
+          <div class="title-divider-line"></div>
+          <p class="focus-subtitle">Driving efficiency while widening our
+            footprint into next-generation domain areas</p>
+        </div>
+
+        <div class="em-stage">
+          <ul class="em-list">
+            <li class="em-item"><div class="em-item-inner"><span
+                  class="em-icon"><svg width="28" height="28"
+                    viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3"
+                      width="14" height="25" rx="1.5"
+                      fill="currentColor" /><rect x="19" y="11" width="8"
+                      height="17" rx="1.5" fill="currentColor"
+                      opacity=".55" /><g fill="#fff"><rect x="8" y="7" width="3"
+                        height="3" /><rect x="13" y="7" width="3"
+                        height="3" /><rect x="8" y="13" width="3"
+                        height="3" /><rect x="13" y="13" width="3"
+                        height="3" /><rect x="8" y="19" width="3"
+                        height="3" /><rect x="13" y="19" width="3"
+                        height="3" /><rect x="21.5" y="15" width="3"
+                        height="3" /><rect x="21.5" y="21" width="3"
+                        height="3" /></g><rect x="3" y="28.5" width="26"
+                      height="1.6" rx=".8"
+                      fill="currentColor" /></svg></span><span
+                  class="em-label">Buildings &amp;
+                  Institutional<br>Infrastructure</span></div></li>
+            <li class="em-item"><div class="em-item-inner"><span
+                  class="em-icon"><svg width="28" height="28"
+                    viewBox="0 0 32 32" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true"><circle cx="16"
+                      cy="16" r="13" stroke-width="1.8" /><path
+                      d="M10.5 14a6 6 0 0 1 10-2.5" /><path
+                      d="M21.5 8v4.5H17" /><path
+                      d="M21.5 18a6 6 0 0 1-10 2.5" /><path
+                      d="M10.5 24v-4.5H15" /></svg></span><span
+                  class="em-label">Renewable Energy &amp;<br>Green
+                  Transition</span></div></li>
+            <li class="em-item"><div class="em-item-inner"><span
+                  class="em-icon"><svg width="28" height="28"
+                    viewBox="0 0 32 32" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true"><circle cx="16"
+                      cy="16" r="13" stroke-width="1.6" opacity=".6" /><path
+                      d="M16 6.5c3 3.7 5 6.2 5 8.8a5 5 0 0 1-10 0c0-2.6 2-5.1 5-8.8z"
+                      fill="currentColor" stroke="none" /><path
+                      d="M7.5 22.5h3.8l3.2 2h6.2c1 0 1.7-.7 1.7-1.4s-.7-1.4-1.7-1.4h-3.1" /></svg></span><span
+                  class="em-label">Integrated Water<br>Resource
+                  Management</span></div></li>
+            <li class="em-item"><div class="em-item-inner"><span
+                  class="em-icon"><svg width="28" height="28"
+                    viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="14"
+                      width="5" height="14" rx="1" fill="currentColor"
+                      opacity=".55" /><rect x="24" y="14" width="5" height="14"
+                      rx="1" fill="currentColor" opacity=".55" /><rect x="7"
+                      y="4" width="18" height="24" rx="1.5"
+                      fill="currentColor" /><path d="M16 8v8M12 12h8"
+                      stroke="#fff" stroke-width="2.6"
+                      stroke-linecap="round" /><rect x="13" y="21" width="6"
+                      height="7" fill="#fff" /><rect x="3" y="28.5" width="26"
+                      height="1.6" rx=".8"
+                      fill="currentColor" /></svg></span><span
+                  class="em-label">Healthcare &amp;
+                  Public<br>Infrastructure</span></div></li>
+            <li class="em-item"><div class="em-item-inner"><span
+                  class="em-icon"><svg width="28" height="28"
+                    viewBox="0 0 32 32" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true"><path
+                      d="M7 24l8-9 10-6M15 15l8 10" /><circle cx="7" cy="24"
+                      r="3.2" fill="currentColor" stroke="none" /><circle
+                      cx="15" cy="15" r="3.2" fill="currentColor"
+                      stroke="none" /><circle cx="25" cy="9" r="3.2"
+                      fill="currentColor" stroke="none" /><circle cx="23"
+                      cy="25" r="3.2" fill="currentColor" stroke="none" /><path
+                      d="M27 4c3 0 4 2 4 4-2.5 0-4-1.5-4-4z" fill="currentColor"
+                      stroke="none" /></svg></span><span
+                  class="em-label">Climate Adaptation<br>&amp;
+                  Systems</span></div></li>
+          </ul>
+          <div class="em-visual">
+            <img class="em-visual-img"
+              src="assets/images/about/emerging-directions.jpg"
+              alt="Buildings, renewable energy, healthcare, water treatment and water resource infrastructure"
+              loading="lazy">
+            <div class="em-callout">
+              <p>This strategic evolution is powered by AI-driven spatial
+                planning, predictive engineering analytics, digital asset
+                management and intelligent infrastructure.</p>
             </div>
-
-            <div class="ceo-quote-box">
-              <span class="quote-mark quote-open">“</span>
-              <h2 class="ceo-quote-headline">
-                When <span class="highlight-orange">people come first</span>
-                and <span class="highlight-orange">meaningful
-                  impact</span>
-                leads the way, the <span class="highlight-orange">numbers
-                  follow.</span>
-                <span class="quote-mark quote-close">”</span>
-              </h2>
-            </div>
-
+            <!-- same picture again, cropped to the lake circle only: it sits above the green card so the circle overlaps it -->
+            <img class="em-visual-img em-visual-img-top"
+              src="assets/images/about/emerging-directions.jpg" alt aria-hidden="true">
           </div>
         </div>
       </div>
@@ -398,7 +637,7 @@
           </nav>
 
           <nav class="footer-col" aria-label="Services">
-            <h5 class="footer-col-title">Services</h5>
+            <h5 class="footer-col-title"> Services</h5>
             <ul class="footer-menu">
               <li><a href="our-services.html#plan-assess"
                   class="footer-link">Plan &amp; Assess</a></li>
@@ -440,41 +679,12 @@
                     d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg></a>
             </div>
           </div>
-          <!-- [HIDDEN] Subscribe to Insights (newsletter) block - remove this comment wrapper to restore
-<div class="footer-slogan">
-             <div class="handwritten-quote-light">People Places Progress
-                Together</div> 
-            <div class="footer-newsletter-box">
-              <h5 class="newsletter-title">Subscribe to Insights</h5>
-              <p class="newsletter-desc">Get our latest infrastructure &
-                sustainability updates delivered directly to your inbox.</p>
-              <form class="newsletter-form"
-                onsubmit="event.preventDefault(); handleNewsletterSubmit(this);">
-                <div class="newsletter-input-group">
-                  <input type="email"
-                    placeholder="Enter your email address..." required
-                    class="newsletter-input">
-                  <button type="submit" class="newsletter-btn"
-                    title="Subscribe">
-                    <span>Subscribe</span>
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                      width="14" height="14"><path stroke-linecap="round"
-                        stroke-linejoin="round" stroke-width="2"
-                        d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-                  </button>
-                </div>
-                <div class="newsletter-feedback" style="display:none;"></div>
-              </form>
-            </div>
-          </div>
--->
         </div>
 
         <div class="footer-bottom">
           <div class="footer-copy">© 2026 Ecometrix Consultants Pvt. Ltd. All
             Rights Reserved.</div>
           <div class="footer-visitor-counter">
-            <!-- <span class="visitor-pulse-dot"></span> -->
             <span class="visitor-counter-text">Visitors:</span>
             <span class="visitor-counter-number"
               id="visitorCounterDisplay">57,896</span>
@@ -488,6 +698,32 @@
       </div>
     </footer>
 
+    <script src="js/navigation.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/search.js"></script>
+
+    <!-- About page: hero video fallback + scroll reveal -->
+    <script>
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var video = document.getElementById('aboutEarthVideo');
+      if (video) {
+        if (reduce) { video.removeAttribute('autoplay'); video.pause(); }
+        else { var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      }
+      var items = document.querySelectorAll('[data-reveal]');
+      if (!('IntersectionObserver' in window) || reduce) return;
+      items.forEach(function (el) { el.classList.add('reveal-init'); });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.15 });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+
+    <!-- SITE PREFERENCES & ACCESSIBILITY INTERACTIVE CONTROL MODAL -->
     <div class="emc-pref-overlay" id="emcPrefOverlay">
       <div class="emc-pref-modal">
         <div class="emc-pref-header">
@@ -589,10 +825,6 @@
       </div>
     </div>
 
-    <script src="js/navigation.js"></script>
-    <script src="js/modal.js"></script>
-    <script src="js/search.js"></script>
-    <script src="js/main.js"></script>
     <script src="js/cookie-consent.js"></script>
     <script src="js/chatbot.js"></script>
   </body>
