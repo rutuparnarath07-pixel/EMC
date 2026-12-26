@@ -12,12 +12,23 @@
     <link rel="stylesheet" href="css/footer.css">
     <link rel="stylesheet" href="css/modal.css">
     <link rel="stylesheet" href="css/about.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
     <link rel="stylesheet" href="css/contact.css">
     <script src="js/i18n.js"></script>
     <link rel="stylesheet" href="css/responsive.css">
   <link rel="icon" href="favicon.ico?v=7" sizes="48x48">
   <link rel="icon" href="assets/images/favicon/favicon.png?v=7" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="assets/images/favicon/apple-touch-icon.png?v=7">
+    <style>
+/* Patna boundary map */
+.ct-map-boundary { display: none; position: absolute; inset: 0; z-index: 0; }
+.ct-map-view.is-boundary .ct-map-boundary { display: block; }
+.ct-map-view.is-boundary .ct-map-frame { visibility: hidden; }
+.ct-map-card { background: #fff; padding: 12px; max-width: 250px; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+.ct-map-card strong, .ct-map-card span { display: block; color: #202124; }
+.ct-map-card span { font-size: 12px; margin: 2px 0 10px; color: #5f6368; }
+.ct-map-card a.leaflet-interactive, .ct-map-card a { display: inline-block; padding: 7px 16px; border-radius: 20px; background: #1a73e8; color: #fff; font-weight: 600; }
+  </style>
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to Main Content</a>
@@ -433,7 +444,7 @@
             </div>
           </div>
 
-          <!-- MAP: address bar on top, map below. Patna = blank panel (map not available) -->
+          <!-- MAP: address bar on top, map below. Patna = area boundary map -->
           <div class="ct-map">
             <div class="ct-map-address" id="ctMapAddressRow">
               <svg width="14" height="14" fill="none" stroke="currentColor"
@@ -450,7 +461,10 @@
                 width="100%" height="350" allowfullscreen
                 loading="lazy"></iframe>
 
-              <!-- Blank panel: only shown when an office has no map (Patna) -->
+              <!-- Patna: village boundary map -->
+              <div class="ct-map-boundary" id="ctPatnaMap"></div>
+
+              <!-- Blank panel: shown when a map cannot load -->
               <div class="ct-map-empty" id="ctMapEmpty" aria-live="polite">
                 <svg width="34" height="34" fill="none" stroke="currentColor"
                   stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path
@@ -696,6 +710,50 @@
     <script src="js/main.js"></script>
     <script src="js/cookie-consent.js"></script>
     <script src="js/chatbot.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script>
+/* Patna office map: Chanderdai village boundary (Araria, Bihar).
+   Boundary data: DataMeet Indian Village Boundaries (Census), ODbL licence. */
+(function () {
+  var BOUNDARY = [[26.08867,87.40287],[26.08883,87.40276],[26.089,87.40257],[26.08988,87.40392],[26.09036,87.40411],[26.09102,87.40408],[26.09155,87.40355],[26.09211,87.40353],[26.09252,87.40414],[26.09329,87.40452],[26.09402,87.40584],[26.09489,87.40622],[26.0952,87.40673],[26.09568,87.40691],[26.09635,87.4072],[26.09666,87.40771],[26.09771,87.40808],[26.098,87.40818],[26.09831,87.40868],[26.09817,87.40961],[26.09823,87.41064],[26.09782,87.41168],[26.0971,87.41222],[26.09685,87.41274],[26.09697,87.41325],[26.09744,87.41335],[26.0995,87.41328],[26.10073,87.41344],[26.10221,87.41483],[26.10283,87.41574],[26.10364,87.41685],[26.1045,87.41712],[26.10482,87.41784],[26.10544,87.41895],[26.10657,87.41891],[26.10741,87.41898],[26.10766,87.42011],[26.10752,87.42259],[26.10681,87.42662],[26.10628,87.42715],[26.10441,87.42731],[26.10349,87.42765],[26.10343,87.42816],[26.10384,87.42888],[26.10424,87.42937],[26.10435,87.42969],[26.10393,87.43042],[26.10347,87.43064],[26.10308,87.43034],[26.10266,87.42953],[26.10227,87.42934],[26.1018,87.42924],[26.10145,87.42967],[26.10129,87.43029],[26.10047,87.43073],[26.09944,87.43066],[26.09927,87.43108],[26.09921,87.43159],[26.09925,87.43231],[26.09871,87.43285],[26.09769,87.43298],[26.09508,87.43327],[26.09415,87.4334],[26.09376,87.43311],[26.0939,87.43228],[26.09323,87.432],[26.09238,87.43192],[26.09227,87.43162],[26.09197,87.43121],[26.09168,87.43111],[26.09046,87.43116],[26.08969,87.43076],[26.08957,87.43025],[26.08861,87.42987],[26.08779,87.42976],[26.08781,87.42971],[26.08769,87.4292],[26.08684,87.42902],[26.08661,87.42821],[26.08677,87.42779],[26.08709,87.42685],[26.08655,87.42553],[26.08606,87.42513],[26.08583,87.42442],[26.08591,87.42422],[26.08617,87.42369],[26.08614,87.42329],[26.08527,87.42269],[26.08412,87.42232],[26.08355,87.42213],[26.08333,87.42162],[26.0821,87.42136],[26.07707,87.42193],[26.07649,87.42174],[26.07639,87.42153],[26.07662,87.42061],[26.07624,87.41982],[26.07764,87.41922],[26.07944,87.41793],[26.08069,87.41676],[26.08083,87.41428],[26.08206,87.4128],[26.08196,87.41096],[26.08282,87.40833],[26.08294,87.40843],[26.083,87.40859],[26.08316,87.40875],[26.08354,87.40903],[26.0839,87.40913],[26.0842,87.409],[26.08442,87.40844],[26.0846,87.40804],[26.08505,87.40791],[26.08566,87.4079],[26.08608,87.408],[26.08648,87.40798],[26.08684,87.40797],[26.08724,87.40778],[26.08768,87.40755],[26.08792,87.40726],[26.08805,87.40681],[26.08813,87.40636],[26.088,87.40586],[26.08782,87.40543],[26.08759,87.40492],[26.08757,87.40459],[26.08755,87.4042],[26.08777,87.40363],[26.0882,87.40322],[26.08867,87.40287]];
+  var map, outline;
+
+  window.showPatnaMap = function () {
+    var el = document.getElementById('ctPatnaMap');
+    if (!el || !window.L) return false;
+    if (!map) {
+      map = L.map(el, { scrollWheelZoom: false });
+      var esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+      L.tileLayer(esri + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19, maxNativeZoom: 17,
+        attribution: 'Imagery &copy; Esri | Boundary &copy; DataMeet (ODbL)'
+      }).addTo(map);
+      L.tileLayer(esri + 'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19, maxNativeZoom: 17
+      }).addTo(map);
+      /* Google-style dotted red border: white base, red dashes on top */
+      L.polygon(BOUNDARY, { color: '#fff', weight: 2.5, opacity: 0.85, fill: false, interactive: false }).addTo(map);
+      outline = L.polygon(BOUNDARY, { color: '#e53935', weight: 2.5, dashArray: '2 2',
+        lineCap: 'butt', fill: false, interactive: false }).addTo(map);
+
+      /* info card, like the other offices */
+      var card = L.control({ position: 'topleft' });
+      card.onAdd = function () {
+        var box = L.DomUtil.create('div', 'ct-map-card');
+        box.innerHTML = '<strong>Chanderdai</strong><span>Chanderdai, Araria, Bihar, India</span>' +
+          '<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' +
+          encodeURIComponent('Chanderdai, Araria, Bihar 854312') + '">Open in Maps</a>';
+        return box;
+      };
+      card.addTo(map);
+      map.zoomControl.setPosition('bottomright');
+    }
+    map.invalidateSize();
+    map.fitBounds(outline.getBounds(), { padding: [60, 60] });
+    return true;
+  };
+})();
+    </script>
     <script>
       (function () {
         /* OFFICE FIELDS:
@@ -745,10 +803,7 @@
           },
           patna: {
             address: 'C/o Ayaz Ahmad, Ward-6, Chanderdai, Araira, Patna – 854312, Bihar',
-            use: 'none'
-            // query: 'Chanderdai, Araira, Patna 854312',
-            // area:  'Chanderdai, Araira, Bihar 854312',
-            // use: 'area', zoom: 15, coords: ''
+            use: 'boundary'
           },
           puducherry: {
             address: 'Flat No. 301, 33 Sri Saai Surguru Residency, Thiyagaraja Street, Raja Nagar, Pudupalaiyam, Puducherry – 605005',
@@ -779,7 +834,17 @@
           addrEl.textContent = o.address;
           addrEl.title = o.address;
 
-          if (o.use === 'none') {
+          view.classList.toggle('is-boundary', o.use === 'boundary');
+
+          if (o.use === 'boundary') {
+            frame.src = 'about:blank';
+            /* show the panel first so Leaflet can measure it */
+            view.classList.remove('is-empty');
+            if (!window.showPatnaMap || !window.showPatnaMap()) {
+              view.classList.remove('is-boundary');
+              view.classList.add('is-empty');
+            }
+          } else if (o.use === 'none') {
             view.classList.add('is-empty');
             frame.src = 'about:blank';
           } else {
