@@ -810,3 +810,11 @@
   .emc-chat-input,
   .emc-form-input, .emc-form-select, .emc-form-textarea { font-size: 16px; }
 }
+
+/* ---------- Mobile fix: slimmer Quick Help tab ---------- */
+@media (max-width: 600px) {
+  .emc-kiit-quick-help-tab { padding: 8px 2px; font-size: 0.6rem; gap: 4px; }
+}
+
+/* ---------- Hide Quick Help tab while the mobile menu is open ---------- */
+body.mobile-nav-open .emc-kiit-quick-help-tab { display: none; }
