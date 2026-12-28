@@ -1052,7 +1052,15 @@
 
 @media (max-width: 640px) {
   .presence-section { padding: 64px 0; }
-  .wm-label { display: none; }              
+  /* phone: same names as desktop, sized up because the map is scaled down */
+  .wm-label, .wm-label.hq { font-size: 27px; stroke-width: 6px; }
+  .wm-label-india { display: none; }
+  .wm-node[data-node="iraq"] .wm-label { transform: translate(2px, -4px); }
+  .wm-node[data-node="iran"] .wm-label { transform: translate(-4px, -8px); }
+  .wm-node[data-node="israel"] .wm-label { transform: translate(0, -2px); }
+  .wm-node[data-node="yemen"] .wm-label { transform: translate(0, 12px); }
+  .wm-node[data-node="bhubaneswar"] .wm-label { transform: translate(-70px, 34px); }
+  .wm-core { r: 7px; }
   .wm-dots { stroke-width: 4.2; }
   .map-hint { font-size: 0.6875rem; padding: 5px 10px; text-align: left; }
   .wm-route { stroke-width: 2.2; }
@@ -1511,8 +1519,6 @@
   .im-modal-map .india-map-svg { height: auto; width: 100%; }
 }
 
-/* Puducherry: same green + border as other states */
-.im-state[data-state="Puducherry"] { stroke-width: 0.14px; } /* shape is scaled x6, so this renders the same border as other states */
 /* Odisha highlighted in orange + Bhubaneswar head office marker */
 .im-pt.im-pt-hq { fill: #f97316; stroke: #ffffff; stroke-width: 2; }
 .im-label.im-label-hq { fill: #fdfdfd; font-weight: 800; }
@@ -1537,3 +1543,13 @@
   .slider-dot { width: 8px; height: 8px; }
   .slider-dot.active { width: 20px; }
 }
+/* Location bubble on hover (desktop) and tap (phone / tablet) */
+.world-map-wrapper { position: relative; }
+.wm-tip {
+  position: absolute; z-index: 5; transform: translate(-50%, calc(-100% - 12px));
+  padding: 6px 12px; border-radius: 8px; background: #fff; color: #0b1f2a;
+  font-size: 0.8125rem; font-weight: 700; white-space: nowrap; pointer-events: none;
+}
+.wm-tip[hidden] { display: none; }
+.wm-country { fill: rgba(190, 242, 100, 0.3); stroke: #bef264; stroke-width: 1.2; pointer-events: none; }
+.wm-tip.wm-tip-state { position: fixed; z-index: 100000; }
