@@ -51,21 +51,72 @@ function initWorldMap() {
     wrap.querySelectorAll('.is-active').forEach(el => el.classList.remove('is-active'));
   }
 
-  hoverables.forEach(el => {
-    const key = el.getAttribute('data-node');
-    el.addEventListener('mouseenter', () => setActive(key));
-    el.addEventListener('mouseleave', clearActive);
-    el.addEventListener('focus', () => setActive(key));
-    el.addEventListener('blur', clearActive);
-    el.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (el.classList.contains('is-active') && wrap.classList.contains('has-focus') && e.pointerType === 'touch') clearActive();
-      else setActive(key);
-    });
-  });
+  // One bubble shows the location name under the mouse or finger
+  const svg = wrap.querySelector('.world-map-svg');
+  const nodes = [...wrap.querySelectorAll('.wm-node')];
+  const tip = document.createElement('div');
+  tip.className = 'wm-tip';
+  tip.hidden = true;
+  wrap.appendChild(tip);
 
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.wm-node, .wm-chip, .wm-dots-india')) clearActive();
+  // Dots are tiny, so pick the closest one; fingers get a little more room than a mouse
+  function nearest(e) {
+    let best = null, bestDist = e.pointerType === 'mouse' ? 10 : 14;
+    nodes.forEach(node => {
+      const r = node.querySelector('.wm-core').getBoundingClientRect();
+      const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+      if (d < bestDist) { best = node; bestDist = d; }
+    });
+    return best;
+  }
+
+  function show(node) {
+    clearActive();
+    tip.hidden = !node;
+    if (!node) return;
+    setActive(node.getAttribute('data-node'));
+    tip.textContent = node.getAttribute('aria-label');
+    const dot = node.querySelector('.wm-core').getBoundingClientRect();
+    const box = wrap.getBoundingClientRect();
+    const half = tip.offsetWidth / 2;
+    const x = dot.left + dot.width / 2 - box.left;
+    tip.style.left = Math.min(Math.max(x, half), box.width - half) + 'px';
+    tip.style.top = (dot.top - box.top) + 'px';
+  }
+
+  // Places without a dot: show the name of the country under the pointer
+  function inRing(x, y, r) {
+    let inside = false;
+    for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) {
+      if ((r[i + 1] > y) !== (r[j + 1] > y) &&
+          x < (r[j] - r[i]) * (y - r[i + 1]) / (r[j + 1] - r[i + 1]) + r[i]) inside = !inside;
+    }
+    return inside;
+  }
+
+  function pick(e) {
+    const node = nearest(e);
+    show(node);
+    if (node) return;
+    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    // India is first in the list, so its boundary wins wherever outlines overlap
+    const hit = (window.WM_COUNTRIES || []).find(c => c[1].some(r => inRing(pt.x, pt.y, r)));
+    if (!hit) return;
+    const box = wrap.getBoundingClientRect();
+    tip.textContent = hit[0];
+    tip.hidden = false;
+    const half = tip.offsetWidth / 2;
+    tip.style.left = Math.min(Math.max(e.clientX - box.left, half), box.width - half) + 'px';
+    tip.style.top = (e.clientY - box.top) + 'px';
+  }
+
+  function hide() { show(null); }
+  svg.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') pick(e); });
+  svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
+  document.addEventListener('click', e => { if (svg.contains(e.target)) pick(e); else hide(); }, true);
+  nodes.forEach(node => {
+    node.addEventListener('focus', () => show(node));
+    node.addEventListener('blur', () => show(null));
   });
 }
 
@@ -401,3 +452,22 @@ function initScrollDrivenExpertiseMorph() {
   renderMorphState(currentProgress);
   smoothRenderLoop();
 }
+// India inset map: state name under the mouse or finger
+(function () {
+  const tip = document.createElement('div');
+  tip.className = 'wm-tip wm-tip-state';
+  tip.hidden = true;
+  function show(e) {
+    const state = e.target.closest && e.target.closest('.india-map-svg [data-state]');
+    tip.hidden = !state;
+    if (!state) return;
+    if (!tip.isConnected) document.body.appendChild(tip);
+    tip.textContent = state.getAttribute('data-state');
+    const half = tip.offsetWidth / 2;
+    tip.style.left = Math.min(Math.max(e.clientX, half), window.innerWidth - half) + 'px';
+    tip.style.top = e.clientY + 'px';
+  }
+  document.addEventListener('pointermove', show);
+  document.addEventListener('click', show);
+  window.addEventListener('scroll', () => { tip.hidden = true; }, { passive: true });
+})();
