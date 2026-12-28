@@ -1,4 +1,3 @@
-
 html { -webkit-text-size-adjust: 100%; }
 body { overflow-x: clip; }
 img, video, iframe { max-width: 100%; }
@@ -35,3 +34,27 @@ img, video, iframe { max-width: 100%; }
 }
 @media (max-width: 900px) { .page-hero .handwritten-quote { text-align: left !important; } }
 
+
+/* ---------- Small-screen overflow fixes ---------- */
+@media (max-width: 640px) {
+  .stats-bar[style*="grid-template-columns"] { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px; }
+  .stats-bar[style] .stat-item { min-width: 0; border: 0; flex-direction: column; text-align: center; }
+  .filter-tabs { display: flex; flex-wrap: wrap; max-width: 100%; }
+  .search-box { max-width: 100%; min-width: 0; }
+  .search-box input { width: 100%; min-width: 0; }
+}
+@media (max-width: 420px) {
+  .privacy-body, .terms-body { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+}
+@media (max-width: 900px) {
+  .advisor-card { min-width: 0; max-width: 100%; }
+}
+@media (max-width: 768px) {
+  #latestInsights > div:first-child { flex-wrap: wrap; gap: 12px; }
+  #latestInsights .search-box { width: 100%; }
+  .featured-insight-card { grid-template-columns: minmax(0, 1fr) !important; }
+  .insights-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (max-width: 900px) {
+  section > div[style*="repeat(5, 1fr)"] { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)) !important; }
+}
