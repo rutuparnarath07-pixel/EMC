@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initMobileNav();
   initActiveNavLink();
+  window.addEventListener('hashchange', initActiveNavLink);
   initPreferenceModal();
   initThemeSystem();
   initA11ySystem();
@@ -196,19 +197,24 @@ function initMobileNav() {
 
 function initActiveNavLink() {
   const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-  const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link, .nav-dropdown-link');
-  const peoplePages = ['advisory-board.html', 'team-emc.html'];
+  // Pages without their own tab light up the section they belong to
+  const sectionOf = {
+    'vision-mission.html': 'about.html',
+    'leadership.html': 'about.html',
+    'team-emc.html': 'advisory-board.html',
+    'teams.html': 'advisory-board.html'
+  };
+  const section = sectionOf[currentPath] || currentPath;
+  // Header, mobile menu and footer share one rule, so they always match
+  const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link, .nav-dropdown-link, .footer-link');
+  const peoplePages = ['advisory-board.html', 'team-emc.html', 'teams.html'];
 
   navLinks.forEach(link => {
-    const linkPath = link.getAttribute('href')?.split('/').pop();
-    if (linkPath === currentPath || (currentPath === '' && linkPath === 'index.html')) {
-      link.classList.add('active');
-    } else if (
-      (currentPath.includes('about') || currentPath.includes('vision') || currentPath.includes('mission')) &&
-      linkPath === 'about.html'
-    ) {
-      link.classList.add('active');
-    }
+    const [page, hash] = (link.getAttribute('href') || '').split('/').pop().split('#');
+    const isActive = hash
+      ? page === currentPath && '#' + hash === window.location.hash
+      : page === currentPath || (page === section && !link.closest('.nav-dropdown, .nav-dropdown-menu, .mobile-nav-group'));
+    link.classList.toggle('active', isActive);
   });
 
   if (peoplePages.includes(currentPath)) {
