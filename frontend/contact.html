@@ -452,12 +452,14 @@
                   d="M12 2a8 8 0 00-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 00-8-8z" /><circle
                   cx="12" cy="10" r="3" /></svg>
               <span id="ctMapAddress">DCB 119, 1st Floor, DLF Cybercity, Patia, Bhubaneswar, Odisha – 751024</span>
+              <a class="ct-map-directions" id="ctMapDirections" target="_blank" rel="noopener"
+                href="https://www.google.com/maps/dir/?api=1&destination=20.3522569,85.8094084">Get directions</a>
             </div>
 
             <div class="ct-map-view" id="ctMapView">
               <iframe class="ct-map-frame" id="ctMapFrame"
                 title="Office location map"
-                src="https://maps.google.com/maps?q=DLF+Cybercity,+Patia,+Bhubaneswar&t=h&z=17&ie=UTF8&output=embed"
+                src="https://maps.google.com/maps?q=20.3522569,85.8094084&t=m&z=17&ie=UTF8&output=embed"
                 width="100%" height="350" allowfullscreen
                 loading="lazy"></iframe>
 
@@ -527,7 +529,7 @@
           <nav class="footer-col" aria-label="Quick Links">
             <h5 class="footer-col-title">Quick Links</h5>
             <ul class="footer-menu">
-              <li><a href="index.html" class="footer-link active">Home</a></li>
+              <li><a href="index.html" class="footer-link">Home</a></li>
               <li><a href="about.html" class="footer-link">About Us</a></li>
               <li><a href="our-services.html" class="footer-link">
                   Services</a></li>
@@ -767,15 +769,15 @@
         var OFFICES = {
           corporate: {
             address: 'DCB 119, 1st Floor, DLF Cybercity, Patia, Bhubaneswar, Odisha – 751024',
-            query: 'DLF Cybercity, Patia, Bhubaneswar',
+            query: 'DCB 119, DLF Cybercity, Patia, Bhubaneswar 751024',
             area:  'Patia, Bhubaneswar, Odisha',
-            use: 'exact', zoom: 17, coords: ''
+            use: 'exact', zoom: 17, coords: '20.3522569,85.8094084'
           },
           bhopal: {
             address: 'C/o Alka Saxena, J-103 Bharati Niketan (Near Ram Mandir), Kailash Nagar, Huzur, Bhopal – 462023, Madhya Pradesh',
             query: 'J-103 Bharati Niketan, Kailash Nagar, Huzur, Bhopal 462023',
             area:  'Kailash Nagar, Bairagarh, Bhopal, Madhya Pradesh 462030',
-            use: 'area', zoom: 16, coords: ''
+            use: 'exact', zoom: 16, coords: ''
           },
           chennai: {
             address: 'No. 7, Indira Nagar 5th Cross Street, First Avenue, Indira Nagar, Virugambakkam, Chennai – 600020, Tamil Nadu',
@@ -787,19 +789,19 @@
             address: 'C/o Deepa Barua, House No. 87, Rukmini Gaon (Near Bahani Path), Guwahati – 781022, Assam',
             query: 'House No 87, Rukmini Gaon, Near Bahani Path, Guwahati 781022',
             area:  'Rukmini Gaon, Guwahati, Assam 781022',
-            use: 'area', zoom: 14, coords: ''
+            use: 'exact', zoom: 16, coords: '26.1294767,91.8032379'
           },
           hyderabad: {
             address: 'C/o MSK Consultants & Engineers Pvt. Ltd., 6-3-841/A/2, Suite G-2, Ground Floor, Arun Adity Residency, Ameerpet, Hyderabad – 500038, Telangana',
             query: 'Arun Adity Residency, 6-3-841/A/2, Ameerpet, Hyderabad 500038',
             area:  'Ameerpet, Hyderabad, Telangana 500038',
-            use: 'area', zoom: 14, coords: ''
+            use: 'exact', zoom: 16, coords: ''
           },
           noida: {
             address: 'C/o alt.f Coworking 142, Ground Floor, Plot No. 21 & 21A, Sector 142, Noida Expressway, Noida – 201305, Uttar Pradesh',
             query: 'alt.f Coworking, Plot 21, Sector 142, Noida Expressway, Noida 201305',
             area:  'Sector 142, Noida, Uttar Pradesh 201305',
-            use: 'area', zoom: 13, coords: ''
+            use: 'exact', zoom: 16, coords: '28.5004817,77.4147236'
           },
           patna: {
             address: 'C/o Ayaz Ahmad, Ward-6, Chanderdai, Araira, Patna – 854312, Bihar',
@@ -809,13 +811,13 @@
             address: 'Flat No. 301, 33 Sri Saai Surguru Residency, Thiyagaraja Street, Raja Nagar, Pudupalaiyam, Puducherry – 605005',
             query: '33 Sri Saai Surguru Residency, Thiyagaraja Street, Raja Nagar, Pudupalaiyam, Puducherry 605005',
             area:  'Raja Nagar, Pudupalaiyam, Puducherry 605005',
-            use: 'exact', zoom: 17, coords: ''
+            use: 'exact', zoom: 17, coords: '11.9339244,79.8150438'
           },
           vadodara: {
             address: 'Unit No. 1101-1105, A Block, 11th Floor, Neptune Trion, Sarabhai IT Campus (Opp. Courtyard Marriott, Genda Circle), Vadodara – 390023, Gujarat',
             query: 'Neptune Trion, Sarabhai IT Campus, Genda Circle, Vadodara 390023',
             area:  'Genda Circle, Vadodara, Gujarat 390023',
-            use: 'exact', zoom: 17, coords: ''
+            use: 'exact', zoom: 17, coords: '22.3205407,73.1685495'
           }
         };
 
@@ -823,7 +825,7 @@
         var view    = document.getElementById('ctMapView');
         var addrEl  = document.getElementById('ctMapAddress');
         var buttons = document.querySelectorAll('[data-office]');
-        var mapType = 'h';   /* h = satellite + labels, k = pure satellite, m = normal map */
+        var mapType = 'm';   /* h = satellite + labels, k = pure satellite, m = normal map */
         if (!frame || !addrEl || !view || !buttons.length) return;
 
         function showOffice(key) {
@@ -833,6 +835,10 @@
           /* address bar: always the full address */
           addrEl.textContent = o.address;
           addrEl.title = o.address;
+
+          var destination = o.coords || o.query || 'Chanderdai, Araria, Bihar 854312';
+          document.getElementById('ctMapDirections').href =
+            'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(destination);
 
           view.classList.toggle('is-boundary', o.use === 'boundary');
 
@@ -849,7 +855,7 @@
             frame.src = 'about:blank';
           } else {
             view.classList.remove('is-empty');
-            var q = (o.use === 'area') ? o.area : (o.coords || o.query);
+            var q = o.coords || o.query;
             frame.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(q) +
                         '&t=' + mapType + '&z=' + o.zoom + '&ie=UTF8&output=embed';
           }
@@ -867,6 +873,10 @@
         buttons.forEach(function (b) {
           b.addEventListener('click', function () {
             showOffice(b.getAttribute('data-office'));
+            /* on phones and tablets the map sits below the list, so bring it into view */
+            if (window.matchMedia('(max-width: 900px)').matches) {
+              document.querySelector('.ct-map').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
           });
         });
       })();
