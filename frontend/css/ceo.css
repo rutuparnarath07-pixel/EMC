@@ -197,3 +197,10 @@
   .ceo-section img.ceo-bw-img { max-width: 100%; }
   .ceo-section .ceo-name-title { font-size: 1.2rem; }
 }
+/* ---------- Shorter CEO section, full-size photo ---------- */
+.ceo-section { padding: 12px 0 20px; }
+.ceo-img-wrapper { margin-bottom: 0; }
+/* name sits on the faded lower part of the photo, which saves its height */
+.ceo-left-info { position: relative; z-index: 2; margin-top: -76px; text-shadow: 0 1px 6px #16181B; }
+.ceo-statements { gap: 10px; margin-bottom: 18px; }
+@media (max-width: 1100px) { .ceo-grid { gap: 24px; } }
